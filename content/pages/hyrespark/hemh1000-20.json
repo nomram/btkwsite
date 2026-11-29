@@ -13,17 +13,53 @@
         {
           "type": "rentitem",
           "id": "hemh1000-20"
+        },
+        {
+          "type": "faq",
+          "title": "Vanliga frågor",
+          "items": [
+            {
+              "q": "Kan HEMH1000-20 borra Ischebeck TITAN-stag?",
+              "a": "Ja. Topphammaren TE1000 med T76-nacke är gjord för självborrande stag med gängorna T52, T73 och T103, till exempel Ischebeck TITAN i de dimensionerna eller motsvarande stag från andra tillverkare."
+            },
+            {
+              "q": "Vilken grävmaskin behövs?",
+              "a": "En grävmaskin över 25 ton. Fästet är S60, och eftersom det sitter en bultplatta under kan det enkelt bytas mot det fäste din maskin har."
+            },
+            {
+              "q": "Vad ingår när jag hyr den?",
+              "a": "Borrmasten med vinsch, centraliserare, klämma och brytare (265 mm) och topphammaren TE1000. Fråga oss om stänger, kronor och annat du behöver till jobbet."
+            }
+          ]
         }
       ]
     },
     "en": {
       "title": "TEI HEMH1000-20",
       "h1": "TEI HEMH1000-20",
-      "description": "Excavator drill mast, fully equipped for anchor drilling. Stroke 6 m (length 7.2 m), Excavator over 25 tonnes, TE1000 drifter with T76 shank, for.",
+      "description": "Excavator drill mast, fully equipped for anchor drilling. Stroke 6 m (length 7.2 m), Excavator over 25 tonnes, TE1000 drifter with T76 shank, for T52.",
       "blocks": [
         {
           "type": "rentitem",
           "id": "hemh1000-20"
+        },
+        {
+          "type": "faq",
+          "title": "Common questions",
+          "items": [
+            {
+              "q": "Can the HEMH1000-20 drill Ischebeck TITAN anchors?",
+              "a": "Yes. The TE1000 drifter with T76 shank is made for self-drilling anchors with T52, T73 and T103 threads, for example Ischebeck TITAN in those sizes or matching anchors from other makers."
+            },
+            {
+              "q": "What excavator does it need?",
+              "a": "An excavator over 25 tonnes. The mount is S60, and as it sits on a bolted plate it is easy to change to the mount your machine has."
+            },
+            {
+              "q": "What is included when I rent it?",
+              "a": "The drill mast with winch, centralisers, clamp and breaker (265 mm) and the TE1000 drifter. Ask us about rods, bits and anything else the job needs."
+            }
+          ]
         }
       ]
     },
@@ -35,6 +71,24 @@
         {
           "type": "rentitem",
           "id": "hemh1000-20"
+        },
+        {
+          "type": "faq",
+          "title": "Preguntas frecuentes",
+          "items": [
+            {
+              "q": "¿Puede la HEMH1000-20 perforar anclajes Ischebeck TITAN?",
+              "a": "Sí. El martillo TE1000 con culata T76 está hecho para anclajes autoperforantes con roscas T52, T73 y T103, por ejemplo Ischebeck TITAN en esas medidas o anclajes equivalentes de otros fabricantes."
+            },
+            {
+              "q": "¿Qué excavadora necesita?",
+              "a": "Una excavadora de más de 25 toneladas. El enganche es S60 y, como va sobre una placa atornillada, se cambia fácilmente por el de su máquina."
+            },
+            {
+              "q": "¿Qué incluye el alquiler?",
+              "a": "El mástil con cabrestante, centradores, mordaza y rompedor (265 mm) y el martillo TE1000. Pregúntenos por barras, brocas y lo demás que necesite el trabajo."
+            }
+          ]
         }
       ]
     },
@@ -46,6 +100,24 @@
         {
           "type": "rentitem",
           "id": "hemh1000-20"
+        },
+        {
+          "type": "faq",
+          "title": "Vanlige spørsmål",
+          "items": [
+            {
+              "q": "Kan HEMH1000-20 bore Ischebeck TITAN-stag?",
+              "a": "Ja. Topphammeren TE1000 med T76-nakke er laget for selvborende stag med gjengene T52, T73 og T103, for eksempel Ischebeck TITAN i de dimensjonene eller tilsvarende stag fra andre produsenter."
+            },
+            {
+              "q": "Hvilken gravemaskin trengs?",
+              "a": "En gravemaskin over 25 tonn. Festet er S60, og siden det sitter på en boltet plate kan det enkelt byttes til festet maskinen din har."
+            },
+            {
+              "q": "Hva er med når jeg leier den?",
+              "a": "Boremasten med vinsj, sentralisatorer, klemme og bryter (265 mm) og topphammeren TE1000. Spør oss om stenger, kroner og annet du trenger til jobben."
+            }
+          ]
         }
       ]
     }

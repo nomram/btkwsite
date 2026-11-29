@@ -19,6 +19,7 @@ const CAT = {
 };
 const DPVH = { sv: "Visar och loggar tryck, flöde och volym (USB).", en: "Shows and logs pressure, flow and volume (USB).", es: "Muestra y registra presión, caudal y volumen (USB).", no: "Viser og logger trykk, strømning og volum (USB)." };
 
+const FAQ_TITLE = { sv: "Vanliga frågor", en: "Common questions", es: "Preguntas frecuentes", no: "Vanlige spørsmål" };
 const MACHINES = [
   {
     id: "hemh1000-20", title: "TEI HEMH1000-20", brand: "TEI Rock Drills", cat: "attach", href: "/produkter/tei/borrmaster/hemh",
@@ -27,10 +28,32 @@ const MACHINES = [
     text: L("Borrmast för grävmaskin, komplett utrustad för stagborrning.", "Excavator drill mast, fully equipped for anchor drilling.", "Mástil de perforación para excavadora, completamente equipado para anclajes.", "Boremast for gravemaskin, komplett utstyrt for stagboring."),
     plain: L("Borrar in stag i berg och jord. Monteras på en grävmaskin över 25 ton.", "Drills anchors into rock and soil. Mounts on an excavator over 25 tonnes.", "Perfora anclajes en roca y suelo. Se monta en una excavadora de más de 25 toneladas.", "Borer inn stag i fjell og jord. Monteres på en gravemaskin over 25 tonn."),
     bullets: {
-      sv: ["Slaglängd 6 m (längd 7,2 m)", "Grävmaskin över 25 ton", "Topphammare TE1000 med T76-nacke, för stag typ Ischebeck T52, T73 och T103", "Vinsch, centraliserare samt klämma och brytare (265 mm)", "Fäste S60, lätt att byta tack vare bultplatta"],
-      en: ["Stroke 6 m (length 7.2 m)", "Excavator over 25 tonnes", "TE1000 drifter with T76 shank, for anchors such as Ischebeck T52, T73 and T103", "Winch, centralisers, clamp and breaker (265 mm)", "S60 mount, easy to change thanks to a bolt plate"],
-      es: ["Carrera 6 m (longitud 7,2 m)", "Excavadora de más de 25 toneladas", "Martillo TE1000 con culata T76, para anclajes tipo Ischebeck T52, T73 y T103", "Cabrestante, centradores, mordaza y rompedor (265 mm)", "Enganche S60, fácil de cambiar gracias a la placa atornillada"],
-      no: ["Slaglengde 6 m (lengde 7,2 m)", "Gravemaskin over 25 tonn", "Topphammer TE1000 med T76-nakke, for stag type Ischebeck T52, T73 og T103", "Vinsj, sentralisatorer samt klemme og bryter (265 mm)", "Feste S60, lett å bytte takket være boltplate"],
+      sv: ["Slaglängd 6 m (längd 7,2 m)", "Grävmaskin över 25 ton", "Topphammare TE1000 med T76-nacke, för stag T52, T73 och T103", "Vinsch, centraliserare samt klämma och brytare (265 mm)", "Fäste S60, lätt att byta tack vare bultplatta"],
+      en: ["Stroke 6 m (length 7.2 m)", "Excavator over 25 tonnes", "TE1000 drifter with T76 shank, for T52, T73 and T103 anchors", "Winch, centralisers, clamp and breaker (265 mm)", "S60 mount, easy to change thanks to a bolt plate"],
+      es: ["Carrera 6 m (longitud 7,2 m)", "Excavadora de más de 25 toneladas", "Martillo TE1000 con culata T76, para anclajes T52, T73 y T103", "Cabrestante, centradores, mordaza y rompedor (265 mm)", "Enganche S60, fácil de cambiar gracias a la placa atornillada"],
+      no: ["Slaglengde 6 m (lengde 7,2 m)", "Gravemaskin over 25 tonn", "Topphammer TE1000 med T76-nakke, for stag T52, T73 og T103", "Vinsj, sentralisatorer samt klemme og bryter (265 mm)", "Feste S60, lett å bytte takket være boltplate"],
+    },
+    faq: {
+      sv: [
+        ["Kan HEMH1000-20 borra Ischebeck TITAN-stag?", "Ja. Topphammaren TE1000 med T76-nacke är gjord för självborrande stag med gängorna T52, T73 och T103, till exempel Ischebeck TITAN i de dimensionerna eller motsvarande stag från andra tillverkare."],
+        ["Vilken grävmaskin behövs?", "En grävmaskin över 25 ton. Fästet är S60, och eftersom det sitter en bultplatta under kan det enkelt bytas mot det fäste din maskin har."],
+        ["Vad ingår när jag hyr den?", "Borrmasten med vinsch, centraliserare, klämma och brytare (265 mm) och topphammaren TE1000. Fråga oss om stänger, kronor och annat du behöver till jobbet."],
+      ],
+      en: [
+        ["Can the HEMH1000-20 drill Ischebeck TITAN anchors?", "Yes. The TE1000 drifter with T76 shank is made for self-drilling anchors with T52, T73 and T103 threads, for example Ischebeck TITAN in those sizes or matching anchors from other makers."],
+        ["What excavator does it need?", "An excavator over 25 tonnes. The mount is S60, and as it sits on a bolted plate it is easy to change to the mount your machine has."],
+        ["What is included when I rent it?", "The drill mast with winch, centralisers, clamp and breaker (265 mm) and the TE1000 drifter. Ask us about rods, bits and anything else the job needs."],
+      ],
+      es: [
+        ["¿Puede la HEMH1000-20 perforar anclajes Ischebeck TITAN?", "Sí. El martillo TE1000 con culata T76 está hecho para anclajes autoperforantes con roscas T52, T73 y T103, por ejemplo Ischebeck TITAN en esas medidas o anclajes equivalentes de otros fabricantes."],
+        ["¿Qué excavadora necesita?", "Una excavadora de más de 25 toneladas. El enganche es S60 y, como va sobre una placa atornillada, se cambia fácilmente por el de su máquina."],
+        ["¿Qué incluye el alquiler?", "El mástil con cabrestante, centradores, mordaza y rompedor (265 mm) y el martillo TE1000. Pregúntenos por barras, brocas y lo demás que necesite el trabajo."],
+      ],
+      no: [
+        ["Kan HEMH1000-20 bore Ischebeck TITAN-stag?", "Ja. Topphammeren TE1000 med T76-nakke er laget for selvborende stag med gjengene T52, T73 og T103, for eksempel Ischebeck TITAN i de dimensjonene eller tilsvarende stag fra andre produsenter."],
+        ["Hvilken gravemaskin trengs?", "En gravemaskin over 25 tonn. Festet er S60, og siden det sitter på en boltet plate kan det enkelt byttes til festet maskinen din har."],
+        ["Hva er med når jeg leier den?", "Boremasten med vinsj, sentralisatorer, klemme og bryter (265 mm) og topphammeren TE1000. Spør oss om stenger, kroner og annet du trenger til jobben."],
+      ],
     },
     photos: [
       ["/assets/img/hyr-hemh1000-1.webp", L("TEI HEMH1000-20 med vinsch och borrstänger", "TEI HEMH1000-20 with winch and drill rods", "TEI HEMH1000-20 con cabrestante y barras", "TEI HEMH1000-20 med vinsj og borestenger")],
@@ -191,7 +214,9 @@ MACHINES.forEach((m, n) => {
   for (const l of LANGS) {
     let desc = `${m.text[l]} ${m.bullets[l].slice(0, 3).join(", ")}.`.replace(/\s+/g, " ");
     if (desc.length > 158) desc = desc.slice(0, desc.lastIndexOf(" ", 150)).replace(/[,.]$/, "") + ".";
-    tr[l] = { title: m.title, h1: m.title, description: desc, blocks: [{ type: "rentitem", id: m.id }] };
+    const blocks = [{ type: "rentitem", id: m.id }];
+    if (m.faq && m.faq[l]) blocks.push({ type: "faq", title: FAQ_TITLE[l], items: m.faq[l].map(([q, a]) => ({ q, a })) });
+    tr[l] = { title: m.title, h1: m.title, description: desc, blocks };
   }
   const p = { path: "/hyrespark/" + m.id, updated: page.updated, template: "page", order: n + 1, published: true, i18n: tr };
   fs.writeFileSync(path.join(DIR, m.id + ".json"), JSON.stringify(p, null, 2) + "\n");
