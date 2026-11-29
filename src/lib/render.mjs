@@ -833,10 +833,10 @@ const rentQuoteHref = (ctx, text) => localizeHref(ctx, "/offert") + "?hyr=" + en
 const X_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const LIST_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 11h6M9 15h4"/></svg>';
 // the picture of a machine: the finished square (on white) for product pictures, the photo itself for own photos (cover)
-function rentImg(ctx, it, cls, sizes) {
+function rentImg(ctx, it, cls, sizes, raw) {
   const image = it.image || (it.href ? relatedInfo(ctx, { href: it.href }).image : "");
   if (!image) return { html: "", src: "" };
-  const info = !it.cover ? ctx.image(image) : null;
+  const info = !it.cover && !raw ? ctx.image(image) : null; // raw: the picture itself, not the finished square
   const alt = it.alt || it.title;
   if (info && info.tilesq) { const src = `/assets/img/${info.name}-tilesq.webp`; return { src, html: `<img class="${cls}" src="${esc(src)}" width="640" height="640" alt="${esc(alt)}" loading="lazy" decoding="async">` }; }
   const html = imgTag(ctx, image, alt, { cls, sizes });
@@ -872,9 +872,52 @@ function rentCart(ctx) {
     `<dialog class="rent__dlg"><div class="rent__dlg-in"><button type="button" class="icon-btn rent__x" data-rent-dclose aria-label="${T("rent_close", "Stäng")}">${X_ICON}</button><div class="rent__dlg-stage"></div><div class="rent__dlg-thumbs"></div></div></dialog>`;
 }
 const rentRootAttrs = (ctx) => { const T = (k, d) => esc(ctx.ui[k] || d); return `data-rent-root data-about="${T("rent_about", "Hyrförfrågan:")}" data-l-from="${T("rent_from", "Önskat startdatum")}" data-l-len="${T("rent_len", "Hyresperiod")}" data-l-site="${T("rent_site", "Ort eller arbetsplats")}" data-l-remove="${T("rent_remove", "Ta bort")}"`; };
+// ---------- Hyrespark, the simple look (look "m", the default): calm and easy for anyone ----------
+// The list: one card per machine with a picture, the name, one plain sentence and whether it can be rented; the whole card opens the
+// machine's page. No filters, sorting or request list. The machine page: the pictures, one plain sentence, at most three facts, one
+// button to ask for a rental quote and the phone number; the technical details and documents are folded away underneath.
+const rentPhone = (ctx) => { const p = personOf(ctx).phone; return p ? { href: telHref(p), text: phoneText(ctx, p) } : null; };
+const rentPlain = (it) => it.plain || it.text || "";
+function rentHelp(ctx) {
+  const ph = rentPhone(ctx);
+  return `<p class="rmin__help">${esc(ctx.ui.rent_help || "Osäker på vilken maskin som passar? Ring oss, så hjälper vi dig att välja.")}${ph ? ` <a href="${esc(ph.href)}">${ICON.phone}<span>${esc(ph.text)}</span></a>` : ""}</p>`;
+}
+function renderRentalMin(ctx, b, items) {
+  const T = (k, d) => esc(ctx.ui[k] || d), lvl = ctx._cardLevel || 3, here = ctx._page ? ctx._page.path : "/hyrespark";
+  const cards = items.map((it, i) => {
+    const id = rentId(it, i), out = rentOut(it), own = here + "/" + id;
+    const page = ctx.pages.has(own) && shown(ctx, own) ? localizeHref(ctx, own) : it.href ? localizeHref(ctx, it.href) : "";
+    const im = rentImg(ctx, it, "rmin__img", "(min-width: 900px) 400px, 92vw", true);
+    const inner = `<span class="rmin__pic${it.cover ? " is-cover" : ""}">${im.html}</span><span class="rmin__body"><h${lvl} class="rmin__t">${esc(it.title)}</h${lvl}>` +
+      (rentPlain(it) ? `<span class="rmin__p">${esc(rentPlain(it))}</span>` : "") +
+      `<span class="rcard__status rcard__status--${out ? "out" : "ok"}"><span aria-hidden="true"></span>${out ? T("rent_out", "Inte ledig just nu") : T("rent_ok", "Ledig att hyra")}</span></span>`;
+    return `<li class="rmin${out ? " is-out" : ""}" id="${esc(id)}">${page ? `<a class="rmin__a" href="${esc(page)}">${inner}</a>` : `<div class="rmin__a">${inner}</div>`}</li>`;
+  }).join("");
+  return `<section class="rent rent--min"><ul class="rmin__grid">${cards}</ul>${rentHelp(ctx)}</section>`;
+}
+function renderRentItemMin(ctx, rec, parts) {
+  const it = rec.it, u = ctx.ui, T = (k, d) => esc(u[k] || d), out = rec.out, ph = rentPhone(ctx);
+  const facts = (it.bullets || []).slice(0, 3);
+  const product = it.href && ctx.pages.has(it.href) && shown(ctx, it.href) ? localizeHref(ctx, it.href) : "";
+  const side = `<div class="rmi"><p class="rcard__status rcard__status--${out ? "out" : "ok"}"><span aria-hidden="true"></span>${out ? T("rent_out", "Inte ledig just nu") : T("rent_ok", "Ledig att hyra")}</p>` +
+    (rentPlain(it) ? `<p class="rmi__lead">${esc(rentPlain(it))}</p>` : "") +
+    (facts.length ? `<ul class="rmi__facts">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "") +
+    `<a class="btn rmi__go" href="${esc(rentQuoteHref(ctx, it.title))}">${out ? T("rent_ask_out", "Fråga när den blir ledig") : T("rent_quote", "Begär hyrofferta")}${ICON.arrow}</a>` +
+    `<p class="rmi__note">${T("rent_note", "Du får pris och leveransdag, normalt inom en arbetsdag. Det kostar inget att fråga.")}</p>` +
+    (ph ? `<p class="rmi__call">${T("rent_call", "Hellre prata?")} <a href="${esc(ph.href)}">${ICON.phone}<span>${esc(ph.text)}</span></a></p>` : "") + `</div>`;
+  const details = (it.bullets || []).length > 3 || parts.more || product
+    ? `<details class="rmi__more"><summary>${T("rent_more_info", "Teknisk information och dokument")}</summary><div class="rmi__morein">` +
+      ((it.bullets || []).length ? `<ul class="rcard__specs">${it.bullets.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "") +
+      (parts.more ? `<div class="rentitem__more">${parts.more}</div>` : "") +
+      (product ? `<p class="rentitem__model"><a href="${esc(product)}">${esc(fmtTpl(u.rent_model || "Om modellen {name}", { name: navTitleOf(ctx, it.href) }))}${ICON.arrow}</a></p>` : "") + `</div></details>`
+    : "";
+  return `<section class="rentitem rentitem--min${out ? " is-out" : ""}" ${rentRootAttrs(ctx)} data-rent-simple><div class="rentitem__top" data-rent-item data-id="${esc(rec.id)}" data-name="${esc(it.title)}" data-ok="${out ? 0 : 1}">` +
+    parts.gallery + side + `</div>` + details + parts.rail + rentCart(ctx) + `</section>`;
+}
 function renderRental(ctx, b) {
   const items = (b.items || []).filter((it) => it && it.title && !(it.href && ctx.pages && ctx.pages.has(it.href) && !shown(ctx, it.href)));
   if (!items.length) return "";
+  if ((b.look || "m") === "m") return renderRentalMin(ctx, b, items);
   const u = ctx.ui, T = (k, d) => esc(u[k] || d);
   const lvl = ctx._cardLevel || 3;
   const here = ctx._page ? ctx._page.path : "/hyrespark";
@@ -908,7 +951,7 @@ function renderRental(ctx, b) {
   const bar = `<div class="rent__bar"><p class="rent__count" aria-live="polite" data-one="${T("rent_count_one", "1 maskin")}" data-many="${T("rent_count", "{n} maskiner")}">${esc(fmtTpl(u.rent_count || "{n} maskiner", { n: items.length }))}</p>` +
     `<label class="rent__sort" hidden><span>${T("rent_sort", "Sortera")}</span><select><option value="">${T("rent_sort_rec", "Utvalda")}</option><option value="az">${T("rent_sort_az", "Namn A-Ö")}</option><option value="brand">${T("rent_sort_brand", "Tillverkare")}</option></select></label>` +
     `<button type="button" class="rent__open" data-rent-open hidden>${LIST_ICON}<span>${T("rent_cart", "Din hyrförfrågan")}</span><span class="rent__badge">0</span></button></div>`;
-  const v = /^[a-e]$/.test(b.look || "") ? b.look : "a";
+  const v = /^[a-e]$/.test(b.look || "") ? b.look : "a"; // (look m is handled by renderRentalMin)
   return `<section class="rent" data-rent data-v="${v}" ${rentRootAttrs(ctx)}>` +
     stepsHtml + `<div class="rent__layout"><aside class="rent__side">${filters}</aside><div class="rent__main">${bar}<ul class="rent__grid">${cards}</ul>` +
     `<p class="rent__none" hidden>${T("rent_none", "Inga maskiner matchar filtret.")} <button type="button" class="linklike rent__reset">${T("rent_reset", "Rensa filter")}</button></p></div></div>${rentCart(ctx)}</section>`;
@@ -955,9 +998,10 @@ function renderRentItem(ctx, b) {
   const others = [...idx.byId.values()].filter((r) => r.id !== rec.id && r.list === rec.list);
   const rail = others.length ? `<section class="rentitem__others"><h2 class="rentitem__h">${T("rent_others", "Fler hyrmaskiner")}</h2><ul class="rentitem__rail">${others.map((r) => {
     const href = r.page ? localizeHref(ctx, r.page) : r.it.href ? localizeHref(ctx, r.it.href) : listUrl;
-    const oi = rentImg(ctx, r.it, "rentitem__railimg", "200px");
+    const oi = rentImg(ctx, r.it, "rentitem__railimg", "200px", (rec.block.look || "m") === "m");
     return `<li class="${r.out ? "is-out" : ""}"><a href="${esc(href)}"><span class="rentitem__railpic${r.it.cover ? " is-cover" : ""}">${oi.html}</span><span class="rentitem__railt">${esc(r.title)}</span><span class="rcard__status rcard__status--${r.out ? "out" : "ok"}"><span aria-hidden="true"></span>${r.out ? T("rent_out", "Inte tillgänglig just nu") : T("rent_ok", "Finns att hyra")}</span></a></li>`;
   }).join("")}</ul></section>` : "";
+  if ((rec.block.look || "m") === "m") return renderRentItemMin(ctx, rec, { gallery: `<div class="rentitem__gallery" data-rent-gallery><div class="rentitem__stage">${stage}${nav}</div>${thumbs}${gal}</div>`, more, rail });
   return `<section class="rentitem${out ? " is-out" : ""}" ${rentRootAttrs(ctx)}><div class="rentitem__top" data-rent-item data-id="${esc(rec.id)}" data-name="${esc(it.title)}" data-img="${esc(im.src)}" data-href="${esc(ctx._page ? localizeHref(ctx, ctx._page.path) : "")}" data-ok="${out ? 0 : 1}">` +
     `<div class="rentitem__gallery" data-rent-gallery><div class="rentitem__stage">${stage}${nav}</div>${thumbs}${gal}</div>${info}${buy}</div>` +
     (more ? `<div class="rentitem__more">${more}</div>` : "") + rail + rentCart(ctx) + `</section>`;

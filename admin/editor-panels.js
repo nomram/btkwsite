@@ -162,12 +162,13 @@ function panelBlock() {
     }
     case "rental": {
       const items = b.items || [], opts = b.options || [];
-      body = F(t("rent_look"), `<select data-bf="look">${[["a", t("rent_look_a")], ["b", t("rent_look_b")], ["c", t("rent_look_c")], ["d", t("rent_look_d")], ["e", t("rent_look_e")]].map(([v, l]) => `<option value="${v}" ${(b.look || "a") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`, t("rent_look_hint")) + F(t("rent_steps"), `<textarea data-bf="steps" data-t="lines" rows="3">${esc((b.steps || []).join("\n"))}</textarea>`, t("rent_steps_hint")) +
+      body = F(t("rent_look"), `<select data-bf="look">${[["m", t("rent_look_m")], ["a", t("rent_look_a")], ["b", t("rent_look_b")], ["c", t("rent_look_c")], ["d", t("rent_look_d")], ["e", t("rent_look_e")]].map(([v, l]) => `<option value="${v}" ${(b.look || "m") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`, t("rent_look_hint")) + F(t("rent_steps"), `<textarea data-bf="steps" data-t="lines" rows="3">${esc((b.steps || []).join("\n"))}</textarea>`, t("rent_steps_hint")) +
         items.map((it, ci) => `<div class="sub"><div class="row nowrap">${it.image ? `<img class="thumb" src="${esc(thumbUrl(it.image.replace("/assets/img/", "")))}" alt="">` : ""}<button class="btn sm ghost" data-act="mod-image" data-ci="${ci}">${esc(it.image ? t("change_image") : t("choose_image"))}</button>${ci > 0 ? `<button class="btn sm ghost" data-act="mod-up" data-ci="${ci}" title="${esc(t("move_up"))}">${IC.up}</button>` : ""}<button class="btn sm danger" data-act="mod-rm" data-ci="${ci}" title="${esc(t("delete"))}">${IC.trash}</button></div>
           <label class="chk"><input type="checkbox" data-bf="items.${ci}.cover" data-t="bool" ${it.cover ? "checked" : ""}> ${esc(t("rent_cover"))}</label>
           ${F(t("card_title"), inp(`items.${ci}.title`, it.title))}
           ${F(t("link_to"), `<div class="row nowrap"><input type="text" data-bf="items.${ci}.href" value="${esc(it.href || "")}" placeholder="${esc(t("no_link"))}"><button class="btn sm ghost" data-act="mod-link" data-ci="${ci}">${esc(t("choose"))}</button></div>`, t("rent_link_hint"))}
-          <div class="row nowrap">${F(t("rent_brand"), inp(`items.${ci}.brand`, it.brand))}${F(t("rent_cat"), inp(`items.${ci}.cat`, it.cat))}</div>
+          <div class="row nowrap">${F(t("rent_brand"), inp(`items.${ci}.brand`, it.brand))}          ${F(t("rent_plain"), `<textarea data-bf="items.${ci}.plain" rows="2">${esc(it.plain || "")}</textarea>`, t("rent_plain_hint"))}
+          ${F(t("card_text"), `<textarea data-bf="items.${ci}.text" rows="2">${esc(it.text || "")}</textarea>`)}
           ${F(t("card_text"), `<textarea data-bf="items.${ci}.text" rows="2">${esc(it.text || "")}</textarea>`)}
           ${F(t("modules_bullets"), `<textarea data-bf="items.${ci}.bullets" data-t="lines" rows="4">${esc((it.bullets || []).join("\n"))}</textarea>`, t("modules_bullets_hint"))}
           <label class="chk"><input type="checkbox" data-bf="items.${ci}.out" data-t="bool" ${it.out ? "checked" : ""}> ${esc(t("rent_out"))}</label>

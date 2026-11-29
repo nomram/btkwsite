@@ -179,7 +179,10 @@
     var state = { items: [], from: "", len: "", site: "" };
     try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (saved && Array.isArray(saved.items)) state = saved; } catch (e) { /* private window: the list just isn't kept */ }
     state.items = state.items.filter(function (x) { return x && x.id && x.name; });
-    function save() { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+    // the simple machine page has no request list: only the gallery and the picture viewer are used there
+    var simple = box.hasAttribute("data-rent-simple");
+    if (simple) state = { items: [], from: "", len: "", site: "" };
+    function save() { if (simple) return; try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
     function el(id) { for (var i = 0; i < items.length; i++) if (items[i].getAttribute("data-id") === id) return items[i]; return null; }
     // a machine that has become unavailable leaves the list
     state.items = state.items.filter(function (x) { var c = el(x.id); return !c || c.getAttribute("data-ok") === "1"; });
@@ -346,7 +349,7 @@
 
   // ---------- Hyrespark look (a to e): ?hyrv=b in the address, kept for this tab only; the preview pill offers the choice ----------
   (function () {
-    var r = document.querySelector(".rent[data-v]"); if (!r) return;
+    var r = document.querySelector(".rent[data-v]:not(.rent--min)"); if (!r) return;
     var m = /[?&]hyrv=([a-e])/.exec(location.search), v = m && m[1];
     try { if (v) sessionStorage.setItem("bk-hyrv", v); else v = sessionStorage.getItem("bk-hyrv"); } catch (e) {}
     if (v) r.setAttribute("data-v", v);
@@ -1818,7 +1821,7 @@
       });
       box.appendChild(vg);
     }
-    var hr = document.querySelector(".rent[data-v]");
+    var hr = document.querySelector(".rent[data-v]:not(.rent--min)");
     if (hr && window.__bkHyr) {
       var NAMES = sv ? { a: "Rutnät", b: "Lista", c: "Tabell", d: "Katalog", e: "Galleri" } : { a: "Grid", b: "List", c: "Table", d: "Catalogue", e: "Gallery" };
       var hg = document.createElement("span"); hg.className = "pv__v"; hg.innerHTML = "<b>" + (sv ? "Hyrespark" : "Rental") + "</b>";

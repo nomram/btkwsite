@@ -15,11 +15,12 @@
     "sv": {
       "title": "Hyrespark",
       "h1": "Hyrespark",
-      "lead": "Hyr borraggregat, borriggar och injekteringsanläggningar. Välj maskiner, lägg dem i din förfrågan och få ett hyrespris.",
+      "lead": "Hyr maskinen du behöver. Välj en maskin och skicka en förfrågan, så återkommer vi med pris och leveransdag.",
       "description": "Hyr borrmast för grävmaskin, borriggar och injekteringsanläggningar från TEI, Marini, HÄNY och Terra. Lägg maskinerna i en förfrågan och få hyrespris.",
       "blocks": [
         {
           "type": "rental",
+          "look": "m",
           "steps": [
             "Välj maskiner och tillval",
             "Ange startdatum, hyresperiod och ort",
@@ -36,6 +37,7 @@
               "cover": true,
               "alt": "TEI HEMH1000-20 med vinsch, klar för leverans",
               "text": "Borrmast för grävmaskin, komplett utrustad för stagborrning.",
+              "plain": "Borrar in stag i berg och jord. Monteras på en grävmaskin över 25 ton.",
               "bullets": [
                 "Slaglängd 6 m (längd 7,2 m)",
                 "Grävmaskin över 25 ton",
@@ -75,6 +77,7 @@
               "image": "/assets/img/hyr-mr6pn-1.webp",
               "cover": true,
               "text": "Kompakt, portabel pneumatisk mast för trånga utrymmen. Färdigmonterad för 1 m-stag, kan kortas för 0,5 m-stag.",
+              "plain": "Liten borrigg som går att bära in i källare och trånga utrymmen. Drivs med tryckluft.",
               "bullets": [
                 "Slaglängd upp till 1,2 m",
                 "Stänger T40 (kan justeras till T30 och T52)",
@@ -124,6 +127,7 @@
               "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
               "cover": true,
               "text": "Rotation med kontrollerad vibration för mikropålar och självborrande stag i svåra jordlager.",
+              "plain": "Borrar pålar och stag i lös eller stenig mark med hjälp av vibration. Monteras på grävmaskin eller borrigg.",
               "bullets": [
                 "Borrdjup ner till 80 m",
                 "Vridmoment max 15 kNm",
@@ -150,6 +154,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-310-ic-311",
               "image": "/assets/img/haeny-ic310-tile.webp",
               "text": "Kompakt injekteringsanläggning för cementslurry: mixer, omrörare och pump i en enhet.",
+              "plain": "Blandar och pumpar cementbruk för injektering. Allt i en enhet som är lätt att flytta.",
               "bullets": [
                 "Pumpkapacitet 1,5 m³/h",
                 "Maxtryck 100 bar",
@@ -194,6 +199,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-650-712v",
               "image": "/assets/img/haeny-ic650-712v-tile.webp",
               "text": "Större kompakt injekteringsanläggning för stag, jordspik och berginjektering.",
+              "plain": "Större anläggning som blandar och pumpar cementbruk, för stora injekteringsjobb.",
               "bullets": [
                 "Pumpkapacitet 4,9 m³/h",
                 "Maxtryck 88 bar",
@@ -222,6 +228,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-325-ic325-ccp",
               "image": "/assets/img/haeny-ic325-tile.webp",
               "text": "Som IC 310 men med dubbelpump för ett jämnare flöde.",
+              "plain": "Blandar och pumpar cementbruk med ett extra jämnt flöde. Allt i en enhet.",
               "bullets": [
                 "Pumpkapacitet 2 m³/h",
                 "Maxtryck 100 bar",
@@ -250,6 +257,7 @@
               "href": "/produkter/marini/crawlers/mr-c-30",
               "image": "/assets/img/marini-mrc-mr-c-30-tile.webp",
               "text": "Hydraulisk larvrigg, anpassad för inomhusarbete.",
+              "plain": "Borrigg på band, byggd för att borra inomhus.",
               "bullets": [
                 "Motoreffekt 33-55 kW",
                 "Matningskraft 35 kN",
@@ -295,11 +303,12 @@
     "en": {
       "title": "Rental fleet",
       "h1": "Rental fleet",
-      "lead": "Rent drilling attachments, drill rigs and grouting plants. Pick machines, add them to your request and get a rental price.",
+      "lead": "Rent the machine you need. Pick a machine and send a request, and we come back with a price and a delivery day.",
       "description": "Rent an excavator drill mast, drill rigs and grouting plants from TEI, Marini, HÄNY and Terra. Add the machines to one request and get a rental price.",
       "blocks": [
         {
           "type": "rental",
+          "look": "m",
           "steps": [
             "Pick machines and options",
             "Give a start date, rental period and place",
@@ -316,6 +325,7 @@
               "cover": true,
               "alt": "TEI HEMH1000-20 with winch, ready for delivery",
               "text": "Excavator drill mast, fully equipped for anchor drilling.",
+              "plain": "Drills anchors into rock and soil. Mounts on an excavator over 25 tonnes.",
               "bullets": [
                 "Stroke 6 m (length 7.2 m)",
                 "Excavator over 25 tonnes",
@@ -355,6 +365,7 @@
               "image": "/assets/img/hyr-mr6pn-1.webp",
               "cover": true,
               "text": "Compact, portable pneumatic mast for tight spaces. Set up for 1 m anchors, can be shortened for 0.5 m anchors.",
+              "plain": "Small drill rig that can be carried into basements and tight spaces. Runs on compressed air.",
               "bullets": [
                 "Stroke up to 1.2 m",
                 "T40 rods (can be adjusted to T30 and T52)",
@@ -404,6 +415,7 @@
               "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
               "cover": true,
               "text": "Rotation with controlled vibration for micropiles and self-drilling anchors in difficult soils.",
+              "plain": "Drills piles and anchors in loose or stony ground using vibration. Mounts on an excavator or drill rig.",
               "bullets": [
                 "Drilling depth down to 80 m",
                 "Torque max 15 kNm",
@@ -430,6 +442,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-310-ic-311",
               "image": "/assets/img/haeny-ic310-tile.webp",
               "text": "Compact grouting plant for cement grout: mixer, agitator and pump in one unit.",
+              "plain": "Mixes and pumps cement grout for grouting. All in one unit that is easy to move.",
               "bullets": [
                 "Pump capacity 1.5 m³/h",
                 "Max pressure 100 bar",
@@ -474,6 +487,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-650-712v",
               "image": "/assets/img/haeny-ic650-712v-tile.webp",
               "text": "Larger compact grouting plant for anchors, soil nails and rock grouting.",
+              "plain": "Larger plant that mixes and pumps cement grout, for big grouting jobs.",
               "bullets": [
                 "Pump capacity 4.9 m³/h",
                 "Max pressure 88 bar",
@@ -502,6 +516,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-325-ic325-ccp",
               "image": "/assets/img/haeny-ic325-tile.webp",
               "text": "Like the IC 310 but with a double pump for a smoother flow.",
+              "plain": "Mixes and pumps cement grout with an extra even flow. All in one unit.",
               "bullets": [
                 "Pump capacity 2 m³/h",
                 "Max pressure 100 bar",
@@ -530,6 +545,7 @@
               "href": "/produkter/marini/crawlers/mr-c-30",
               "image": "/assets/img/marini-mrc-mr-c-30-tile.webp",
               "text": "Hydraulic crawler rig, built for indoor work.",
+              "plain": "Tracked drill rig, built for drilling indoors.",
               "bullets": [
                 "Engine power 33-55 kW",
                 "Feed force 35 kN",
@@ -576,11 +592,12 @@
       "title": "Parque de alquiler",
       "h1": "Parque de alquiler",
       "navShort": "Alquiler",
-      "lead": "Alquile equipos de perforación, perforadoras y plantas de inyección. Elija las máquinas, añádalas a su solicitud y reciba un precio de alquiler.",
+      "lead": "Alquile la máquina que necesita. Elija una máquina y envíe una solicitud, y le respondemos con precio y día de entrega.",
       "description": "Alquile un mástil de perforación para excavadora, perforadoras y plantas de inyección de TEI, Marini, HÄNY y Terra. Una sola solicitud, precio de alquiler.",
       "blocks": [
         {
           "type": "rental",
+          "look": "m",
           "steps": [
             "Elija máquinas y opciones",
             "Indique fecha de inicio, periodo y lugar",
@@ -597,6 +614,7 @@
               "cover": true,
               "alt": "TEI HEMH1000-20 con cabrestante, lista para la entrega",
               "text": "Mástil de perforación para excavadora, completamente equipado para anclajes.",
+              "plain": "Perfora anclajes en roca y suelo. Se monta en una excavadora de más de 25 toneladas.",
               "bullets": [
                 "Carrera 6 m (longitud 7,2 m)",
                 "Excavadora de más de 25 toneladas",
@@ -636,6 +654,7 @@
               "image": "/assets/img/hyr-mr6pn-1.webp",
               "cover": true,
               "text": "Mástil neumático compacto y portátil para espacios reducidos. Montado para anclajes de 1 m, se puede acortar para 0,5 m.",
+              "plain": "Perforadora pequeña que se puede llevar a sótanos y espacios estrechos. Funciona con aire comprimido.",
               "bullets": [
                 "Carrera hasta 1,2 m",
                 "Barras T40 (ajustable a T30 y T52)",
@@ -685,6 +704,7 @@
               "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
               "cover": true,
               "text": "Rotación con vibración controlada para micropilotes y anclajes autoperforantes en suelos difíciles.",
+              "plain": "Perfora pilotes y anclajes en terreno suelto o pedregoso mediante vibración. Se monta en una excavadora o perforadora.",
               "bullets": [
                 "Profundidad hasta 80 m",
                 "Par máx. 15 kNm",
@@ -711,6 +731,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-310-ic-311",
               "image": "/assets/img/haeny-ic310-tile.webp",
               "text": "Planta de inyección compacta para lechada de cemento: mezclador, agitador y bomba en una unidad.",
+              "plain": "Mezcla y bombea lechada de cemento para inyección. Todo en una unidad fácil de mover.",
               "bullets": [
                 "Caudal 1,5 m³/h",
                 "Presión máx. 100 bar",
@@ -755,6 +776,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-650-712v",
               "image": "/assets/img/haeny-ic650-712v-tile.webp",
               "text": "Planta de inyección compacta más grande para anclajes, bulones e inyección en roca.",
+              "plain": "Planta más grande que mezcla y bombea lechada de cemento, para trabajos de inyección grandes.",
               "bullets": [
                 "Caudal 4,9 m³/h",
                 "Presión máx. 88 bar",
@@ -783,6 +805,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-325-ic325-ccp",
               "image": "/assets/img/haeny-ic325-tile.webp",
               "text": "Como la IC 310 pero con bomba doble para un caudal más uniforme.",
+              "plain": "Mezcla y bombea lechada de cemento con un caudal muy uniforme. Todo en una unidad.",
               "bullets": [
                 "Caudal 2 m³/h",
                 "Presión máx. 100 bar",
@@ -811,6 +834,7 @@
               "href": "/produkter/marini/crawlers/mr-c-30",
               "image": "/assets/img/marini-mrc-mr-c-30-tile.webp",
               "text": "Perforadora hidráulica sobre orugas, pensada para trabajos en interiores.",
+              "plain": "Perforadora sobre orugas, diseñada para perforar en interiores.",
               "bullets": [
                 "Potencia 33-55 kW",
                 "Fuerza de avance 35 kN",
@@ -856,11 +880,12 @@
     "no": {
       "title": "Utleiepark",
       "h1": "Utleiepark",
-      "lead": "Lei boreaggregater, borerigger og injiseringsanlegg. Velg maskiner, legg dem i forespørselen og få en leiepris.",
+      "lead": "Lei maskinen du trenger. Velg en maskin og send en forespørsel, så kommer vi tilbake med pris og leveringsdag.",
       "description": "Lei boremast for gravemaskin, borerigger og injiseringsanlegg fra TEI, Marini, HÄNY og Terra. Legg maskinene i én forespørsel og få leiepris.",
       "blocks": [
         {
           "type": "rental",
+          "look": "m",
           "steps": [
             "Velg maskiner og tilvalg",
             "Oppgi startdato, leieperiode og sted",
@@ -877,6 +902,7 @@
               "cover": true,
               "alt": "TEI HEMH1000-20 med vinsj, klar for levering",
               "text": "Boremast for gravemaskin, komplett utstyrt for stagboring.",
+              "plain": "Borer inn stag i fjell og jord. Monteres på en gravemaskin over 25 tonn.",
               "bullets": [
                 "Slaglengde 6 m (lengde 7,2 m)",
                 "Gravemaskin over 25 tonn",
@@ -916,6 +942,7 @@
               "image": "/assets/img/hyr-mr6pn-1.webp",
               "cover": true,
               "text": "Kompakt, portabel pneumatisk mast for trange rom. Ferdigmontert for 1 m stag, kan kortes for 0,5 m stag.",
+              "plain": "Liten borerigg som kan bæres inn i kjellere og trange rom. Drives med trykkluft.",
               "bullets": [
                 "Slaglengde opptil 1,2 m",
                 "Stenger T40 (kan justeres til T30 og T52)",
@@ -965,6 +992,7 @@
               "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
               "cover": true,
               "text": "Rotasjon med kontrollert vibrasjon for mikropeler og selvborende stag i vanskelige jordlag.",
+              "plain": "Borer peler og stag i løs eller steinete grunn ved hjelp av vibrasjon. Monteres på gravemaskin eller borerigg.",
               "bullets": [
                 "Boredybde ned til 80 m",
                 "Dreiemoment maks 15 kNm",
@@ -991,6 +1019,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-310-ic-311",
               "image": "/assets/img/haeny-ic310-tile.webp",
               "text": "Kompakt injiseringsanlegg for sementslurry: mikser, rører og pumpe i én enhet.",
+              "plain": "Blander og pumper sementmørtel for injeksjon. Alt i én enhet som er lett å flytte.",
               "bullets": [
                 "Pumpekapasitet 1,5 m³/t",
                 "Maks trykk 100 bar",
@@ -1035,6 +1064,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-650-712v",
               "image": "/assets/img/haeny-ic650-712v-tile.webp",
               "text": "Større kompakt injiseringsanlegg for stag, jordspiker og fjellinjisering.",
+              "plain": "Større anlegg som blander og pumper sementmørtel, for store injeksjonsjobber.",
               "bullets": [
                 "Pumpekapasitet 4,9 m³/t",
                 "Maks trykk 88 bar",
@@ -1063,6 +1093,7 @@
               "href": "/produkter/haeny/manuella-pumpar/ic-325-ic325-ccp",
               "image": "/assets/img/haeny-ic325-tile.webp",
               "text": "Som IC 310, men med dobbelpumpe for jevnere strømning.",
+              "plain": "Blander og pumper sementmørtel med ekstra jevn strøm. Alt i én enhet.",
               "bullets": [
                 "Pumpekapasitet 2 m³/t",
                 "Maks trykk 100 bar",
@@ -1091,6 +1122,7 @@
               "href": "/produkter/marini/crawlers/mr-c-30",
               "image": "/assets/img/marini-mrc-mr-c-30-tile.webp",
               "text": "Hydraulisk beltebor, tilpasset innendørsarbeid.",
+              "plain": "Borerigg på belter, bygget for boring innendørs.",
               "bullets": [
                 "Motoreffekt 33-55 kW",
                 "Matekraft 35 kN",

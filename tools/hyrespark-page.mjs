@@ -25,6 +25,7 @@ const MACHINES = [
     image: "/assets/img/hyr-hemh1000-1.webp", cover: true,
     alt: L("TEI HEMH1000-20 med vinsch, klar för leverans", "TEI HEMH1000-20 with winch, ready for delivery", "TEI HEMH1000-20 con cabrestante, lista para la entrega", "TEI HEMH1000-20 med vinsj, klar for levering"),
     text: L("Borrmast för grävmaskin, komplett utrustad för stagborrning.", "Excavator drill mast, fully equipped for anchor drilling.", "Mástil de perforación para excavadora, completamente equipado para anclajes.", "Boremast for gravemaskin, komplett utstyrt for stagboring."),
+    plain: L("Borrar in stag i berg och jord. Monteras på en grävmaskin över 25 ton.", "Drills anchors into rock and soil. Mounts on an excavator over 25 tonnes.", "Perfora anclajes en roca y suelo. Se monta en una excavadora de más de 25 toneladas.", "Borer inn stag i fjell og jord. Monteres på en gravemaskin over 25 tonn."),
     bullets: {
       sv: ["Slaglängd 6 m (längd 7,2 m)", "Grävmaskin över 25 ton", "Topphammare TE1000 med T76-nacke, för stag typ Ischebeck T52, T73 och T103", "Vinsch, centraliserare samt klämma och brytare (265 mm)", "Fäste S60, lätt att byta tack vare bultplatta"],
       en: ["Stroke 6 m (length 7.2 m)", "Excavator over 25 tonnes", "TE1000 drifter with T76 shank, for anchors such as Ischebeck T52, T73 and T103", "Winch, centralisers, clamp and breaker (265 mm)", "S60 mount, easy to change thanks to a bolt plate"],
@@ -43,6 +44,7 @@ const MACHINES = [
     image: "/assets/img/hyr-mr6pn-1.webp", cover: true, // our own photo first; the model pictures follow in the gallery
     pics: ["/assets/img/marini-mr-mr-6-pn-iso.webp", "/assets/img/marini-mr-mr-6-pn-p1.webp", "/assets/img/marini-mr-mr-6-pn-p5.webp", "/assets/img/marini-mr-mr-6-pn-p3.webp", "/assets/img/marini-mr-mr-6-pn-p4.webp"],
     text: L("Kompakt, portabel pneumatisk mast för trånga utrymmen. Färdigmonterad för 1 m-stag, kan kortas för 0,5 m-stag.", "Compact, portable pneumatic mast for tight spaces. Set up for 1 m anchors, can be shortened for 0.5 m anchors.", "Mástil neumático compacto y portátil para espacios reducidos. Montado para anclajes de 1 m, se puede acortar para 0,5 m.", "Kompakt, portabel pneumatisk mast for trange rom. Ferdigmontert for 1 m stag, kan kortes for 0,5 m stag."),
+    plain: L("Liten borrigg som går att bära in i källare och trånga utrymmen. Drivs med tryckluft.", "Small drill rig that can be carried into basements and tight spaces. Runs on compressed air.", "Perforadora pequeña que se puede llevar a sótanos y espacios estrechos. Funciona con aire comprimido.", "Liten borerigg som kan bæres inn i kjellere og trange rom. Drives med trykkluft."),
     bullets: {
       sv: ["Slaglängd upp till 1,2 m", "Stänger T40 (kan justeras till T30 och T52)", "Topphammare MA 100S 3R (pneumatisk)", "Luftbehov minst 10 000 l/min vid 6 bar", "Vikt cirka 300 kg"],
       en: ["Stroke up to 1.2 m", "T40 rods (can be adjusted to T30 and T52)", "MA 100S 3R drifter (pneumatic)", "Air demand at least 10,000 l/min at 6 bar", "Weight about 300 kg"],
@@ -59,6 +61,7 @@ const MACHINES = [
     image: "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp", cover: true, // the maker site file named vd100 shows the VD150
     pics: ["/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp", "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-2.webp"],
     text: L("Rotation med kontrollerad vibration för mikropålar och självborrande stag i svåra jordlager.", "Rotation with controlled vibration for micropiles and self-drilling anchors in difficult soils.", "Rotación con vibración controlada para micropilotes y anclajes autoperforantes en suelos difíciles.", "Rotasjon med kontrollert vibrasjon for mikropeler og selvborende stag i vanskelige jordlag."),
+    plain: L("Borrar pålar och stag i lös eller stenig mark med hjälp av vibration. Monteras på grävmaskin eller borrigg.", "Drills piles and anchors in loose or stony ground using vibration. Mounts on an excavator or drill rig.", "Perfora pilotes y anclajes en terreno suelto o pedregoso mediante vibración. Se monta en una excavadora o perforadora.", "Borer peler og stag i løs eller steinete grunn ved hjelp av vibrasjon. Monteres på gravemaskin eller borerigg."),
     bullets: {
       sv: ["Borrdjup ner till 80 m", "Vridmoment max 15 kNm", "Dragkraft upp till 100 kN", "Bärare cirka 12-16 ton", "Vikt 1 050 kg"],
       en: ["Drilling depth down to 80 m", "Torque max 15 kNm", "Pull force up to 100 kN", "Carrier about 12-16 tonnes", "Weight 1,050 kg"],
@@ -71,6 +74,7 @@ const MACHINES = [
     image: "/assets/img/haeny-ic310-tile.webp",
     pics: ["/assets/img/haeny-manuella-pumpar-ic-310-ic-311-2.webp", "/assets/img/haeny-manuella-pumpar-ic-310-ic-311-3.webp", "/assets/img/haeny-manuella-pumpar-ic-310-ic-311-4.webp", "/assets/img/haeny-manuella-pumpar-ic-310-ic-311-5.webp", "/assets/img/haeny-manuella-pumpar-ic-310-ic-311-6.webp", "/assets/img/haeny-ic310-dim.webp"],
     text: L("Kompakt injekteringsanläggning för cementslurry: mixer, omrörare och pump i en enhet.", "Compact grouting plant for cement grout: mixer, agitator and pump in one unit.", "Planta de inyección compacta para lechada de cemento: mezclador, agitador y bomba en una unidad.", "Kompakt injiseringsanlegg for sementslurry: mikser, rører og pumpe i én enhet."),
+    plain: L("Blandar och pumpar cementbruk för injektering. Allt i en enhet som är lätt att flytta.", "Mixes and pumps cement grout for grouting. All in one unit that is easy to move.", "Mezcla y bombea lechada de cemento para inyección. Todo en una unidad fácil de mover.", "Blander og pumper sementmørtel for injeksjon. Alt i én enhet som er lett å flytte."),
     bullets: {
       sv: ["Pumpkapacitet 1,5 m³/h", "Maxtryck 100 bar", "Mixer 100 l, omrörare 150 l", "Vikt 625 kg"],
       en: ["Pump capacity 1.5 m³/h", "Max pressure 100 bar", "Mixer 100 l, agitator 150 l", "Weight 625 kg"],
@@ -83,6 +87,7 @@ const MACHINES = [
     image: "/assets/img/haeny-ic650-712v-tile.webp",
     pics: ["/assets/img/haeny-ic650-712v-model.webp", "/assets/img/haeny-ic650-712v-dim.webp"],
     text: L("Större kompakt injekteringsanläggning för stag, jordspik och berginjektering.", "Larger compact grouting plant for anchors, soil nails and rock grouting.", "Planta de inyección compacta más grande para anclajes, bulones e inyección en roca.", "Større kompakt injiseringsanlegg for stag, jordspiker og fjellinjisering."),
+    plain: L("Större anläggning som blandar och pumpar cementbruk, för stora injekteringsjobb.", "Larger plant that mixes and pumps cement grout, for big grouting jobs.", "Planta más grande que mezcla y bombea lechada de cemento, para trabajos de inyección grandes.", "Større anlegg som blander og pumper sementmørtel, for store injeksjonsjobber."),
     bullets: {
       sv: ["Pumpkapacitet 4,9 m³/h", "Maxtryck 88 bar", "Mixer 260 l, omrörare 350 l", "Vikt 1 130 kg"],
       en: ["Pump capacity 4.9 m³/h", "Max pressure 88 bar", "Mixer 260 l, agitator 350 l", "Weight 1,130 kg"],
@@ -95,6 +100,7 @@ const MACHINES = [
     image: "/assets/img/haeny-ic325-tile.webp",
     pics: ["/assets/img/haeny-manuella-pumpar-ic-325-ic325-ccp-2.webp", "/assets/img/haeny-ic325-dim.webp"],
     text: L("Som IC 310 men med dubbelpump för ett jämnare flöde.", "Like the IC 310 but with a double pump for a smoother flow.", "Como la IC 310 pero con bomba doble para un caudal más uniforme.", "Som IC 310, men med dobbelpumpe for jevnere strømning."),
+    plain: L("Blandar och pumpar cementbruk med ett extra jämnt flöde. Allt i en enhet.", "Mixes and pumps cement grout with an extra even flow. All in one unit.", "Mezcla y bombea lechada de cemento con un caudal muy uniforme. Todo en una unidad.", "Blander og pumper sementmørtel med ekstra jevn strøm. Alt i én enhet."),
     bullets: {
       sv: ["Pumpkapacitet 2 m³/h", "Maxtryck 100 bar", "Två kolvar (dubbelpump)", "Vikt 700 kg"],
       en: ["Pump capacity 2 m³/h", "Max pressure 100 bar", "Two pistons (double pump)", "Weight 700 kg"],
@@ -107,6 +113,7 @@ const MACHINES = [
     image: "/assets/img/marini-mrc-mr-c-30-tile.webp",
     pics: ["/assets/img/marini-mrc-mr-c-30-iso.webp", "/assets/img/marini-mrc-mr-c-30-p1.webp", "/assets/img/marini-mrc-mr-c-30-p2.webp", "/assets/img/marini-mrc-mr-c-30-p3.webp", "/assets/img/marini-mrc-mr-c-30-side.webp"],
     text: L("Hydraulisk larvrigg, anpassad för inomhusarbete.", "Hydraulic crawler rig, built for indoor work.", "Perforadora hidráulica sobre orugas, pensada para trabajos en interiores.", "Hydraulisk beltebor, tilpasset innendørsarbeid."),
+    plain: L("Borrigg på band, byggd för att borra inomhus.", "Tracked drill rig, built for drilling indoors.", "Perforadora sobre orugas, diseñada para perforar en interiores.", "Borerigg på belter, bygget for boring innendørs."),
     bullets: {
       sv: ["Motoreffekt 33-55 kW", "Matningskraft 35 kN", "Slaglängd 1 200-2 200 mm", "Vikt 3 000 + 2 000 kg"],
       en: ["Engine power 33-55 kW", "Feed force 35 kN", "Stroke 1,200-2,200 mm", "Weight 3,000 + 2,000 kg"],
@@ -119,25 +126,25 @@ const MACHINES = [
 const PAGE = {
   sv: {
     title: "Hyrespark", h1: "Hyrespark",
-    lead: "Hyr borraggregat, borriggar och injekteringsanläggningar. Välj maskiner, lägg dem i din förfrågan och få ett hyrespris.",
+    lead: "Hyr maskinen du behöver. Välj en maskin och skicka en förfrågan, så återkommer vi med pris och leveransdag.",
     description: "Hyr borrmast för grävmaskin, borriggar och injekteringsanläggningar från TEI, Marini, HÄNY och Terra. Lägg maskinerna i en förfrågan och få hyrespris.",
     steps: ["Välj maskiner och tillval", "Ange startdatum, hyresperiod och ort", "Vi återkommer med hyrespris och när maskinen är ledig"],
   },
   en: {
     title: "Rental fleet", h1: "Rental fleet",
-    lead: "Rent drilling attachments, drill rigs and grouting plants. Pick machines, add them to your request and get a rental price.",
+    lead: "Rent the machine you need. Pick a machine and send a request, and we come back with a price and a delivery day.",
     description: "Rent an excavator drill mast, drill rigs and grouting plants from TEI, Marini, HÄNY and Terra. Add the machines to one request and get a rental price.",
     steps: ["Pick machines and options", "Give a start date, rental period and place", "We come back with the rental price and when the machine is free"],
   },
   es: {
     title: "Parque de alquiler", h1: "Parque de alquiler", navShort: "Alquiler",
-    lead: "Alquile equipos de perforación, perforadoras y plantas de inyección. Elija las máquinas, añádalas a su solicitud y reciba un precio de alquiler.",
+    lead: "Alquile la máquina que necesita. Elija una máquina y envíe una solicitud, y le respondemos con precio y día de entrega.",
     description: "Alquile un mástil de perforación para excavadora, perforadoras y plantas de inyección de TEI, Marini, HÄNY y Terra. Una sola solicitud, precio de alquiler.",
     steps: ["Elija máquinas y opciones", "Indique fecha de inicio, periodo y lugar", "Le respondemos con el precio y cuándo está libre la máquina"],
   },
   no: {
     title: "Utleiepark", h1: "Utleiepark",
-    lead: "Lei boreaggregater, borerigger og injiseringsanlegg. Velg maskiner, legg dem i forespørselen og få en leiepris.",
+    lead: "Lei maskinen du trenger. Velg en maskin og send en forespørsel, så kommer vi tilbake med pris og leveringsdag.",
     description: "Lei boremast for gravemaskin, borerigger og injiseringsanlegg fra TEI, Marini, HÄNY og Terra. Legg maskinene i én forespørsel og få leiepris.",
     steps: ["Velg maskiner og tilvalg", "Oppgi startdato, leieperiode og sted", "Vi kommer tilbake med leiepris og når maskinen er ledig"],
   },
@@ -152,6 +159,7 @@ for (const l of LANGS) {
     if (m.cover) it.cover = true;
     if (m.alt) it.alt = m.alt[l];
     it.text = m.text[l];
+    if (m.plain) it.plain = m.plain[l];
     it.bullets = m.bullets[l];
     if (m.out) it.out = true;
     if (m.options) it.options = m.options;
@@ -163,7 +171,7 @@ for (const l of LANGS) {
   });
   i18n[l] = {
     title: p.title, h1: p.h1, ...(p.navShort ? { navShort: p.navShort } : {}), lead: p.lead, description: p.description,
-    blocks: [{ type: "rental", steps: p.steps, items, options: [{ key: "dpvh", title: "DPV-H dataloggare".replace("dataloggare", { sv: "dataloggare", en: "data logger", es: "registrador de datos", no: "datalogger" }[l]), text: DPVH[l], href: "/produkter/haeny/manuella-pumpar/dataloggare-dpv" }] }],
+    blocks: [{ type: "rental", look: "m", steps: p.steps, items, options: [{ key: "dpvh", title: "DPV-H dataloggare".replace("dataloggare", { sv: "dataloggare", en: "data logger", es: "registrador de datos", no: "datalogger" }[l]), text: DPVH[l], href: "/produkter/haeny/manuella-pumpar/dataloggare-dpv" }] }],
   };
 }
 

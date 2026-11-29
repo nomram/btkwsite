@@ -60,7 +60,7 @@ function visitBlock(b, pre, P, cb) {
   if (b.type === "rental") {
     (b.steps || []).forEach((x, n) => cb(id(`steps.${n}`), x, (v) => (b.steps[n] = v)));
     (b.items || []).forEach((it, j) => {
-      for (const k of ["cat", "text", "alt"]) if (it[k]) cb(id(`items.${j}.${k}`), it[k], (v) => (it[k] = v));
+      for (const k of ["cat", "text", "plain", "alt"]) if (it[k]) cb(id(`items.${j}.${k}`), it[k], (v) => (it[k] = v));
       (it.bullets || []).forEach((x, n) => cb(id(`items.${j}.bullets.${n}`), x, (v) => (it.bullets[n] = v)));
       (it.photos || []).forEach((p, n) => { if (p.alt) cb(id(`items.${j}.photos.${n}.alt`), p.alt, (v) => (p.alt = v)); });
     });
