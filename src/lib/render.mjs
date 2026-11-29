@@ -775,9 +775,9 @@ function renderModules(ctx, b) {
   const li = items.map((it, i) => {
     const href = it.href ? (/^https?:/.test(it.href) ? it.href : localizeHref(ctx, it.href)) : "";
     const minfo = it.image && !ctx.edit && layout !== "tiles" ? ctx.image(it.image) : null;
-    const mbaked = !!(minfo && minfo.tilesq);
+    const mbaked = !!(minfo && minfo.tilesq) && !b.photo; // photo modules show the whole photo, not the square tile
     const img = mbaked ? `<img class="module__img" src="/assets/img/${esc(minfo.name)}-tilesq.webp" width="640" height="640" alt="${esc(it.alt || it.title || "")}" loading="lazy" decoding="async">` : it.image ? imgTag(ctx, it.image, it.alt || it.title || "", { cls: "module__img", sizes: layout === "compact" ? "180px" : layout === "tiles" ? "(min-width: 900px) 560px, 100vw" : "(min-width: 900px) 330px, 90vw" }) : "";
-    const media = img ? (href ? `<a class="module__media${mbaked ? " module__media--tile" : ""}" href="${esc(href)}" tabindex="-1" aria-hidden="true">${img}</a>` : `<span class="module__media${mbaked ? " module__media--tile" : ""}">${img}</span>`) : "";
+    const media = img ? (href ? `<a class="module__media${mbaked ? " module__media--tile" : ""}${it.fit === "contain" ? " module__media--contain" : ""}" href="${esc(href)}" tabindex="-1" aria-hidden="true">${img}</a>` : `<span class="module__media${mbaked ? " module__media--tile" : ""}${it.fit === "contain" ? " module__media--contain" : ""}">${img}</span>`) : "";
     const title = it.title ? `<h${lvl} class="module__title"${editFld(ctx, `items.${i}.title`)}>${href ? `<a href="${esc(href)}">${esc(it.title)}</a>` : esc(it.title)}</h${lvl}>` : "";
     const text = it.text || ctx.edit ? `<p class="module__text"${editFld(ctx, `items.${i}.text`)}>${esc(it.text || "")}</p>` : "";
     const bullets = (it.bullets || []).length ? `<ul class="module__list">${it.bullets.map((x) => `<li>${ctx.edit ? esc(x) : localizeHtml(ctx, x)}</li>`).join("")}</ul>` : "";
@@ -798,7 +798,7 @@ function renderModules(ctx, b) {
       : "";
     return `<li class="module">${media}<div class="module__body">${title}${text}${bullets}${go || doc ? `<div class="module__actions">${go}${doc}</div>` : ""}</div></li>`;
   }).join("");
-  return `<ul class="modules modules--${layout}${b.square ? " modules--sq" : ""}${b.narrow ? " modules--narrow" : ""}${b.zoom ? " modules--zoom" : ""}" style="--cols:${cols}">${li}</ul>`;
+  return `<ul class="modules modules--${layout}${b.square ? " modules--sq" : ""}${b.narrow ? " modules--narrow" : ""}${b.zoom ? " modules--zoom" : ""}${b.photo ? " modules--photo" : ""}" style="--cols:${cols}">${li}</ul>`;
 }
 
 // ---------- Hyrespark (rental fleet) ----------
@@ -1113,7 +1113,7 @@ function renderFxImage(ctx, b) {
     return `<span class="fx__c" data-dir="${c.dir === "l" ? "l" : "r"}"><button type="button" class="fx__dot" style="left:${x}%;top:${y}%" aria-label="${esc(c.text)}"></button>` +
       `<svg class="fx__line" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="M${px(x, W).toFixed(1)} ${px(y, H).toFixed(1)}L${px(lx, W).toFixed(1)} ${px(ly, H).toFixed(1)}" style="--len:${Math.ceil(len) + 1}"/></svg>` +
       (c.image
-        ? `<span class="fx__label fx__card${c.v === "d" ? " is-below" : ""}" style="left:${lx}%;top:${ly}%;width:${Number(c.iw) || 30}%"><span class="fx__cap">${esc(c.text)}</span>${imgTag(ctx, c.image, c.alt || c.text, { sizes: "(min-width: 900px) 300px, 60vw" })}</span></span>`
+        ? `<span class="fx__label fx__card${c.v === "d" ? " is-below" : ""}${c.ih ? " fx__card--fill" : ""}${c.mirror ? " fx__card--mirror" : ""}" style="left:${lx}%;top:${ly}%;width:${Number(c.iw) || 30}%${c.ih ? `;height:${Number(c.ih)}%` : ""}"><span class="fx__cap">${esc(c.text)}</span>${imgTag(ctx, c.image, c.alt || c.text, { sizes: "(min-width: 900px) 300px, 60vw" })}</span></span>`
         : `<span class="fx__label" style="left:${lx}%;top:${ly}%">${esc(c.text)}</span></span>`);
   }).join("");
   // labels outside the picture need room above or below it (percent of the width: the picture's height is W/H of its width)
@@ -1763,7 +1763,7 @@ export function renderMain(ctx, page, t) {
       `${page.image ? `<figure class="container ahead__fig">${imgTag(ctx, page.image, "", { eager: true, sizes: "(min-width: 1240px) 1200px, 100vw" }).replace('loading="lazy"', 'loading="eager"')}</figure>` : ""}</header>`
     : "";
   const hero = isArticle ? articleHead : heroImg
-    ? `<section class="hero${isHome ? " hero--home" : ""}${split ? " hero--split" : ""}${solo ? " hero--solo" : ""}"${isHome && display ? ' data-v="a"' : ""}${split && !solo ? ' data-show="both"' : ""}>${split ? splitImgs : heroImgTag(ctx, page, heroImg)}<div class="hero__shade"></div>${split && !solo ? '<span class="hero__seam"></span>' : ""}${heroInner}${isHome && !ctx.edit ? `<a class="hero__scroll" href="#start" aria-label="${esc(ctx.ui.scroll_down || "Scrolla ner")}">${ICON.chevronDown}</a>` : ""}</section>`
+    ? `<section class="hero${isHome ? " hero--home" : ""}${split ? " hero--split" : ""}${solo ? " hero--solo" : ""}"${isHome && display ? ' data-v="a"' : ""}${split && !solo ? ' data-show="both"' : ""}>${split ? splitImgs : heroImgTag(ctx, page, heroImg)}<div class="hero__shade"></div>${isHome ? '<span class="hero__focus" aria-hidden="true"></span>' : ""}${split && !solo ? '<span class="hero__seam"></span>' : ""}${heroInner}${isHome && !ctx.edit ? `<a class="hero__scroll" href="#start" aria-label="${esc(ctx.ui.scroll_down || "Scrolla ner")}">${ICON.chevronDown}</a>` : ""}</section>`
     : `<section class="page-head${page.template === "about" ? " page-head--center" : ""}"><div class="container">${page.template === "about" ? "" : eyebrow}<h1${pageFld("h1")}>${esc(title)}</h1>${t.lead && !ctx.edit ? `<p class="page-head__lead">${esc(t.lead)}</p>` : ""}</div></section>`;
   const ownRel = flatBlocks(t.blocks || []).filter((x) => x.type === "related");
   const ownHrefs = new Set(ownRel.flatMap((x) => (x.items || []).map((i) => i && i.href)));

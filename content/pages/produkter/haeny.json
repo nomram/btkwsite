@@ -262,13 +262,15 @@
                 {
                   "x": 35,
                   "y": 50,
-                  "lx": 48.7,
-                  "ly": 98.8,
+                  "lx": 44,
+                  "ly": 100,
                   "dir": "r",
                   "v": "u",
-                  "iw": 35.5,
+                  "iw": 56,
                   "image": "/assets/img/haeny-4.webp",
-                  "text": "Genomskärning"
+                  "text": "Genomskärning",
+                  "ih": 100,
+                  "mirror": true
                 }
               ]
             }
@@ -339,56 +341,31 @@
           ]
         },
         {
-          "type": "heading",
-          "level": 2,
-          "text": "Registrering och styrning",
-          "gen": true
-        },
-        {
           "type": "modules",
-          "layout": "tiles",
-          "columns": 4,
-          "square": true,
-          "more": false,
+          "layout": "cards",
+          "columns": 2,
+          "photo": true,
+          "more": true,
           "items": [
             {
               "title": "Dataloggare (DPV-H)",
+              "text": "Visar och loggar tryck, flöde och volym under injekteringen, och sparar allt på USB för protokollet.",
               "image": "/assets/img/haeny-tile-dpv.webp",
               "alt": "Dataloggare (DPV-H)",
               "href": "/produkter/haeny/manuella-pumpar/dataloggare-dpv",
               "width": 1000,
-              "height": 1000
-            }
-          ],
-          "gen": true
-        },
-        {
-          "type": "columns",
-          "ratio": "40-60",
-          "left": [
+              "height": 1000,
+              "fit": "contain"
+            },
             {
-              "type": "image",
-              "src": "/assets/img/ahlm-st-5-2.webp",
+              "title": "Silon",
+              "text": "En silo tillsammans med pumpen ger jämn och kontinuerlig materialtillförsel, minskar hanteringen av storsäckar och kan förses med skruvtransportör för automatisk matning.",
+              "image": "/assets/img/ahlm-st-5-2.webp",
               "alt": "Silon",
+              "href": "/produkter/ahlm/st-5",
+              "cta": "Läs mer",
               "width": 1502,
               "height": 897
-            }
-          ],
-          "right": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Silon"
-            },
-            {
-              "type": "text",
-              "html": "En silo tillsammans med pumpen ger jämn och kontinuerlig materialtillförsel, minskar hanteringen av storsäckar och kan förses med skruvtransportör för automatisk matning. Klicka på \"Läs mer\" för ett exempel på en silo vi rekommenderar."
-            },
-            {
-              "type": "button",
-              "kind": "link",
-              "text": "Läs mer",
-              "href": "/produkter/ahlm/st-5"
             }
           ]
         },
@@ -703,13 +680,15 @@
                 {
                   "x": 35,
                   "y": 50,
-                  "lx": 48.7,
-                  "ly": 98.8,
+                  "lx": 44,
+                  "ly": 100,
                   "dir": "r",
                   "v": "u",
-                  "iw": 35.5,
+                  "iw": 56,
                   "image": "/assets/img/haeny-4.webp",
-                  "text": "Cutaway"
+                  "text": "Cutaway",
+                  "ih": 100,
+                  "mirror": true
                 }
               ]
             }
@@ -780,56 +759,31 @@
           ]
         },
         {
-          "type": "heading",
-          "level": 2,
-          "text": "Recording and control",
-          "gen": true
-        },
-        {
           "type": "modules",
-          "layout": "tiles",
-          "columns": 4,
-          "square": true,
-          "more": false,
+          "layout": "cards",
+          "columns": 2,
+          "photo": true,
+          "more": true,
           "items": [
             {
               "title": "Data logger (DPV-H)",
+              "text": "Shows and logs pressure, flow and volume while grouting, and saves it all to USB for the report.",
               "image": "/assets/img/haeny-tile-dpv.webp",
               "alt": "Data logger (DPV-H)",
               "href": "/produkter/haeny/manuella-pumpar/dataloggare-dpv",
               "width": 1000,
-              "height": 1000
-            }
-          ],
-          "gen": true
-        },
-        {
-          "type": "columns",
-          "ratio": "40-60",
-          "left": [
+              "height": 1000,
+              "fit": "contain"
+            },
             {
-              "type": "image",
-              "src": "/assets/img/ahlm-st-5-2.webp",
+              "title": "Silo",
+              "text": "Combining the pump with a silo gives an even, continuous supply of material, reduces the handling of big bags and can be fitted with a screw conveyor for automatic feeding.",
+              "image": "/assets/img/ahlm-st-5-2.webp",
               "alt": "Silo",
+              "href": "/produkter/ahlm/st-5",
+              "cta": "Read more",
               "width": 1502,
               "height": 897
-            }
-          ],
-          "right": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Silo"
-            },
-            {
-              "type": "text",
-              "html": "Combining the pump with a silo gives an even, continuous supply of material, reduces the handling of big bags and can be fitted with a screw conveyor for automatic feeding. Click “Read more” for an example of a silo we recommend."
-            },
-            {
-              "type": "button",
-              "kind": "link",
-              "text": "Read more",
-              "href": "/produkter/ahlm/st-5"
             }
           ]
         },
@@ -1145,13 +1099,15 @@
                 {
                   "x": 35,
                   "y": 50,
-                  "lx": 48.7,
-                  "ly": 98.8,
+                  "lx": 44,
+                  "ly": 100,
                   "dir": "r",
                   "v": "u",
-                  "iw": 35.5,
+                  "iw": 56,
                   "image": "/assets/img/haeny-4.webp",
-                  "text": "Corte"
+                  "text": "Corte",
+                  "ih": 100,
+                  "mirror": true
                 }
               ]
             }
@@ -1222,56 +1178,31 @@
           ]
         },
         {
-          "type": "heading",
-          "level": 2,
-          "text": "Registro y control",
-          "gen": true
-        },
-        {
           "type": "modules",
-          "layout": "tiles",
-          "columns": 4,
-          "square": true,
-          "more": false,
+          "layout": "cards",
+          "columns": 2,
+          "photo": true,
+          "more": true,
           "items": [
             {
               "title": "Registrador de datos (DPV-H)",
+              "text": "Muestra y registra presión, caudal y volumen durante la inyección, y lo guarda todo en USB para el informe.",
               "image": "/assets/img/haeny-tile-dpv.webp",
               "alt": "Registrador de datos (DPV-H)",
               "href": "/produkter/haeny/manuella-pumpar/dataloggare-dpv",
               "width": 1000,
-              "height": 1000
-            }
-          ],
-          "gen": true
-        },
-        {
-          "type": "columns",
-          "ratio": "40-60",
-          "left": [
+              "height": 1000,
+              "fit": "contain"
+            },
             {
-              "type": "image",
-              "src": "/assets/img/ahlm-st-5-2.webp",
+              "title": "Silo",
+              "text": "Combinar la bomba con un silo garantiza un suministro de material uniforme y continuo, reduce el manejo de big bags y puede equiparse con un tornillo transportador para la alimentación automática.",
+              "image": "/assets/img/ahlm-st-5-2.webp",
               "alt": "Silo",
+              "href": "/produkter/ahlm/st-5",
+              "cta": "Leer más",
               "width": 1502,
               "height": 897
-            }
-          ],
-          "right": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Silo"
-            },
-            {
-              "type": "text",
-              "html": "Combinar la bomba con un silo garantiza un suministro de material uniforme y continuo, reduce el manejo de big bags y puede equiparse con un tornillo transportador para la alimentación automática. Haga clic en «Leer más» para ver un ejemplo de silo que recomendamos."
-            },
-            {
-              "type": "button",
-              "kind": "link",
-              "text": "Leer más",
-              "href": "/produkter/ahlm/st-5"
             }
           ]
         },
@@ -1586,13 +1517,15 @@
                 {
                   "x": 35,
                   "y": 50,
-                  "lx": 48.7,
-                  "ly": 98.8,
+                  "lx": 44,
+                  "ly": 100,
                   "dir": "r",
                   "v": "u",
-                  "iw": 35.5,
+                  "iw": 56,
                   "image": "/assets/img/haeny-4.webp",
-                  "text": "Snitt"
+                  "text": "Snitt",
+                  "ih": 100,
+                  "mirror": true
                 }
               ]
             }
@@ -1663,56 +1596,31 @@
           ]
         },
         {
-          "type": "heading",
-          "level": 2,
-          "text": "Registrering og styring",
-          "gen": true
-        },
-        {
           "type": "modules",
-          "layout": "tiles",
-          "columns": 4,
-          "square": true,
-          "more": false,
+          "layout": "cards",
+          "columns": 2,
+          "photo": true,
+          "more": true,
           "items": [
             {
               "title": "Datalogger (DPV-H)",
+              "text": "Viser og logger trykk, strømning og volum under injeksjonen, og lagrer alt på USB for protokollen.",
               "image": "/assets/img/haeny-tile-dpv.webp",
               "alt": "Datalogger (DPV-H)",
               "href": "/produkter/haeny/manuella-pumpar/dataloggare-dpv",
               "width": 1000,
-              "height": 1000
-            }
-          ],
-          "gen": true
-        },
-        {
-          "type": "columns",
-          "ratio": "40-60",
-          "left": [
+              "height": 1000,
+              "fit": "contain"
+            },
             {
-              "type": "image",
-              "src": "/assets/img/ahlm-st-5-2.webp",
+              "title": "Silo",
+              "text": "En silo sammen med pumpen gir jevn og kontinuerlig materialtilførsel, reduserer håndteringen av storsekker og kan utstyres med skruetransportør for automatisk mating.",
+              "image": "/assets/img/ahlm-st-5-2.webp",
               "alt": "Silo",
+              "href": "/produkter/ahlm/st-5",
+              "cta": "Les mer",
               "width": 1502,
               "height": 897
-            }
-          ],
-          "right": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Silo"
-            },
-            {
-              "type": "text",
-              "html": "En silo sammen med pumpen gir jevn og kontinuerlig materialtilførsel, reduserer håndteringen av storsekker og kan utstyres med skruetransportør for automatisk mating. Klikk på «Les mer» for et eksempel på en silo vi anbefaler."
-            },
-            {
-              "type": "button",
-              "kind": "link",
-              "text": "Les mer",
-              "href": "/produkter/ahlm/st-5"
             }
           ]
         },
@@ -2027,13 +1935,15 @@
                 {
                   "x": 35,
                   "y": 50,
-                  "lx": 48.7,
-                  "ly": 98.8,
+                  "lx": 44,
+                  "ly": 100,
                   "dir": "r",
                   "v": "u",
-                  "iw": 35.5,
+                  "iw": 56,
                   "image": "/assets/img/haeny-4.webp",
-                  "text": "Pjūvis"
+                  "text": "Pjūvis",
+                  "ih": 100,
+                  "mirror": true
                 }
               ]
             }
@@ -2104,56 +2014,31 @@
           ]
         },
         {
-          "type": "heading",
-          "level": 2,
-          "text": "Registravimas ir valdymas",
-          "gen": true
-        },
-        {
           "type": "modules",
-          "layout": "tiles",
-          "columns": 4,
-          "square": true,
-          "more": false,
+          "layout": "cards",
+          "columns": 2,
+          "photo": true,
+          "more": true,
           "items": [
             {
               "title": "Duomenų registratorius (DPV-H)",
+              "text": "Injektavimo metu rodo ir registruoja slėgį, srautą ir tūrį, o viską išsaugo USB laikmenoje ataskaitai.",
               "image": "/assets/img/haeny-tile-dpv.webp",
               "alt": "Duomenų registratorius (DPV-H)",
               "href": "/produkter/haeny/manuella-pumpar/dataloggare-dpv",
               "width": 1000,
-              "height": 1000
-            }
-          ],
-          "gen": true
-        },
-        {
-          "type": "columns",
-          "ratio": "40-60",
-          "left": [
+              "height": 1000,
+              "fit": "contain"
+            },
             {
-              "type": "image",
-              "src": "/assets/img/ahlm-st-5-2.webp",
+              "title": "Silosai",
+              "text": "Siurblį derinant su silosu užtikrinamas tolygus ir nepertraukiamas medžiagos tiekimas, mažiau tvarkoma didmaišių, o sraigtinis konvejeris leidžia tiekti automatiškai.",
+              "image": "/assets/img/ahlm-st-5-2.webp",
               "alt": "Silosai",
+              "href": "/produkter/ahlm/st-5",
+              "cta": "Skaityti daugiau",
               "width": 1502,
               "height": 897
-            }
-          ],
-          "right": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Silosai"
-            },
-            {
-              "type": "text",
-              "html": "Siurblį derinant su silosu užtikrinamas tolygus ir nepertraukiamas medžiagos tiekimas, mažiau tvarkoma didmaišių, o sraigtinis konvejeris leidžia tiekti automatiškai. Spustelėkite „Skaityti daugiau“, kad pamatytumėte mūsų rekomenduojamo siloso pavyzdį."
-            },
-            {
-              "type": "button",
-              "kind": "link",
-              "text": "Skaityti daugiau",
-              "href": "/produkter/ahlm/st-5"
             }
           ]
         },
@@ -2468,13 +2353,15 @@
                 {
                   "x": 35,
                   "y": 50,
-                  "lx": 48.7,
-                  "ly": 98.8,
+                  "lx": 44,
+                  "ly": 100,
                   "dir": "r",
                   "v": "u",
-                  "iw": 35.5,
+                  "iw": 56,
                   "image": "/assets/img/haeny-4.webp",
-                  "text": "Griezums"
+                  "text": "Griezums",
+                  "ih": 100,
+                  "mirror": true
                 }
               ]
             }
@@ -2545,56 +2432,31 @@
           ]
         },
         {
-          "type": "heading",
-          "level": 2,
-          "text": "Reģistrēšana un vadība",
-          "gen": true
-        },
-        {
           "type": "modules",
-          "layout": "tiles",
-          "columns": 4,
-          "square": true,
-          "more": false,
+          "layout": "cards",
+          "columns": 2,
+          "photo": true,
+          "more": true,
           "items": [
             {
               "title": "Datu reģistrators (DPV-H)",
+              "text": "Injicēšanas laikā rāda un reģistrē spiedienu, plūsmu un tilpumu un visu saglabā USB atskaitei.",
               "image": "/assets/img/haeny-tile-dpv.webp",
               "alt": "Datu reģistrators (DPV-H)",
               "href": "/produkter/haeny/manuella-pumpar/dataloggare-dpv",
               "width": 1000,
-              "height": 1000
-            }
-          ],
-          "gen": true
-        },
-        {
-          "type": "columns",
-          "ratio": "40-60",
-          "left": [
+              "height": 1000,
+              "fit": "contain"
+            },
             {
-              "type": "image",
-              "src": "/assets/img/ahlm-st-5-2.webp",
+              "title": "Silosi",
+              "text": "Sūkni apvienojot ar silosu, tiek nodrošināta vienmērīga un nepārtraukta materiāla padeve, mazāk jāapstrādā lielo maisu, un ar šneka konveijeru padeve var būt automātiska.",
+              "image": "/assets/img/ahlm-st-5-2.webp",
               "alt": "Silosi",
+              "href": "/produkter/ahlm/st-5",
+              "cta": "Lasīt vairāk",
               "width": 1502,
               "height": 897
-            }
-          ],
-          "right": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Silosi"
-            },
-            {
-              "type": "text",
-              "html": "Sūkni apvienojot ar silosu, tiek nodrošināta vienmērīga un nepārtraukta materiāla padeve, mazāk jāapstrādā lielo maisu, un ar šneka konveijeru padeve var būt automātiska. Noklikšķiniet uz «Lasīt vairāk», lai redzētu mūsu ieteiktā silosa piemēru."
-            },
-            {
-              "type": "button",
-              "kind": "link",
-              "text": "Lasīt vairāk",
-              "href": "/produkter/ahlm/st-5"
             }
           ]
         },
@@ -2909,13 +2771,15 @@
                 {
                   "x": 35,
                   "y": 50,
-                  "lx": 48.7,
-                  "ly": 98.8,
+                  "lx": 44,
+                  "ly": 100,
                   "dir": "r",
                   "v": "u",
-                  "iw": 35.5,
+                  "iw": 56,
                   "image": "/assets/img/haeny-4.webp",
-                  "text": "Lõige"
+                  "text": "Lõige",
+                  "ih": 100,
+                  "mirror": true
                 }
               ]
             }
@@ -2986,56 +2850,31 @@
           ]
         },
         {
-          "type": "heading",
-          "level": 2,
-          "text": "Registreerimine ja juhtimine",
-          "gen": true
-        },
-        {
           "type": "modules",
-          "layout": "tiles",
-          "columns": 4,
-          "square": true,
-          "more": false,
+          "layout": "cards",
+          "columns": 2,
+          "photo": true,
+          "more": true,
           "items": [
             {
               "title": "Andmelogija (DPV-H)",
+              "text": "Näitab ja logib injekteerimise ajal rõhku, vooluhulka ja mahtu ning salvestab kõik aruande jaoks USB-le.",
               "image": "/assets/img/haeny-tile-dpv.webp",
               "alt": "Andmelogija (DPV-H)",
               "href": "/produkter/haeny/manuella-pumpar/dataloggare-dpv",
               "width": 1000,
-              "height": 1000
-            }
-          ],
-          "gen": true
-        },
-        {
-          "type": "columns",
-          "ratio": "40-60",
-          "left": [
+              "height": 1000,
+              "fit": "contain"
+            },
             {
-              "type": "image",
-              "src": "/assets/img/ahlm-st-5-2.webp",
+              "title": "Silod",
+              "text": "Pumba kombineerimine siloga tagab ühtlase ja pideva materjali etteande, vähendab suurkottide käsitsemist ning kruvikonveieriga saab etteande automatiseerida.",
+              "image": "/assets/img/ahlm-st-5-2.webp",
               "alt": "Silod",
+              "href": "/produkter/ahlm/st-5",
+              "cta": "Loe edasi",
               "width": 1502,
               "height": 897
-            }
-          ],
-          "right": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Silod"
-            },
-            {
-              "type": "text",
-              "html": "Pumba kombineerimine siloga tagab ühtlase ja pideva materjali etteande, vähendab suurkottide käsitsemist ning kruvikonveieriga saab etteande automatiseerida. Klõpsa nuppu „Loe edasi“, et näha meie soovitatava silo näidet."
-            },
-            {
-              "type": "button",
-              "kind": "link",
-              "text": "Loe edasi",
-              "href": "/produkter/ahlm/st-5"
             }
           ]
         },
@@ -3350,13 +3189,15 @@
                 {
                   "x": 35,
                   "y": 50,
-                  "lx": 48.7,
-                  "ly": 98.8,
+                  "lx": 44,
+                  "ly": 100,
                   "dir": "r",
                   "v": "u",
-                  "iw": 35.5,
+                  "iw": 56,
                   "image": "/assets/img/haeny-4.webp",
-                  "text": "В разрезе"
+                  "text": "В разрезе",
+                  "ih": 100,
+                  "mirror": true
                 }
               ]
             }
@@ -3427,56 +3268,31 @@
           ]
         },
         {
-          "type": "heading",
-          "level": 2,
-          "text": "Регистрация и управление",
-          "gen": true
-        },
-        {
           "type": "modules",
-          "layout": "tiles",
-          "columns": 4,
-          "square": true,
-          "more": false,
+          "layout": "cards",
+          "columns": 2,
+          "photo": true,
+          "more": true,
           "items": [
             {
               "title": "Регистратор данных (DPV-H)",
+              "text": "Показывает и записывает давление, расход и объём во время нагнетания и сохраняет всё на USB для отчёта.",
               "image": "/assets/img/haeny-tile-dpv.webp",
               "alt": "Регистратор данных (DPV-H)",
               "href": "/produkter/haeny/manuella-pumpar/dataloggare-dpv",
               "width": 1000,
-              "height": 1000
-            }
-          ],
-          "gen": true
-        },
-        {
-          "type": "columns",
-          "ratio": "40-60",
-          "left": [
+              "height": 1000,
+              "fit": "contain"
+            },
             {
-              "type": "image",
-              "src": "/assets/img/ahlm-st-5-2.webp",
+              "title": "Силосы",
+              "text": "Сочетание насоса с силосом обеспечивает равномерную и непрерывную подачу материала, сокращает работу с биг-бэгами, а шнековый конвейер позволяет подавать материал автоматически.",
+              "image": "/assets/img/ahlm-st-5-2.webp",
               "alt": "Силосы",
+              "href": "/produkter/ahlm/st-5",
+              "cta": "Подробнее",
               "width": 1502,
               "height": 897
-            }
-          ],
-          "right": [
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Силосы"
-            },
-            {
-              "type": "text",
-              "html": "Сочетание насоса с силосом обеспечивает равномерную и непрерывную подачу материала, сокращает работу с биг-бэгами, а шнековый конвейер позволяет подавать материал автоматически. Нажмите «Подробнее», чтобы увидеть пример рекомендуемого нами силоса."
-            },
-            {
-              "type": "button",
-              "kind": "link",
-              "text": "Подробнее",
-              "href": "/produkter/ahlm/st-5"
             }
           ]
         },

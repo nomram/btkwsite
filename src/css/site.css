@@ -3328,3 +3328,59 @@ html.is-m3dmax, html.is-m3dmax body { overflow: hidden; }
 .fx__blabel--above, .fx__blabel--below { white-space: normal; width: max-content; max-width: 50%; text-align: center; }
 @media (max-width: 760px) { .xpl > .sec-kicker:first-child { margin-top: 0; } }
 .m3d__map { border-radius: 50% !important; }
+/* ---------- r51: four takes on start page banner A (data-a 1 to 4; without data-a it is the current A) ---------- */
+.hero__focus { display: none; }
+/* all four: the banner text block sits in the middle of the space above the figures, the figures sit low, close to the bottom edge;
+   the picture panel under the banner follows closer */
+.hero--home[data-v="a"][data-a] .hero__inner { align-self: stretch; padding-block: clamp(2rem, 4vw, 3rem) clamp(1.4rem, 2.4vw, 2rem); }
+.hero--home[data-v="a"][data-a] .hero__what { margin-top: auto; }
+.hero--home[data-v="a"][data-a] .hero__facts { margin-top: auto; }
+.hero--home[data-v="a"][data-a] .hero__ctas { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.hero--home[data-v="a"][data-a] .hero__scroll { display: none; }
+.hero--home[data-v="a"][data-a] + .intro--home { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+
+/* the soft focus: the surroundings a little blurred, the machine (centre right of the photo) stays sharp */
+.hero--home[data-v="a"][data-a] .hero__focus { position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-backdrop-filter: blur(var(--fb, 3px)); backdrop-filter: blur(var(--fb, 3px));
+  -webkit-mask-image: radial-gradient(ellipse var(--fw, 30%) var(--fh, 44%) at var(--fx, 61%) var(--fy, 60%), transparent 0, transparent 40%, #000 100%);
+  mask-image: radial-gradient(ellipse var(--fw, 30%) var(--fh, 44%) at var(--fx, 61%) var(--fy, 60%), transparent 0, transparent 40%, #000 100%); }
+
+/* A1: clean, no blur; figures low with a hairline above */
+.hero--home[data-v="a"][data-a="1"] .hero__focus { display: none; }
+
+/* A2: the same, with a very light focus (2.5px) */
+.hero--home[data-v="a"][data-a="2"] .hero__focus { display: block; --fb: 2.5px; }
+
+/* A3: a clearer focus (5px) and a lighter shade on the right, so the machine reads more; a touch shorter banner */
+.hero--home[data-v="a"][data-a="3"] { min-height: clamp(440px, 46vw, 620px); }
+.hero--home[data-v="a"][data-a="3"] .hero__focus { display: block; --fb: 5px; --fw: 27%; --fh: 40%; }
+.hero--home[data-v="a"][data-a="3"] .hero__shade { background: linear-gradient(90deg, rgba(35, 31, 32, .84) 0%, rgba(35, 31, 32, .5) 42%, rgba(35, 31, 32, .1) 70%, rgba(35, 31, 32, .3) 100%), linear-gradient(0deg, rgba(35, 31, 32, .55), rgba(35, 31, 32, 0) 42%); }
+
+/* A4: the figures as a strip on the bottom edge, on a light frosted band; light focus above */
+.hero--home[data-v="a"][data-a="4"] .hero__focus { display: block; --fb: 3px; }
+.hero--home[data-v="a"][data-a="4"] .hero__inner { padding-bottom: 0; }
+.hero--home[data-v="a"][data-a="4"] .hero__facts { position: relative; margin-bottom: 0; padding-block: 1.15rem 1.25rem; border-top: 0; }
+.hero--home[data-v="a"][data-a="4"] .hero__facts::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; background: rgba(35, 31, 32, .28); border-top: 1px solid rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+@media (max-width: 760px) {
+  .hero--home[data-v="a"][data-a] .hero__inner { padding-block: 1.6rem 1.2rem; }
+  .hero--home[data-v="a"][data-a] .hero__ctas { margin-bottom: 1.6rem; }
+  .hero--home[data-v="a"][data-a] + .intro--home { padding-top: 1.25rem; }
+  .hero--home[data-v="a"][data-a] .hero__focus { --fx: 62%; --fy: 66%; --fw: 46%; --fh: 34%; }
+  .hero--home[data-v="a"][data-a="4"] .hero__inner { padding-bottom: 0; }
+}
+@media (prefers-reduced-transparency: reduce) { .hero--home[data-v="a"][data-a] .hero__focus { display: none; } }
+
+/* r51b: a picture card that fills a set box (the picture centred inside), a mirrored picture, and a quicker reveal for picture cards */
+.fx__card { transition-duration: .16s; transition-delay: 0s; }
+.fx__card--fill { display: flex; flex-direction: column; }
+.fx__card--fill img { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; object-fit: contain; }
+.fx__card--mirror img { transform: scaleX(-1); }
+/* Häny: the 150 years logo sits closer to the sections around it */
+.prose > .logo150 { margin-top: .75rem; margin-bottom: 0; }
+.container:has(> .logo150:last-child) + .cta { margin-top: 1rem; }
+/* modules as photos: two cards side by side on wide screens, one after the other on phones */
+.modules--photo .module__media { position: relative; aspect-ratio: 3 / 2; min-height: 0; padding: 0; overflow: hidden; background: var(--surface); }
+.modules--photo .module__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal !important; }
+@media (max-width: 700px) { .prose .modules--photo, .modules--photo { grid-template-columns: 1fr; } }
+.modules--photo .module__media--contain { background: #fff; }
+.modules--photo .module__media--contain .module__img { inset: 4% 6%; width: 88%; height: 92%; object-fit: contain; }

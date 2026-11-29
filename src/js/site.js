@@ -1777,6 +1777,11 @@
     try { if (v) sessionStorage.setItem("bk-hero", v); else v = sessionStorage.getItem("bk-hero"); } catch (e) {}
     if (v) h.setAttribute("data-v", v);
     window.__bkHero = function (x) { h.setAttribute("data-v", x); try { sessionStorage.setItem("bk-hero", x); } catch (e) {} window.dispatchEvent(new Event("resize")); };
+    // four takes on look A (1 to 4, none = the current A): ?ha=2 in the address, kept for this tab only
+    var ma = /[?&]ha=([0-4])/.exec(location.search), a = ma && ma[1];
+    try { if (a) sessionStorage.setItem("bk-ha", a); else a = sessionStorage.getItem("bk-ha"); } catch (e) {}
+    if (a && a !== "0") h.setAttribute("data-a", a);
+    window.__bkHeroA = function (x) { if (x === "0") h.removeAttribute("data-a"); else h.setAttribute("data-a", x); try { sessionStorage.setItem("bk-ha", x); } catch (e) {} window.dispatchEvent(new Event("resize")); };
   })();
 
   // ---------- preview switcher: on the GitHub preview (and with ?preview=1) a small pill flips between the current site and the redesign at /next ----------
@@ -1803,11 +1808,12 @@
     var tag = document.createElement("span"); tag.textContent = sv ? "Förhandsvisning" : "Preview";
     box.appendChild(tag); box.appendChild(link(false, sv ? "Nuvarande" : "Current")); box.appendChild(link(true, sv ? "Ny version" : "New version"));
     var hh = document.querySelector(".hero--home[data-v]");
-    if (hh && window.__bkHero) {
+    if (hh && window.__bkHeroA) {
+      // look A is chosen: the pill now compares the current A with four new takes on it
       var vg = document.createElement("span"); vg.className = "pv__v"; vg.innerHTML = "<b>Banner</b>";
-      ["a", "b", "c", "d"].forEach(function (x) {
-        var bt = document.createElement("button"); bt.type = "button"; bt.textContent = x.toUpperCase(); bt.setAttribute("aria-pressed", hh.getAttribute("data-v") === x ? "true" : "false"); if (hh.getAttribute("data-v") === x) bt.className = "is-on";
-        bt.addEventListener("click", function () { window.__bkHero(x); [].forEach.call(vg.querySelectorAll("button"), function (o) { var on = o === bt; o.className = on ? "is-on" : ""; o.setAttribute("aria-pressed", on ? "true" : "false"); }); });
+      ["0", "1", "2", "3", "4"].forEach(function (x) {
+        var cur = hh.getAttribute("data-a") || "0", bt = document.createElement("button"); bt.type = "button"; bt.textContent = x === "0" ? "A" : "A" + x; bt.setAttribute("aria-pressed", cur === x ? "true" : "false"); if (cur === x) bt.className = "is-on";
+        bt.addEventListener("click", function () { window.__bkHero("a"); window.__bkHeroA(x); [].forEach.call(vg.querySelectorAll("button"), function (o) { var on = o === bt; o.className = on ? "is-on" : ""; o.setAttribute("aria-pressed", on ? "true" : "false"); }); });
         vg.appendChild(bt);
       });
       box.appendChild(vg);
