@@ -739,6 +739,7 @@ function renderRangeChart(ctx, b) {
   return `<section class="rc rc--${layout}"${layout === "selector" ? ' data-rc="selector"' : ""} data-top="${top}" style="--top:${top};--ticks:${ticks.length - 1}">${head}${pick}<div class="rc__chart"><div class="rc__axis" aria-hidden="true"><span class="rc__unit">${esc(u.rc_hole || "Hålstorlek")} (${esc(unit)})</span><div class="rc__scale">${axis}</div></div><ol class="rc__rows">${body}</ol>${layout === "selector" ? '<span class="rc__marker" aria-hidden="true"></span>' : ""}</div>${mastsHtml}${foot}${layout === "selector" ? `<p class="rc__caution">${ICON.info}<span${editFld(ctx, "caution")}>${esc(b.caution || u.rc_caution || "")}</span></p>` : ""}</section>`;
 }
 
+const SEE_ALSO = new Set(["Se även", "See also", "Véase también", "Ver también", "Se også", "Taip pat žiūrėkite", "Skatiet arī", "Vaata ka", "См. также"]);
 function renderRelated(ctx, b) {
   const extra = ctx._relExtra || [];
   ctx._relExtra = [];
@@ -749,7 +750,11 @@ function renderRelated(ctx, b) {
     return /^https?:/.test(it.href) || (ctx.pages.has(it.href.split(/[?#]/)[0]) && shown(ctx, it.href.split(/[?#]/)[0]));
   });
   if (!items.length) return "";
-  const title = b.title || ctx.ui.related_title || "Du kanske också är intresserad av:";
+  for (let i = 0; i < items.length; i++) {
+    const a = items[i].href, j = items.findIndex((x, k) => k > i && a.startsWith(x.href) && /^[a-z]{1,3}$/i.test(a.slice(x.href.length)));
+    if (j > i) { items.splice(i, 0, items.splice(j, 1)[0]); i++; }
+  }
+  const title = (b.title && !SEE_ALSO.has(b.title) ? b.title : "") || ctx.ui.related_title || "Andra tittade även på";
   const tiles = items.map((it) => {
     const ext = /^https?:/.test(it.href);
     const href = ext ? it.href : localizeHref(ctx, it.href);
@@ -1099,7 +1104,7 @@ function renderFxImage(ctx, b) {
     const mx = ((c.x1 + c.x2) / 2).toFixed(2), my = ((c.y1 + c.y2) / 2).toFixed(2), dotX = c.x !== undefined && c.x !== "" ? c.x : mx, dotY = c.y !== undefined && c.y !== "" ? c.y : my;
     return `<span class="fx__c fx__c--b"><button type="button" class="fx__dot" style="left:${dotX}%;top:${dotY}%" aria-label="${esc(c.text)}"></button>` +
       `<svg class="fx__line fx__line--b" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${dA}" style="--len:${lenA}"/><path d="${dB}" style="--len:${lenA}"/></svg>` +
-      `<span class="fx__blabel fx__blabel--${place}" style="left:${mx}%;top:${my}%">${esc(c.text)}</span></span>`;
+      `<span class="fx__blabel fx__blabel--${place}" style="left:${c.lx !== undefined && c.lx !== "" ? Number(c.lx) : mx}%;top:${my}%">${esc(c.text)}</span></span>`;
   };
   const hasBracket = calls.some((c) => c.kind === "bracket");
   const dots = calls.map((c) => {
@@ -1765,13 +1770,15 @@ export function renderMain(ctx, page, t) {
   ctx._relExtra = ctx.edit || !ctx.incomingRelated ? [] : ctx.incomingRelated(page.path).filter((x) => !ownHrefs.has(x.href));
   // The first pictures of the page body (what is in view when the page opens) load at once; everything further down stays lazy
   // and is fetched top to bottom in quiet time by site.js. Without a banner, the very first picture is the most important one.
-  const prioritise = (h) => { let n = 0; return h.replace(/<img ([^>]*?)loading="lazy" decoding="async"/g, (m, a) => (++n <= 3 ? `<img ${a}loading="eager" decoding="async"${n === 1 && !heroImg ? ' fetchpriority="high"' : ""}` : m)); };
+  const prioritise = (h) => { let n = 0; return h.replace(/<img ([^>]*?)loading="lazy" decoding="async"/g, (m, a) => (/card__mini/.test(a) ? (n < 3 ? `<img ${a}loading="eager" decoding="async"` : m) : ++n <= 3 ? `<img ${a}loading="eager" decoding="async"${n === 1 && !heroImg ? ' fetchpriority="high"' : ""}` : m)); };
   ctx._pfilter = ""; ctx._psearch = "";
   ctx._noMarquee = !ctx.edit && isHome && introHtml.includes("class=\"lgrid\"");
   let bodyHtml = ctx.edit ? `${splitHtml}${renderBlocks(ctx, rest)}` : prioritise(`${splitHtml}${renderBlocks(ctx, rest)}`);
   if (isArticle) { const aend = `<div class="container"><div class="aend"><a class="aend__back" href="${esc(localizeHref(ctx, "/artiklar"))}">${esc(ctx.ui.article_all || "Alla artiklar")}</a>${artActs.replace("ahead__act", "aend__act ahead__act")}</div></div>`; const ci = bodyHtml.search(/<(section|div) class="cta"/); bodyHtml = ci < 0 ? bodyHtml + aend : bodyHtml.slice(0, ci) + aend + bodyHtml.slice(ci); }
   const rpill = rentPill(ctx, page);
-  const crumbRow = !isArticle && (crumbs || logo || origin || ctx._pfilter) ? `<div class="container crumbs${page.template === "about" && !heroImg ? " crumbs--center" : ""}">${crumbs}${rpill}${ctx._psearch || ""}${ctx._pfilter || ""}${logo && origin ? `<div class="crumbs__brand">${logo}${origin}</div>` : `${logo}${origin}`}</div>` : "";
+  // the rental mark sits under the description, on the right, just above the documents (or the technical data)
+  if (rpill) { const mark = `<div class="container rentmark">${rpill}</div>`, di = bodyHtml.search(/<section class="(docbar|datasheet)"/); bodyHtml = di < 0 ? bodyHtml + mark : bodyHtml.slice(0, di) + mark + bodyHtml.slice(di); }
+  const crumbRow = !isArticle && (crumbs || logo || origin || ctx._pfilter) ? `<div class="container crumbs${page.template === "about" && !heroImg ? " crumbs--center" : ""}">${crumbs}${ctx._psearch || ""}${ctx._pfilter || ""}${logo && origin ? `<div class="crumbs__brand">${logo}${origin}</div>` : `${logo}${origin}`}</div>` : "";
   const autoRel = !ownRel.length && ctx._relExtra.length ? `<div class="container">${renderRelated(ctx, { type: "related", items: [] })}</div>` : "";
   ctx._relExtra = [];
   const artMeta = !ctx.edit && page.template === "article" ? articleMeta(ctx, page, t) : "";

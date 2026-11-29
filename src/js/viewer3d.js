@@ -36,6 +36,19 @@
       modes: "Режим камеры", walk: "Ходьба", hWalk: "Обойдите машину. Щёлкните по изображению и управляйте мышью. W A S D: ходьба, пробел: прыжок, Ctrl или C: присесть, Shift: тихий шаг. Щелчок: показать пальцем. Правый щелчок: прицел (3x). Esc отпускает мышь." }
   };
   var lang = (document.documentElement.lang || "en").toLowerCase(), L = LANGS[lang.slice(0, 2)] || (/^(nb|nn)/.test(lang) ? LANGS.no : LANGS.en);
+
+  // touch walking: labels for the thumb sticks and the buttons
+  var LT = {
+    sv: { hWalkT: "Vänster spak går, höger spak tittar (du kan också dra i bilden). Tryck mitt på vänster spak för att huka dig.", jump: "Hoppa", use: "Peka", zoom: "Kikarsikte (3x)", stickMove: "Gå", stickLook: "Titta" },
+    en: { hWalkT: "The left stick walks, the right stick looks (you can also drag the view). Tap the middle of the left stick to crouch.", jump: "Jump", use: "Point", zoom: "Scope (3x)", stickMove: "Walk", stickLook: "Look" },
+    es: { hWalkT: "La palanca izquierda camina, la derecha mira (también puedes arrastrar la vista). Toca el centro de la palanca izquierda para agacharte.", jump: "Saltar", use: "Señalar", zoom: "Mira telescópica (3x)", stickMove: "Caminar", stickLook: "Mirar" },
+    no: { hWalkT: "Venstre spak går, høyre spak ser (du kan også dra i bildet). Trykk midt på venstre spak for å huke deg.", jump: "Hopp", use: "Pek", zoom: "Kikkertsikte (3x)", stickMove: "Gå", stickLook: "Se" },
+    lt: { hWalkT: "Kairioji svirtis eina, dešinioji žiūri (taip pat galite tempti vaizdą). Bakstelėkite kairiosios svirties vidurį, kad pritūptumėte.", jump: "Šokti", use: "Rodyti", zoom: "Taikiklis (3x)", stickMove: "Eiti", stickLook: "Žiūrėti" },
+    lv: { hWalkT: "Kreisā svira iet, labā skatās (var arī vilkt skatu). Pieskarieties kreisās sviras vidum, lai notupstos.", jump: "Lēkt", use: "Norādīt", zoom: "Tēmēklis (3x)", stickMove: "Iet", stickLook: "Skatīties" },
+    et: { hWalkT: "Vasak juhtkang kõnnib, parem vaatab (vaadet saab ka lohistada). Kükitamiseks puuduta vasaku juhtkangi keskele.", jump: "Hüppa", use: "Osuta", zoom: "Sihik (3x)", stickMove: "Kõnni", stickLook: "Vaata" },
+    ru: { hWalkT: "Левый джойстик: ходьба, правый: обзор (можно и вести пальцем по изображению). Коснитесь центра левого джойстика, чтобы присесть.", jump: "Прыжок", use: "Указать", zoom: "Прицел (3x)", stickMove: "Ходьба", stickLook: "Обзор" }
+  };
+  (function () { var x = LT[lang.slice(0, 2)] || (/^(nb|nn)/.test(lang) ? LT.no : LT.en); for (var k in x) L[k] = x[k]; })();
   var ICON = {
     orbit: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M16.5 6.2 19 8.6l-3 1"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>',
     pan: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></svg>',
@@ -45,6 +58,10 @@
     full: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     close: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>'
   };
+
+  ICON.jump = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V5M6.5 10.5 12 5l5.5 5.5M6 20h12"/></svg>';
+  ICON.use = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+  ICON.zoom = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></svg>';
 
   // ---------- file ----------
   function fetchModel(url, progress) {
@@ -117,9 +134,9 @@
     " float nk = max(dot(N,uKey),0.0); vec3 hk = normalize(uKey+V); c += (dif + F0 * pow(max(dot(N,hk),0.0), shp) * (shp+8.0)/25.0) * nk * 2.3 * sh;\n" +
     " float nf = max(dot(N,uFill),0.0); vec3 hf = normalize(uFill+V); c += (dif + F0 * pow(max(dot(N,hf),0.0), shp) * (shp+8.0)/40.0) * nf * 0.75;\n" +
     " float up = N.y*0.5+0.5; vec3 amb = mix(vec3(0.42,0.40,0.38), vec3(1.0,0.99,0.97), up); c += dif * amb * 0.55;\n" +
-    " vec3 R = reflect(-V, N); vec3 env = mix(vec3(0.25,0.24,0.23), vec3(1.15,1.13,1.1), smoothstep(-0.25, 0.6, R.y)); float fr = pow(1.0 - max(dot(N,V),0.0), 5.0); vec3 F = F0 + (1.0 - F0) * fr * (1.0 - rough);\n" +
+    " vec3 R = reflect(-V, N); vec3 env = mix(vec3(0.25,0.24,0.23), vec3(1.15,1.13,1.1), smoothstep(-0.25, 0.6, R.y)); float fr = pow(1.0 - max(dot(N,V),0.0), 5.0); vec3 F = F0 + (1.0 - F0) * fr * (1.0 - rough) * 0.3;\n" +
     " c += env * F * (1.0 - rough*0.75) * 0.9;\n" +
-    " if(uCC > 0.5){ vec3 hc = normalize(uKey+V); c += vec3(0.6) * pow(max(dot(N,hc),0.0), 220.0) * sh + env * 0.04 + fr*0.25; }\n" +
+    " if(uCC > 0.5){ vec3 hc = normalize(uKey+V); c += vec3(0.6) * pow(max(dot(N,hc),0.0), 220.0) * sh + env * 0.04 + fr*0.06; }\n" +
     " c = aces(c * 1.05); o = vec4(pow(c, vec3(1.0/2.2)), uA); }";
   var DVS = "#version 300 es\nlayout(location=0) in vec3 aP; uniform mat4 uLVP; uniform vec3 uMin; uniform vec3 uSpan; uniform vec3 uShift; uniform vec2 uYaw; void main(){ vec3 p = uMin + aP*uSpan + uShift; gl_Position = uLVP * vec4(uYaw.x*p.x + uYaw.y*p.z, p.y, -uYaw.y*p.x + uYaw.x*p.z, 1.0); }";
   var DFS = "#version 300 es\nprecision mediump float; out vec4 o; void main(){ o = vec4(1.0); }";
@@ -300,14 +317,18 @@
       size2();
       if (anim) { var k = Math.min(1, (t - anim.t0) / 700), e = 1 - Math.pow(1 - k, 3); ["th", "ph", "d"].forEach(function (q) { cam[q] = anim.from[q] + (anim.to[q] - anim.from[q]) * e; }); for (var i = 0; i < 3; i++) cam.t[i] = anim.from.t[i] + (anim.to.t[i] - anim.from.t[i]) * e; dirty = true; if (k >= 1) anim = null; }
       if (spin && !drag) { cam.th += dt * 0.22; dirty = true; }
-      if (mode === "walk" && dt && pl) walk(dt, (keys.w ? 1 : 0) - (keys.s ? 1 : 0), (keys.d ? 1 : 0) - (keys.a ? 1 : 0));
+      if (mode === "walk" && dt && pl) {
+        // touch: the right stick turns the view (faster the further it is pushed), the left one walks (slower near the middle)
+        if (lr.x || lr.y) look(lr.x * Math.abs(lr.x) * dt * 560, lr.y * Math.abs(lr.y) * dt * 340, scope ? 0.004 / 3 : 0.004);
+        walk(dt, Math.max(-1, Math.min(1, (keys.w ? 1 : 0) - (keys.s ? 1 : 0) + ax.f)), Math.max(-1, Math.min(1, (keys.d ? 1 : 0) - (keys.a ? 1 : 0) + ax.r)));
+      }
       if (dirty) { draw(); dirty = false; }
       requestAnimationFrame(frame);
     }
     if (!opt.manual) requestAnimationFrame(frame);
 
     // pointer controls
-    var drag = null, pts = {}, keys = {}, mode = "orbit";
+    var drag = null, pts = {}, keys = {}, mode = "orbit", ax = { f: 0, r: 0 }, lr = { x: 0, y: 0 };
     var locked = function () { return document.pointerLockElement === canvas; };
     document.addEventListener("pointerlockchange", function () { if (!locked()) keys = {}; });
     function stopSpin() { if (spin) { spin = false; if (opt.onSpin) opt.onSpin(false); } }
@@ -324,7 +345,8 @@
         if (locked()) return;
       }
       canvas.setPointerCapture(e.pointerId); pts[e.pointerId] = { x: e.clientX, y: e.clientY }; canvas.focus({ preventScroll: true });
-      drag = { pan: mode !== "walk" && (e.button === 2 || e.shiftKey || mode === "pan"), x: e.clientX, y: e.clientY }; stopSpin(); anim = null; if (opt.onUse) opt.onUse();
+      if (mode === "walk" && drag) return; // walking: a second finger changes nothing, the first one keeps looking
+      drag = { id: e.pointerId, pan: mode !== "walk" && (e.button === 2 || e.shiftKey || mode === "pan"), x: e.clientX, y: e.clientY }; stopSpin(); anim = null; if (opt.onUse) opt.onUse();
     });
     // raw mouse movement where the browser has it (no acceleration, fewer glitches), otherwise the normal kind
     function lockMouse() {
@@ -345,7 +367,7 @@
     canvas.addEventListener("pointermove", function (e) {
       if (locked() || !pts[e.pointerId]) return;
       var ids = Object.keys(pts);
-      if (ids.length === 2) { // pinch zoom + two-finger move
+      if (ids.length === 2 && mode !== "walk") { // pinch zoom + two-finger move
         var a = pts[ids[0]], b = pts[ids[1]], d0 = Math.hypot(a.x - b.x, a.y - b.y), mx0 = (a.x + b.x) / 2, my0 = (a.y + b.y) / 2;
         pts[e.pointerId] = { x: e.clientX, y: e.clientY };
         a = pts[ids[0]]; b = pts[ids[1]];
@@ -355,12 +377,19 @@
         return;
       }
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
-      if (!drag) return;
+      if (!drag || (mode === "walk" && drag.id !== e.pointerId)) return;
       var dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
       if (drag.pan) pan(dx, dy); else if (mode === "walk") look(dx, dy, scope ? 0.004 / 3 : 0.004); else { cam.th -= dx * 0.008; cam.ph = Math.max(-0.05, Math.min(1.45, cam.ph + dy * 0.006)); }
       dirty = true;
     });
-    function up(e) { delete pts[e.pointerId]; if (!Object.keys(pts).length) drag = null; }
+    // When one of two fingers lifts first, the finger still down carries on from where it is now, not from where the
+    // gesture began, so the view does not jump.
+    function up(e) {
+      delete pts[e.pointerId];
+      var ids = Object.keys(pts);
+      if (!ids.length) { drag = null; return; }
+      if (drag && (mode !== "walk" || drag.id === e.pointerId)) { var q = pts[ids[0]]; drag.id = +ids[0]; drag.x = q.x; drag.y = q.y; }
+    }
     canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
     canvas.addEventListener("wheel", function (e) { e.preventDefault(); stopSpin(); if (mode === "walk") return; zoom(Math.exp(e.deltaY * (e.deltaMode ? 0.05 : 0.0012))); }, { passive: false });
     canvas.addEventListener("dblclick", function () { if (mode !== "walk") reset(); });
@@ -378,12 +407,15 @@
       else if (k === "+" || k === "=") zoom(0.85); else if (k === "-") zoom(1.18); else if (k === "0" || k === "Home") reset(); else used = false;
       if (used) { e.preventDefault(); stopSpin(); dirty = true; }
     });
-    function zoom(f) { cam.d = Math.max(size * 0.3, Math.min(START.d * 2.5, cam.d * f)); dirty = true; }
+    function zoom(f) { cam.d = Math.max(size * 0.3, Math.min(START.d * 1.5, cam.d * f)); dirty = true; }
     function pan(dx, dy) {
       var e = eye(), f = norm(sub(cam.t, e)), r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
       var s = cam.d * Math.tan(fov / 2) * 2 / (canvas.getBoundingClientRect().height || 1);
       for (var i = 0; i < 3; i++) cam.t[i] += (-r[i] * dx + u[i] * dy) * s;
-      cam.t[1] = Math.max(-size * 0.2, Math.min(size * 1.2, cam.t[1])); dirty = true;
+      cam.t[1] = Math.max(-size * 0.2, Math.min(size * 1.2, cam.t[1]));
+      var hz = Math.hypot(cam.t[0] - center[0], cam.t[2] - center[2]), lim = radius * 0.9;
+      if (hz > lim) { cam.t[0] = center[0] + (cam.t[0] - center[0]) * lim / hz; cam.t[2] = center[2] + (cam.t[2] - center[2]) * lim / hz; }
+      dirty = true;
     }
     // walking: turn the view about the eye (up and down stop just short of straight, as in the game)
     function look(dx, dy, k) {
@@ -468,8 +500,8 @@
       if (p.on && sp > 0) { var drop = Math.max(sp, PM.stop) * PM.fric * dt, ns = Math.max(sp - drop, 0) / sp; p.vx *= ns; p.vz *= ns; }
       var fx = -Math.sin(cam.th), fz = -Math.cos(cam.th), wx = fx * kf + Math.cos(cam.th) * kr, wz = fz * kf - Math.sin(cam.th) * kr, wl = Math.hypot(wx, wz);
       if (wl) {
-        wx /= wl; wz /= wl;
-        var ws = p.duck > 0.5 ? PM.duck : keys.shift ? PM.walk : PM.run, cap = p.on ? ws : PM.airCap, a = p.on ? PM.acc : PM.air;
+        var mg = Math.min(1, wl); wx /= wl; wz /= wl;
+        var ws = (p.duck > 0.5 ? PM.duck : keys.shift ? PM.walk : PM.run) * mg, cap = p.on ? ws : PM.airCap, a = p.on ? PM.acc : PM.air;
         var add = Math.min(ws, cap) - (p.vx * wx + p.vz * wz);
         if (add > 0) { var as = Math.min(a * ws * dt, add); p.vx += as * wx; p.vz += as * wz; }
       }
@@ -557,7 +589,7 @@
     }
     function setMode(m) {
       var was = mode; setScope(false);
-      mode = m; keys = {};
+      mode = m; keys = {}; ax.f = ax.r = 0; lr.x = lr.y = 0;
       if (m !== "walk" && locked()) document.exitPointerLock();
       if (opt.map) opt.map.hidden = m !== "walk";
       if (m === "walk") { anim = null; walkStart(); stopSpin(); return; }
@@ -570,6 +602,11 @@
       reset: reset,
       mode: setMode,
       key: function (k, on) { keys[k] = on; if (on) { stopSpin(); anim = null; } },
+      stick: function (f, r) { ax.f = f; ax.r = r; if (f || r) { stopSpin(); anim = null; if (opt.onUse) opt.onUse(); } },
+      look: function (x, y) { lr.x = x; lr.y = y; if (x || y) { stopSpin(); if (opt.onUse) opt.onUse(); } },
+      poke: function () { if (pl) pl.poke = 1; },
+      scope: function () { setScope(!scope); return scope; },
+      crouch: function () { keys.q = !keys.q; return keys.q; },
       spin: function (v) { spin = v; dirty = true; },
       spinning: function () { return spin; },
       redraw: function () { size2(); draw(); },
@@ -586,8 +623,35 @@
     if (!window.WebGL2RenderingContext) { go.hidden = true; return; }
     go.addEventListener("click", function () { open(fig); });
   });
-  // phones and tablets (touch only): turn and move. With a mouse and keyboard there is also walking.
+  // phones and tablets (touch only): walking uses two thumb sticks and three buttons drawn over the view
   var TOUCH = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches);
+  // a thumb stick: reports -1..1 on both axes while it is held; a short tap in the middle calls onTap
+  function stick(el, onMove, onTap) {
+    var knob = el.querySelector(".m3d__knob"), id = null, cx = 0, cy = 0, R = 1, sx = 0, sy = 0, t0 = 0, moved = false, mid = false;
+    function at(e) {
+      var dx = e.clientX - cx, dy = e.clientY - cy, l = Math.hypot(dx, dy);
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 9) moved = true;
+      if (l > R) { dx *= R / l; dy *= R / l; }
+      knob.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+      // a small dead zone in the middle, so a resting thumb does not drift
+      var k = Math.max(0, (Math.min(l, R) / R - 0.12) / 0.88), a = Math.atan2(dy, dx);
+      onMove(k ? Math.cos(a) * k : 0, k ? Math.sin(a) * k : 0);
+    }
+    el.addEventListener("pointerdown", function (e) {
+      if (id !== null) return;
+      e.preventDefault(); id = e.pointerId; try { el.setPointerCapture(id); } catch (err) { /* still works without */ }
+      var r = el.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; R = r.width * 0.32;
+      sx = e.clientX; sy = e.clientY; t0 = Date.now(); moved = false; mid = Math.hypot(sx - cx, sy - cy) < R * 0.6;
+      el.classList.add("is-held"); at(e);
+    });
+    el.addEventListener("pointermove", function (e) { if (e.pointerId === id) at(e); });
+    function end(e) {
+      if (e.pointerId !== id) return;
+      id = null; el.classList.remove("is-held"); knob.style.transform = ""; onMove(0, 0);
+      if (onTap && mid && !moved && Date.now() - t0 < 350) onTap();
+    }
+    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+  }
   function button(cls, label, icon) { var b = document.createElement("button"); b.type = "button"; b.className = "m3d__btn " + cls; b.setAttribute("aria-label", label); b.title = label; b.innerHTML = icon; return b; }
   function open(fig) {
     if (fig.classList.contains("is-3d")) return;
@@ -598,13 +662,13 @@
     var fill = bar.querySelector(".m3d__fill");
     fetchModel(fig.getAttribute("data-src"), function (k) { fill.style.width = Math.round(k * 100) + "%"; }).then(function (model) {
       var canvas = document.createElement("canvas"); canvas.className = "m3d__canvas"; canvas.tabIndex = 0;
-      canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", (fig.getAttribute("data-label") || "") + ". " + L.hOrbit + (TOUCH ? "" : " " + L.hWalk));
+      canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", (fig.getAttribute("data-label") || "") + ". " + L.hOrbit + " " + (TOUCH ? L.hWalkT : L.hWalk));
       stage.appendChild(canvas);
       var tools = document.createElement("div"); tools.className = "m3d__tools";
       var bSpin = button("m3d__spin is-on", L.spin, ICON.spin), bReset = button("", L.reset, ICON.reset), bFull = button("", L.full, ICON.full), bClose = button("", L.close, ICON.close);
       bSpin.setAttribute("aria-pressed", "true");
       [bSpin, bReset, bFull, bClose].forEach(function (b) { tools.appendChild(b); });
-      if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) bFull.hidden = true;
+      bFull.setAttribute("aria-pressed", "false");
       var hint = document.createElement("p"); hint.className = "m3d__hint"; hint.textContent = L.hOrbit;
       // camera modes: turn, move, walk
       var modes = document.createElement("div"); modes.className = "m3d__modes"; modes.setAttribute("role", "group"); modes.setAttribute("aria-label", L.modes);
@@ -614,7 +678,8 @@
         b.addEventListener("click", function () { pick(m); canvas.focus({ preventScroll: true }); });
         modes.appendChild(b); MB[m] = b;
       }
-      (TOUCH ? ["orbit", "pan"] : ["orbit", "pan", "walk"]).forEach(addMode);
+      ["orbit", "pan", "walk"].forEach(addMode);
+      if (TOUCH) stage.classList.add("is-touch");
       var map = document.createElement("canvas"); map.className = "m3d__map"; map.hidden = true; map.setAttribute("aria-hidden", "true");
       tools.insertBefore(modes, tools.firstChild);
       var cross = document.createElement("span"); cross.className = "m3d__cross"; cross.setAttribute("aria-hidden", "true");
@@ -622,12 +687,23 @@
       function pick(m) {
         Object.keys(MB).forEach(function (k) { MB[k].classList.toggle("is-on", k === m); MB[k].setAttribute("aria-pressed", k === m ? "true" : "false"); });
         stage.classList.toggle("is-fly", m === "walk"); stage.classList.toggle("is-walk", m === "walk");
-        hint.textContent = L["h" + m.charAt(0).toUpperCase() + m.slice(1)]; hint.classList.remove("is-gone");
+        hint.textContent = m === "walk" && TOUCH ? L.hWalkT : L["h" + m.charAt(0).toUpperCase() + m.slice(1)]; hint.classList.remove("is-gone");
+        if (pads) { pads.querySelector(".m3d__stick--move").classList.remove("is-duck"); pads.querySelector(".m3d__act--zoom").setAttribute("aria-pressed", "false"); }
         clearTimeout(pick.t); pick.t = setTimeout(function () { hint.classList.add("is-gone"); }, 7000);
         if (v) { v.mode(m); bSpin.classList.remove("is-on"); bSpin.setAttribute("aria-pressed", "false"); }
       }
       var scopeEl = document.createElement("div"); scopeEl.className = "m3d__scope"; scopeEl.setAttribute("aria-hidden", "true");
       stage.appendChild(scopeEl); stage.appendChild(map); stage.appendChild(tools); stage.appendChild(hint); stage.appendChild(cross);
+      var pads = null;
+      if (TOUCH) {
+        pads = document.createElement("div"); pads.className = "m3d__touch";
+        pads.innerHTML = '<div class="m3d__stick m3d__stick--move" role="group" aria-label="' + L.stickMove + '"><span class="m3d__knob"></span></div>' +
+          '<div class="m3d__acts"><button type="button" class="m3d__act m3d__act--zoom" aria-label="' + L.zoom + '" aria-pressed="false">' + ICON.zoom + '</button>' +
+          '<button type="button" class="m3d__act m3d__act--use" aria-label="' + L.use + '">' + ICON.use + '</button>' +
+          '<button type="button" class="m3d__act m3d__act--jump" aria-label="' + L.jump + '">' + ICON.jump + '</button></div>' +
+          '<div class="m3d__stick m3d__stick--look" role="group" aria-label="' + L.stickLook + '"><span class="m3d__knob"></span></div>';
+        stage.appendChild(pads);
+      }
       // versions of the same machine (e.g. pneumatic and hydraulic): switch the model in place
       var variants = []; try { variants = JSON.parse(fig.getAttribute("data-variants") || "[]"); } catch (err) { variants = []; }
       if (variants.length > 1) {
@@ -638,6 +714,7 @@
           b.addEventListener("click", function () {
             if (x.src === fig.getAttribute("data-src")) return;
             if (document.fullscreenElement) document.exitFullscreen();
+            setMax(false);
             if (v) v.destroy(); stage.remove(); fig.classList.remove("is-3d");
             fig.setAttribute("data-src", x.src); fig.setAttribute("data-yaw", x.yaw || 0); open(fig);
           });
@@ -647,16 +724,40 @@
       }
       var v = null;
       try {
-        v = Viewer(canvas, model, { map: map, onScope: function (on) { stage.classList.toggle("is-scoped", on); }, yaw: +(fig.getAttribute("data-yaw") || 0), onUse: function () { hint.classList.add("is-gone"); }, onSpin: function (on) { bSpin.classList.toggle("is-on", on); bSpin.setAttribute("aria-pressed", on ? "true" : "false"); } });
+        v = Viewer(canvas, model, { map: map, onScope: function (on) { stage.classList.toggle("is-scoped", on); if (pads) pads.querySelector(".m3d__act--zoom").setAttribute("aria-pressed", on ? "true" : "false"); }, yaw: +(fig.getAttribute("data-yaw") || 0), onUse: function () { hint.classList.add("is-gone"); }, onSpin: function (on) { bSpin.classList.toggle("is-on", on); bSpin.setAttribute("aria-pressed", on ? "true" : "false"); } });
       } catch (err) { fail(); return; }
       bSpin.addEventListener("click", function () { var on = !v.spinning(); v.spin(on); bSpin.classList.toggle("is-on", on); bSpin.setAttribute("aria-pressed", on ? "true" : "false"); });
       bReset.addEventListener("click", function () { pick("orbit"); v.reset(); });
+      // full screen: the browser's own where it is offered; otherwise (iPhone) the viewer is laid over the whole page
+      var home = null;
+      function setMax(on) {
+        if (on === stage.classList.contains("is-max")) return;
+        if (on) { home = document.createComment("m3d"); stage.parentNode.insertBefore(home, stage); document.body.appendChild(stage); }
+        else if (home) { if (home.parentNode) home.parentNode.insertBefore(stage, home); home.remove(); home = null; }
+        stage.classList.toggle("is-max", on); document.documentElement.classList.toggle("is-m3dmax", on);
+        bFull.classList.toggle("is-on", on); bFull.setAttribute("aria-pressed", on ? "true" : "false");
+        canvas.focus({ preventScroll: true });
+      }
+      stage.addEventListener("keydown", function (e) { if (e.key === "Escape" && stage.classList.contains("is-max")) setMax(false); });
       bFull.addEventListener("click", function () {
         var fs = document.fullscreenElement || document.webkitFullscreenElement;
-        if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
+        if (fs) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+        if (stage.classList.contains("is-max")) { setMax(false); return; }
+        var req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+        if (!req || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) { setMax(true); return; }
+        try { var pr = req.call(stage); if (pr && pr.catch) pr.catch(function () { setMax(true); }); } catch (err) { setMax(true); }
       });
+      if (pads) {
+        var mv = pads.querySelector(".m3d__stick--move"), bz = pads.querySelector(".m3d__act--zoom");
+        stick(mv, function (x, y) { v.stick(-y, x); }, function () { mv.classList.toggle("is-duck", v.crouch()); });
+        stick(pads.querySelector(".m3d__stick--look"), function (x, y) { v.look(x, y); });
+        bz.addEventListener("click", function () { v.scope(); });
+        pads.querySelector(".m3d__act--use").addEventListener("click", function () { v.poke(); });
+        pads.querySelector(".m3d__act--jump").addEventListener("pointerdown", function (e) { e.preventDefault(); v.key("space", true); setTimeout(function () { v.key("space", false); }, 160); });
+      }
       bClose.addEventListener("click", function () {
         if (document.fullscreenElement) document.exitFullscreen();
+        setMax(false);
         v.destroy(); stage.remove(); fig.classList.remove("is-3d"); var g = fig.querySelector(".m3d__go"); if (g) g.focus();
       });
       fig.classList.remove("is-loading");

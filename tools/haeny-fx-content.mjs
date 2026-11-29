@@ -29,7 +29,7 @@ rw("content/pages/produkter/haeny.json", (j) => {
       const img = left.find((x) => x.type === "image" && /haeny-tech-plunger.webp$/.test(x.src || ""));
       if (!img) continue;
       delete img.overlay; delete img.overlayArea;
-      img.hint = TXT[l].hint;
+      delete img.hint; // no hint line under the picture (the dot explains itself)
       const keep = (img.callouts || [])[0]; // a placement made in the alignment app stays
       img.callouts = [keep && keep.image ? { ...keep, text: TXT[l].cap } : { x: 35, y: 50, lx: 52, ly: 96, dir: "r", v: "u", iw: 26, image: "/assets/img/haeny-4.webp", text: TXT[l].cap }];
       b.left = left.filter((x) => !(x.type === "image" && /haeny-4.webp$/.test(x.src || "")));

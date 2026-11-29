@@ -1,6 +1,6 @@
 {
   "path": "/hyrespark",
-  "updated": "2026-11-27",
+  "updated": "2026-11-29",
   "template": "page",
   "order": 2.5,
   "published": true,
@@ -72,7 +72,8 @@
               "brand": "Marini",
               "cat": "Borriggar",
               "href": "/produkter/marini/släntstabilisering/mr-6-pn",
-              "image": "/assets/img/marini-mr-mr-6-pn-tile.webp",
+              "image": "/assets/img/hyr-mr6pn-1.webp",
+              "cover": true,
               "text": "Kompakt, portabel pneumatisk mast för trånga utrymmen. Färdigmonterad för 1 m-stag, kan kortas för 0,5 m-stag.",
               "bullets": [
                 "Slaglängd upp till 1,2 m",
@@ -120,7 +121,8 @@
               "brand": "Terra Infrastructure",
               "cat": "Borraggregat",
               "href": "/produkter/terra-infrastructure/vibrodrill/vibrodrill-vd100",
-              "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
+              "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
+              "cover": true,
               "text": "Rotation med kontrollerad vibration för mikropålar och självborrande stag i svåra jordlager.",
               "bullets": [
                 "Borrdjup ner till 80 m",
@@ -131,20 +133,12 @@
               ],
               "photos": [
                 {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
+                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
                   "alt": "VibroDrill VD100, bild 1"
                 },
                 {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
-                  "alt": "VibroDrill VD100, bild 2"
-                },
-                {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-4.webp",
-                  "alt": "VibroDrill VD100, bild 3"
-                },
-                {
                   "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-2.webp",
-                  "alt": "VibroDrill VD100, bild 4"
+                  "alt": "VibroDrill VD100, bild 2"
                 }
               ]
             },
@@ -358,7 +352,8 @@
               "brand": "Marini",
               "cat": "Drill rigs",
               "href": "/produkter/marini/släntstabilisering/mr-6-pn",
-              "image": "/assets/img/marini-mr-mr-6-pn-tile.webp",
+              "image": "/assets/img/hyr-mr6pn-1.webp",
+              "cover": true,
               "text": "Compact, portable pneumatic mast for tight spaces. Set up for 1 m anchors, can be shortened for 0.5 m anchors.",
               "bullets": [
                 "Stroke up to 1.2 m",
@@ -406,7 +401,8 @@
               "brand": "Terra Infrastructure",
               "cat": "Drilling attachments",
               "href": "/produkter/terra-infrastructure/vibrodrill/vibrodrill-vd100",
-              "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
+              "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
+              "cover": true,
               "text": "Rotation with controlled vibration for micropiles and self-drilling anchors in difficult soils.",
               "bullets": [
                 "Drilling depth down to 80 m",
@@ -417,20 +413,12 @@
               ],
               "photos": [
                 {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
+                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
                   "alt": "VibroDrill VD100, picture 1"
                 },
                 {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
-                  "alt": "VibroDrill VD100, picture 2"
-                },
-                {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-4.webp",
-                  "alt": "VibroDrill VD100, picture 3"
-                },
-                {
                   "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-2.webp",
-                  "alt": "VibroDrill VD100, picture 4"
+                  "alt": "VibroDrill VD100, picture 2"
                 }
               ]
             },
@@ -645,7 +633,8 @@
               "brand": "Marini",
               "cat": "Perforadoras",
               "href": "/produkter/marini/släntstabilisering/mr-6-pn",
-              "image": "/assets/img/marini-mr-mr-6-pn-tile.webp",
+              "image": "/assets/img/hyr-mr6pn-1.webp",
+              "cover": true,
               "text": "Mástil neumático compacto y portátil para espacios reducidos. Montado para anclajes de 1 m, se puede acortar para 0,5 m.",
               "bullets": [
                 "Carrera hasta 1,2 m",
@@ -693,7 +682,8 @@
               "brand": "Terra Infrastructure",
               "cat": "Equipos de perforación",
               "href": "/produkter/terra-infrastructure/vibrodrill/vibrodrill-vd100",
-              "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
+              "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
+              "cover": true,
               "text": "Rotación con vibración controlada para micropilotes y anclajes autoperforantes en suelos difíciles.",
               "bullets": [
                 "Profundidad hasta 80 m",
@@ -704,20 +694,12 @@
               ],
               "photos": [
                 {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
+                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
                   "alt": "VibroDrill VD100, imagen 1"
                 },
                 {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
-                  "alt": "VibroDrill VD100, imagen 2"
-                },
-                {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-4.webp",
-                  "alt": "VibroDrill VD100, imagen 3"
-                },
-                {
                   "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-2.webp",
-                  "alt": "VibroDrill VD100, imagen 4"
+                  "alt": "VibroDrill VD100, imagen 2"
                 }
               ]
             },
@@ -931,7 +913,8 @@
               "brand": "Marini",
               "cat": "Borerigger",
               "href": "/produkter/marini/släntstabilisering/mr-6-pn",
-              "image": "/assets/img/marini-mr-mr-6-pn-tile.webp",
+              "image": "/assets/img/hyr-mr6pn-1.webp",
+              "cover": true,
               "text": "Kompakt, portabel pneumatisk mast for trange rom. Ferdigmontert for 1 m stag, kan kortes for 0,5 m stag.",
               "bullets": [
                 "Slaglengde opptil 1,2 m",
@@ -979,7 +962,8 @@
               "brand": "Terra Infrastructure",
               "cat": "Boreaggregater",
               "href": "/produkter/terra-infrastructure/vibrodrill/vibrodrill-vd100",
-              "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
+              "image": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
+              "cover": true,
               "text": "Rotasjon med kontrollert vibrasjon for mikropeler og selvborende stag i vanskelige jordlag.",
               "bullets": [
                 "Boredybde ned til 80 m",
@@ -990,20 +974,12 @@
               ],
               "photos": [
                 {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
+                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
                   "alt": "VibroDrill VD100, bilde 1"
                 },
                 {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp",
-                  "alt": "VibroDrill VD100, bilde 2"
-                },
-                {
-                  "src": "/assets/img/terra-infrastructure-vibrodrill-4.webp",
-                  "alt": "VibroDrill VD100, bilde 3"
-                },
-                {
                   "src": "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-2.webp",
-                  "alt": "VibroDrill VD100, bilde 4"
+                  "alt": "VibroDrill VD100, bilde 2"
                 }
               ]
             },

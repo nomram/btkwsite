@@ -597,7 +597,7 @@
       cur += (tgt - cur) * (reduce ? 1 : 0.16);
       if (Math.abs(tgt - cur) < 0.003) cur = tgt;
       gx += (gxT - gx) * 0.1;
-      bar.style.transform = "translate3d(0," + ((1 - cur) * 110).toFixed(2) + "%,0)";
+      bar.style.transform = "translate3d(0,calc(" + ((1 - cur) * 100).toFixed(2) + "% + " + ((1 - cur) * 1.6).toFixed(3) + "rem),0)";
       var w = bar.clientWidth || 360;
       glow.style.transform = "translate3d(" + Math.round(gx * w * 1.0 - w * 0.31) + "px,0,0)";
       var shown = cur > 0.01;
@@ -1467,11 +1467,34 @@
       if (top < 8) top = e.clientY + GAP;
       lens.style.left = Math.max(8, left) + "px"; lens.style.top = top + "px"; lens.hidden = false;
     }
-    media.addEventListener("pointermove", function (e) { if (e.pointerType === "touch" && !(e.buttons & 1)) return; show(e); });
-    media.addEventListener("pointerdown", function (e) { show(e); });
-    media.addEventListener("pointerup", function (e) { if (e.pointerType === "touch") hideTimer = setTimeout(hide, 1600); });
+    // mouse and pen: the lens follows the pointer
+    media.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") show(e); });
     media.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") hide(); });
-    media.addEventListener("pointercancel", hide); // a touch that turns into a scroll cancels the pointer
+    // touch: a tap shows the lens there for a moment. Dragging sideways (or holding still a moment, then dragging) moves the lens
+    // and keeps the page still; a mostly vertical swipe is left to the page, so scrolling past the drawing works as usual.
+    img.setAttribute("draggable", "false");
+    var tch = null;
+    function pt(t) { return { clientX: t.clientX, clientY: t.clientY }; }
+    media.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { tch = null; hide(); return; }
+      var t = e.touches[0]; tch = { x: t.clientX, y: t.clientY, mode: "", hold: setTimeout(function () { if (tch && !tch.mode) { tch.mode = "lens"; show(pt(t)); } }, 260) };
+      clearTimeout(hideTimer);
+    }, { passive: true });
+    media.addEventListener("touchmove", function (e) {
+      if (!tch) return;
+      var t = e.touches[0], dx = t.clientX - tch.x, dy = t.clientY - tch.y;
+      if (!tch.mode && Math.hypot(dx, dy) > 6) { clearTimeout(tch.hold); tch.mode = Math.abs(dx) > Math.abs(dy) * 0.8 ? "lens" : "page"; if (tch.mode === "page") hide(); }
+      if (tch.mode === "lens") { if (e.cancelable) e.preventDefault(); show(pt(t)); }
+    }, { passive: false });
+    function tend() {
+      if (!tch) return;
+      clearTimeout(tch.hold);
+      if (!tch.mode) show({ clientX: tch.x, clientY: tch.y }); // a tap
+      if (tch.mode !== "page") hideTimer = setTimeout(hide, 1600);
+      tch = null;
+    }
+    media.addEventListener("touchend", tend); media.addEventListener("touchcancel", function () { if (tch) clearTimeout(tch.hold); tch = null; hide(); });
+    media.addEventListener("contextmenu", function (e) { if (tch || !lens.hidden) e.preventDefault(); });
   });
 
   // ---------- tables: select rows or columns, the rest fades, and the selection is compared in place ----------
@@ -1825,6 +1848,18 @@
     document.addEventListener("click", function (e) { if (!b.contains(e.target)) { b.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); } });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && b.classList.contains("is-open")) { b.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); } });
   });
+
+  // ---------- pictures about to come into view: start loading them well before they are reached (top to bottom) ----------
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    var conn = navigator.connection || {};
+    if (conn.saveData) return;
+    var io = new IntersectionObserver(function (en) {
+      en.filter(function (x) { return x.isIntersecting; }).sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; })
+        .forEach(function (x) { io.unobserve(x.target); x.target.loading = "eager"; });
+    }, { rootMargin: "150% 0px 150% 0px" });
+    [].forEach.call(document.querySelectorAll("main img[loading=lazy]"), function (im) { io.observe(im); });
+  })();
 
   // ---------- pictures further down: fetched top to bottom once the page has settled ----------
   // The top of the page is what the visitor sees first, so its pictures load first (eager in the HTML); the rest stay lazy for the
@@ -2314,10 +2349,24 @@ window.addEventListener("afterprint", function () { [].forEach.call(document.que
     pics.forEach(function (p, j) { var on = j === i; p.classList.toggle("is-on", on); p.setAttribute("aria-hidden", on ? "false" : "true"); });
     caps.forEach(function (c, j) { c.classList.toggle("is-on", j === i); });
   }
-  // the spotlight wanders in a random order: every logo once per round, a fresh shuffle each round, never the same logo twice in a row
-  var order = [], pos = 0;
-  function shuffle() { var a = links.map(function (_, i) { return i; }); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } if (a.length > 1 && a[0] === k) { a.push(a.shift()); } order = a; pos = 0; }
-  function next() { if (pos >= order.length) shuffle(); return order[pos++]; }
+  // the spotlight starts on a random logo and then moves with an even, fixed stride: every logo once per round, in the same rhythm,
+  // and never to a neighbour of the last one (not along a row, not straight down a column), so it reads as calm, not as a line
+  var stride = 1;
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function pickStride() {
+    var n = links.length, cells = links.map(function (a) { var r = a.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width || 1, h: r.height || 1 }; });
+    var best = 1, bestScore = -Infinity;
+    for (var s = 2; s < n - 1; s++) {
+      if (gcd(s, n) !== 1) continue;
+      var near = 0, sum = 0;
+      for (var i = 0; i < n; i++) { var a = cells[i], b = cells[(i + s) % n], dx = Math.abs(a.x - b.x) / a.w, dy = Math.abs(a.y - b.y) / a.h; if (dx < 1.6 && dy < 1.6) near++; sum += Math.min(dx, 3) + Math.min(dy, 3); }
+      // fewest neighbour steps first, then the steps closest to the golden share of the round (even spread), then larger jumps
+      var score = -near * 1000 - Math.abs(s / n - 0.382) * 100 * Math.min(1, Math.abs(s / n - 0.618) * 10) + sum / n;
+      if (score > bestScore) { bestScore = score; best = s; }
+    }
+    stride = best;
+  }
+  function next() { return (k + stride) % links.length; }
   function run() { clearInterval(timer); if (reduce || paused || !seen) return; timer = setInterval(function () { light(next()); }, STEP); }
   links.forEach(function (a, i) {
     function on() { paused = true; clearInterval(timer); light(i); }
@@ -2327,6 +2376,7 @@ window.addEventListener("afterprint", function () { [].forEach.call(document.que
   });
   if (show) { show.addEventListener("mouseenter", function () { paused = true; clearInterval(timer); }); show.addEventListener("mouseleave", function () { paused = false; run(); }); }
   box.classList.add("is-tour");
+  pickStride();
   light(Math.floor(Math.random() * links.length));
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }, { threshold: 0.3 }).observe(box);
   else { seen = true; run(); }

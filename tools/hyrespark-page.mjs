@@ -40,7 +40,7 @@ const MACHINES = [
   },
   {
     id: "mr-6-pn", title: "Marini MR 6 PN", brand: "Marini", cat: "rig", href: "/produkter/marini/släntstabilisering/mr-6-pn",
-    image: "/assets/img/marini-mr-mr-6-pn-tile.webp",
+    image: "/assets/img/hyr-mr6pn-1.webp", cover: true, // our own photo first; the model pictures follow in the gallery
     pics: ["/assets/img/marini-mr-mr-6-pn-iso.webp", "/assets/img/marini-mr-mr-6-pn-p1.webp", "/assets/img/marini-mr-mr-6-pn-p5.webp", "/assets/img/marini-mr-mr-6-pn-p3.webp", "/assets/img/marini-mr-mr-6-pn-p4.webp"],
     text: L("Kompakt, portabel pneumatisk mast för trånga utrymmen. Färdigmonterad för 1 m-stag, kan kortas för 0,5 m-stag.", "Compact, portable pneumatic mast for tight spaces. Set up for 1 m anchors, can be shortened for 0.5 m anchors.", "Mástil neumático compacto y portátil para espacios reducidos. Montado para anclajes de 1 m, se puede acortar para 0,5 m.", "Kompakt, portabel pneumatisk mast for trange rom. Ferdigmontert for 1 m stag, kan kortes for 0,5 m stag."),
     bullets: {
@@ -56,8 +56,8 @@ const MACHINES = [
   },
   {
     id: "vd100", title: "VibroDrill VD100", brand: "Terra Infrastructure", cat: "attach", href: "/produkter/terra-infrastructure/vibrodrill/vibrodrill-vd100",
-    image: "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp",
-    pics: ["/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100.webp", "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp", "/assets/img/terra-infrastructure-vibrodrill-4.webp", "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-2.webp"],
+    image: "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp", cover: true, // the maker site file named vd100 shows the VD150
+    pics: ["/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp", "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-2.webp"],
     text: L("Rotation med kontrollerad vibration för mikropålar och självborrande stag i svåra jordlager.", "Rotation with controlled vibration for micropiles and self-drilling anchors in difficult soils.", "Rotación con vibración controlada para micropilotes y anclajes autoperforantes en suelos difíciles.", "Rotasjon med kontrollert vibrasjon for mikropeler og selvborende stag i vanskelige jordlag."),
     bullets: {
       sv: ["Borrdjup ner till 80 m", "Vridmoment max 15 kNm", "Dragkraft upp till 100 kN", "Bärare cirka 12-16 ton", "Vikt 1 050 kg"],
