@@ -774,12 +774,14 @@ function shortAbout(ctx, href) {
   const cut = s.slice(0, 130), sp = cut.lastIndexOf(" ");
   return (sp > 80 ? cut.slice(0, sp) : cut).replace(/[,;:.\s]+$/, "") + "…";
 }
+// the facts on a product card: the name of the built-in pump (ZMP …) is left out, the card is about the plant
+const facts = (it) => (it.bullets || []).filter((x) => !/^ZMP\s*\d/i.test(String(x).trim()));
 function renderModules(ctx, b) {
   const items = (b.items || []).filter((it) => it && !(it.href && ctx.pages && ctx.pages.has(it.href) && !shown(ctx, it.href)));
   if (!items.length) return "";
   // picture tiles that each open a product page become cards (not in the editor, not for drawings or single pictures)
   if (!ctx.edit && b.layout === "tiles" && !b.zoom && !b.narrow && items.length > 1 && items.every((it) => it.href && !/^https?:/.test(it.href) && ctx.pages.has(it.href.split(/[?#]/)[0]))) {
-    return renderCards(ctx, { type: "cards", fit: Number(b.columns) === 3 || items.length === 3, items: items.map((it) => ({ href: it.href, title: it.title, image: it.image, alt: it.alt, width: it.width, height: it.height, text: it.text || ((it.bullets || []).length ? "" : shortAbout(ctx, it.href)), stats: it.bullets || [] })) });
+    return renderCards(ctx, { type: "cards", fit: Number(b.columns) === 3 || items.length === 3, items: items.map((it) => ({ href: it.href, title: it.title, image: it.image, alt: it.alt, width: it.width, height: it.height, text: it.text || (facts(it).length ? "" : shortAbout(ctx, it.href)), stats: facts(it) })) });
   }
   const layout = b.layout === "compact" ? "compact" : b.layout === "tiles" ? "tiles" : "cards";
   const cols = Math.max(1, Math.min(4, Number(b.columns) || (layout === "compact" ? 2 : Math.min(items.length, 3))));
