@@ -166,8 +166,9 @@ async function resolveBlocks(blocks) {
       const left = b.img ? [{ type: "image", alt: b.alt, ...(b.img.width ? { width: b.img.width, height: b.img.height } : await dim(b.img.src)), src: b.img.src }] : [];
       const right = [{ type: "text", html: b.html }];
       if (b.features.length) right.push({ type: "list", ordered: false, items: b.features });
+      // what it is used for sits in the description column, right after the description
+      if (b.uses.length) right.push({ type: "heading", level: 3, text: b.usesLabel }, { type: "list", ordered: false, items: b.uses });
       res.push({ type: "columns", ratio: "40-60", left, right });
-      if (b.uses.length) { res.push({ type: "heading", level: 3, text: b.usesLabel }); res.push({ type: "list", ordered: false, items: b.uses }); }
       continue;
     }
     if (b.type === "modules") { for (const it of b.items) Object.assign(it, await dim(it.image)); }

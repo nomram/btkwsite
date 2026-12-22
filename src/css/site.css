@@ -3478,6 +3478,8 @@ html.is-m3dmax, html.is-m3dmax body { overflow: hidden; }
 }
 
 /* r54: short facts on a card (product tiles shown as cards) */
-.card__stats { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .15rem; }
-.card__stats span { padding: .18rem .5rem; font-size: .74rem; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--line); line-height: 1.35; }
+/* the facts as the earlier tiles showed them: one per line with a small orange square */
+.card__list { display: block; margin: .1rem 0 0; }
+.card__li { position: relative; display: block; margin: .3rem 0; padding-left: 1.05rem; font-size: .9rem; line-height: 1.45; color: var(--text); }
+.card__li::before { content: ""; position: absolute; left: 0; top: .5em; width: .42rem; height: .42rem; background: var(--primary); }
 @media (min-width: 900px) { .prose .cards.cards--fit3, .cards.cards--fit3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

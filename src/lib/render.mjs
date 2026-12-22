@@ -256,7 +256,7 @@ function renderCards(ctx, b) {
     const img = cbaked ? `<img class="card__img" src="/assets/img/${esc(cinfo.name)}-${square ? "tilesq" : "tile43"}.webp" width="640" height="${square ? 640 : 480}" alt="${esc(it.alt || title)}" loading="lazy" decoding="async">` : it.image ? imgTag(ctx, it.image, it.alt || title, { cls: "card__img", sizes: "(min-width: 1000px) 280px, (min-width: 560px) 45vw, 100vw" }) : "";
     if (it.group || photo) return compactCard(ctx, photo ? { ...it, photo: it.photo || it.image } : it, idx, title, href);
     const text = it.text || ctx.edit ? `<p class="card__text"${editFld(ctx, `items.${idx}.text`)}>${esc(it.text || "")}</p>` : "";
-    const stats = (it.stats || []).length ? `<span class="card__stats">${it.stats.map((x) => `<span>${esc(x)}</span>`).join("")}</span>` : "";
+    const stats = (it.stats || []).length ? `<span class="card__list">${it.stats.map((x) => `<span class="card__li">${esc(x)}</span>`).join("")}</span>` : "";
     return `<li class="card"><a class="card__link" href="${esc(href)}">` +
       (img ? `<span class="card__media${cbaked ? " card__media--tile" : ""}">${img}</span>` : "") +
       `<span class="card__body"><h${ctx._cardLevel || 3} class="card__title"${editFld(ctx, `items.${idx}.title`)}>${esc(title)}</h${ctx._cardLevel || 3}>${text}${stats}${it.excavator ? excavatorScale(it.excavator) : ""}<span class="card__more">${esc(ctx.ui.read_more || "Läs mer")}${ICON.arrow}</span></span></a></li>`;
@@ -779,7 +779,7 @@ function renderModules(ctx, b) {
   if (!items.length) return "";
   // picture tiles that each open a product page become cards (not in the editor, not for drawings or single pictures)
   if (!ctx.edit && b.layout === "tiles" && !b.zoom && !b.narrow && items.length > 1 && items.every((it) => it.href && !/^https?:/.test(it.href) && ctx.pages.has(it.href.split(/[?#]/)[0]))) {
-    return renderCards(ctx, { type: "cards", fit: Number(b.columns) === 3 || items.length === 3, items: items.map((it) => ({ href: it.href, title: it.title, image: it.image, alt: it.alt, width: it.width, height: it.height, text: it.text || shortAbout(ctx, it.href), stats: it.bullets || [] })) });
+    return renderCards(ctx, { type: "cards", fit: Number(b.columns) === 3 || items.length === 3, items: items.map((it) => ({ href: it.href, title: it.title, image: it.image, alt: it.alt, width: it.width, height: it.height, text: it.text || ((it.bullets || []).length ? "" : shortAbout(ctx, it.href)), stats: it.bullets || [] })) });
   }
   const layout = b.layout === "compact" ? "compact" : b.layout === "tiles" ? "tiles" : "cards";
   const cols = Math.max(1, Math.min(4, Number(b.columns) || (layout === "compact" ? 2 : Math.min(items.length, 3))));
