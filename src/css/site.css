@@ -3433,3 +3433,46 @@ html.is-m3dmax, html.is-m3dmax body { overflow: hidden; }
 .rmi__go:hover { background: #000; border-color: #000; color: #fff; }
 .rentitem--min .rentitem__others { border-top: 0; padding-top: 0; }
 .rentitem--min .rentitem__railpic:not(.is-cover) img { object-fit: contain; padding: 8%; background: #fff; }
+/* ---------- r53: banner takes A1-A4, round two ---------- */
+/* a little more air between the headline and its buttons */
+.hero--home[data-v="a"][data-a] .hero__ctas { margin-top: 2.4rem; }
+/* the scroll arrow is back: room for it under the figures, so they never meet */
+.hero--home[data-v="a"][data-a] .hero__scroll { display: grid; bottom: .2rem; }
+.hero--home[data-v="a"][data-a] .hero__inner { padding-bottom: 3.4rem; }
+/* A4: the figures stay on the bottom edge, so the arrow sits just above their strip (wide screens only) */
+.hero--home[data-v="a"][data-a="4"] .hero__inner { padding-bottom: 0; }
+.hero--home[data-v="a"][data-a="4"] .hero__facts { min-height: 4.4rem; align-content: center; }
+.hero--home[data-v="a"][data-a="4"] .hero__scroll { bottom: 4.6rem; }
+.hero--home[data-v="a"][data-a="4"] .hero__ctas { margin-bottom: clamp(3rem, 5vw, 4rem); }
+
+/* the field behind the photo panel: a soft, blurred copy of the shown photo and a faint tint from the lit maker's logo colour,
+   cross-fading as the spotlight moves; very light, so the page still reads as white and calm */
+.lamb { display: none; }
+.hero--home[data-v="a"][data-a] + .intro--home.has-amb { position: relative; isolation: isolate; padding-bottom: clamp(2.2rem, 4vw, 3.2rem); }
+.hero--home[data-v="a"][data-a] + .intro--home .lamb { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #faf9f7; }
+.lamb__l { position: absolute; inset: -80px; background: center / cover no-repeat; filter: blur(56px) saturate(1.25); opacity: 0; transform: scale(1.08); transition: opacity 1.4s ease; }
+.lamb__l.is-on { opacity: .26; }
+.lamb__tint { position: absolute; inset: 0; background-color: var(--mk, #f37d03); opacity: .07; transition: background-color 1.4s ease;
+  -webkit-mask-image: radial-gradient(70% 90% at 72% 45%, #000, transparent 75%); mask-image: radial-gradient(70% 90% at 72% 45%, #000, transparent 75%); }
+.lamb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .15) 0%, rgba(255, 255, 255, .55) 100%); }
+/* the field fades into the white page at its foot */
+.hero--home[data-v="a"][data-a] + .intro--home .lamb { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+/* on the tinted field the caption line and the logo tiles keep a clean edge */
+.hero--home[data-v="a"][data-a] + .intro--home .lgrid__caps { border-top-color: rgba(35, 31, 32, .12); }
+@media (prefers-reduced-motion: reduce) { .lamb__l, .lamb__tint { transition: none; } }
+
+/* A1 and A3: the photo panel flush with the banner (no gap); the logos on the right keep a little space above them */
+.hero--home[data-v="a"][data-a="1"] + .intro--home, .hero--home[data-v="a"][data-a="3"] + .intro--home { padding-top: 0; }
+.hero--home[data-v="a"][data-a="1"] + .intro--home .lgrid, .hero--home[data-v="a"][data-a="3"] + .intro--home .lgrid { padding-top: clamp(1.5rem, 3vw, 2.4rem); }
+/* A2 and A4: the field starts at the banner, the panel sits inside it with room around */
+.hero--home[data-v="a"][data-a="2"] + .intro--home, .hero--home[data-v="a"][data-a="4"] + .intro--home { padding-top: clamp(2rem, 4vw, 3rem); }
+
+@media (max-width: 760px) {
+  .hero--home[data-v="a"][data-a] .hero__ctas { margin-top: 1.9rem; }
+  .hero--home[data-v="a"][data-a] .hero__inner { padding-bottom: 3rem; }
+  .hero--home[data-v="a"][data-a="4"] .hero__inner { padding-bottom: 0; }
+  .hero--home[data-v="a"][data-a="4"] .hero__scroll { display: none; }
+  .hero--home[data-v="a"][data-a="1"] + .intro--home .lgrid, .hero--home[data-v="a"][data-a="3"] + .intro--home .lgrid { padding-top: 0; }
+  .hero--home[data-v="a"][data-a="2"] + .intro--home, .hero--home[data-v="a"][data-a="4"] + .intro--home { padding-top: 1.25rem; }
+  .lamb__l { filter: blur(40px) saturate(1.2); }
+}

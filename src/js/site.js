@@ -2352,9 +2352,54 @@ window.addEventListener("afterprint", function () { [].forEach.call(document.que
   var pics = show ? [].slice.call(show.querySelectorAll(".lshow__pic")) : [], caps = [].slice.call(box.querySelectorAll(".lshow__cap"));
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var k = 0, timer = 0, paused = false, seen = false, STEP = 3200;
+  // the field behind the panel (shown by the banner takes A1-A4): one blurred layer per photo, cross-faded, and a tint from the logo colour
+  var intro = box.closest(".intro--home"), amb = null, layers = [], tint = null, colours = {};
+  if (intro && pics.length) {
+    amb = document.createElement("div"); amb.className = "lamb"; amb.setAttribute("aria-hidden", "true");
+    layers = pics.map(function (p) {
+      var im = p.querySelector("img"), l = document.createElement("span"); l.className = "lamb__l";
+      // the smallest version of the photo is enough for a blurred field
+      var src = im ? (String(im.getAttribute("srcset") || "").split(",")[0].trim().split(/\s+/)[0] || im.getAttribute("src")) : "";
+      if (src) l.setAttribute("data-src", src);
+      amb.appendChild(l); return l;
+    });
+    tint = document.createElement("span"); tint.className = "lamb__tint"; amb.appendChild(tint);
+    intro.insertBefore(amb, intro.firstChild); intro.classList.add("has-amb");
+  }
+  // the main colour of a logo: the average of its clearly coloured pixels (grey, white and black are left out)
+  function logoColour(i) {
+    if (colours[i] !== undefined) return colours[i];
+    var im = links[i] && links[i].querySelector("img"), out = null;
+    try {
+      if (im && im.complete && im.naturalWidth) {
+        var c = document.createElement("canvas"), W = 48, H = Math.max(8, Math.round(48 * im.naturalHeight / im.naturalWidth)); c.width = W; c.height = H;
+        var g = c.getContext("2d"); g.drawImage(im, 0, 0, W, H);
+        var d = g.getImageData(0, 0, W, H).data, r = 0, gg = 0, b = 0, n = 0;
+        for (var q = 0; q < d.length; q += 4) {
+          if (d[q + 3] < 140) continue;
+          var mx = Math.max(d[q], d[q + 1], d[q + 2]), mn = Math.min(d[q], d[q + 1], d[q + 2]);
+          if (mx - mn < 60 || mx < 50) continue;
+          r += d[q]; gg += d[q + 1]; b += d[q + 2]; n++;
+        }
+        if (n > 6) out = "rgb(" + Math.round(r / n) + "," + Math.round(gg / n) + "," + Math.round(b / n) + ")";
+      }
+    } catch (e) { out = null; }
+    if (im && im.complete) colours[i] = out;
+    return out;
+  }
+  function ambient(i) {
+    if (!amb) return;
+    layers.forEach(function (l, j) {
+      if (j === i && l.hasAttribute("data-src")) { l.style.backgroundImage = "url(" + JSON.stringify(l.getAttribute("data-src")) + ")"; l.removeAttribute("data-src"); }
+      l.classList.toggle("is-on", j === i);
+    });
+    var col = logoColour(i);
+    intro.style.setProperty("--mk", col || "rgb(150,140,130)"); // grey logos: a neutral warm grey
+  }
   function light(i) {
     k = i;
     links.forEach(function (a, j) { a.classList.toggle("is-hot", j === i); });
+    ambient(i);
     pics.forEach(function (p, j) { var on = j === i; p.classList.toggle("is-on", on); p.setAttribute("aria-hidden", on ? "false" : "true"); });
     caps.forEach(function (c, j) { c.classList.toggle("is-on", j === i); });
   }

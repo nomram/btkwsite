@@ -4,10 +4,11 @@
 
 The four takes on banner look A are in the preview pill ("Banner A, A1-A4", or `?ha=1..4`; CSS layer r51 in `src/css/site.css`, switch in `src/js/site.js`).
 
-- [ ] Bring the scroll-down arrow back in A1-A4 (`.hero__scroll` is hidden there now); it must not collide with the three figures at the bottom.
-- [ ] Try slightly more space between the big headline and the two buttons under it.
-- [ ] Behind the logo spotlight and the changing photos (`.lshow` / `.lgrid` on home): a background that follows the shown maker, e.g. a soft blurred version of the current photo, or a quiet tint from the maker's logo colour and the main colour (perhaps a pattern) of the shown product. It fades between makers, stays calm and premium, white page around it, readable text. Mind reduced motion and phones.
-- [ ] Try the photo panel flush with the banner above it (no gap), at least as one variant to compare.
+- [x] Bring the scroll-down arrow back in A1-A4 (`.hero__scroll` is hidden there now); it must not collide with the three figures at the bottom.
+- [x] Try slightly more space between the big headline and the two buttons under it.
+- [x] Behind the logo spotlight and the changing photos (`.lshow` / `.lgrid` on home): a background that follows the shown maker, e.g. a soft blurred version of the current photo, or a quiet tint from the maker's logo colour and the main colour (perhaps a pattern) of the shown product. It fades between makers, stays calm and premium, white page around it, readable text. Mind reduced motion and phones.
+- [x] Try the photo panel flush with the banner above it (no gap), at least as one variant to compare.
+- Done 2026-12-22 (CSS layer r53, ambient field `.lamb` in site.js): A1 and A3 flush, A2 and A4 with room inside the field. Waiting for the user to pick one take.
 
 ## Lithuanian, Latvian, Estonian, Russian (lt, lv, et, ru)
 
