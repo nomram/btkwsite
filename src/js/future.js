@@ -35,6 +35,18 @@
       run(); if (!reduce) setInterval(run, 1000);
     }
 
+    // card facts such as "Flöde: 1.5 m³/h" read as a readout: label left, value right (same text, only split for layout)
+    [].forEach.call(document.querySelectorAll(".card__li"), function (li) {
+      if (li.children.length) return;
+      var t = li.textContent, i = t.indexOf(":");
+      if (i < 1 || i > 28 || !t.slice(i + 1).trim()) return;
+      var k = document.createElement("span"), v = document.createElement("span");
+      k.className = "fx-k"; k.textContent = t.slice(0, i).trim();
+      v.className = "fx-v"; v.textContent = t.slice(i + 1).trim();
+      var sr = document.createElement("span"); sr.className = "sr-only"; sr.textContent = ": ";
+      li.textContent = ""; li.appendChild(k); li.appendChild(sr); li.appendChild(v); li.classList.add("fx-kv");
+    });
+
     // a soft light that follows the pointer over cards
     var SEL = ".card, .acard, .rmin__a, .rel__item, .module";
     if (window.matchMedia && matchMedia("(hover: hover)").matches) {
