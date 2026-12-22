@@ -256,11 +256,12 @@ function renderCards(ctx, b) {
     const img = cbaked ? `<img class="card__img" src="/assets/img/${esc(cinfo.name)}-${square ? "tilesq" : "tile43"}.webp" width="640" height="${square ? 640 : 480}" alt="${esc(it.alt || title)}" loading="lazy" decoding="async">` : it.image ? imgTag(ctx, it.image, it.alt || title, { cls: "card__img", sizes: "(min-width: 1000px) 280px, (min-width: 560px) 45vw, 100vw" }) : "";
     if (it.group || photo) return compactCard(ctx, photo ? { ...it, photo: it.photo || it.image } : it, idx, title, href);
     const text = it.text || ctx.edit ? `<p class="card__text"${editFld(ctx, `items.${idx}.text`)}>${esc(it.text || "")}</p>` : "";
+    const stats = (it.stats || []).length ? `<span class="card__stats">${it.stats.map((x) => `<span>${esc(x)}</span>`).join("")}</span>` : "";
     return `<li class="card"><a class="card__link" href="${esc(href)}">` +
       (img ? `<span class="card__media${cbaked ? " card__media--tile" : ""}">${img}</span>` : "") +
-      `<span class="card__body"><h${ctx._cardLevel || 3} class="card__title"${editFld(ctx, `items.${idx}.title`)}>${esc(title)}</h${ctx._cardLevel || 3}>${text}${it.excavator ? excavatorScale(it.excavator) : ""}<span class="card__more">${esc(ctx.ui.read_more || "Läs mer")}${ICON.arrow}</span></span></a></li>`;
+      `<span class="card__body"><h${ctx._cardLevel || 3} class="card__title"${editFld(ctx, `items.${idx}.title`)}>${esc(title)}</h${ctx._cardLevel || 3}>${text}${stats}${it.excavator ? excavatorScale(it.excavator) : ""}<span class="card__more">${esc(ctx.ui.read_more || "Läs mer")}${ICON.arrow}</span></span></a></li>`;
   };
-  const ul = (list) => `<ul class="cards${square && !photo ? " cards--square" : ""}${photo || list.some(([it]) => it.group) ? " cards--photo" : ""}${Number(b.cols) === 3 ? " cards--c3" : ""}">${list.map(li).join("")}</ul>`;
+  const ul = (list) => `<ul class="cards${square && !photo ? " cards--square" : ""}${photo || list.some(([it]) => it.group) ? " cards--photo" : ""}${Number(b.cols) === 3 ? " cards--c3" : ""}${b.fit ? " cards--fit3" : ""}">${list.map(li).join("")}</ul>`;
   // Items marked with a group (machines / material) are listed under a heading each; site.js adds the buttons that show or hide a group
   const groups = ["machines", "material"].filter((g) => shownItems.some(([it]) => it.group === g));
   if (ctx.edit || !groups.length) return ul(shownItems);
@@ -765,9 +766,21 @@ function renderRelated(ctx, b) {
   return `<section class="related"><h2 class="related__title"${editFld(ctx, "title")}>${esc(title)}</h2><div class="related__rail">${tiles}</div></section>`;
 }
 
+// A short line about a page, for a card that has no text of its own: the page's description, cut at a word near 130 characters.
+function shortAbout(ctx, href) {
+  const t = ctx.tr(href, ctx.lang) || {};
+  const s = String(t.description || t.lead || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  if (s.length <= 140) return s;
+  const cut = s.slice(0, 130), sp = cut.lastIndexOf(" ");
+  return (sp > 80 ? cut.slice(0, sp) : cut).replace(/[,;:.\s]+$/, "") + "…";
+}
 function renderModules(ctx, b) {
   const items = (b.items || []).filter((it) => it && !(it.href && ctx.pages && ctx.pages.has(it.href) && !shown(ctx, it.href)));
   if (!items.length) return "";
+  // picture tiles that each open a product page become cards (not in the editor, not for drawings or single pictures)
+  if (!ctx.edit && b.layout === "tiles" && !b.zoom && !b.narrow && items.length > 1 && items.every((it) => it.href && !/^https?:/.test(it.href) && ctx.pages.has(it.href.split(/[?#]/)[0]))) {
+    return renderCards(ctx, { type: "cards", fit: Number(b.columns) === 3 || items.length === 3, items: items.map((it) => ({ href: it.href, title: it.title, image: it.image, alt: it.alt, width: it.width, height: it.height, text: it.text || shortAbout(ctx, it.href), stats: it.bullets || [] })) });
+  }
   const layout = b.layout === "compact" ? "compact" : b.layout === "tiles" ? "tiles" : "cards";
   const cols = Math.max(1, Math.min(4, Number(b.columns) || (layout === "compact" ? 2 : Math.min(items.length, 3))));
   const lvl = ctx._cardLevel || 3;

@@ -3476,3 +3476,8 @@ html.is-m3dmax, html.is-m3dmax body { overflow: hidden; }
   .hero--home[data-v="a"][data-a="2"] + .intro--home, .hero--home[data-v="a"][data-a="4"] + .intro--home { padding-top: 1.25rem; }
   .lamb__l { filter: blur(40px) saturate(1.2); }
 }
+
+/* r54: short facts on a card (product tiles shown as cards) */
+.card__stats { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .15rem; }
+.card__stats span { padding: .18rem .5rem; font-size: .74rem; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--line); line-height: 1.35; }
+@media (min-width: 900px) { .prose .cards.cards--fit3, .cards.cards--fit3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
