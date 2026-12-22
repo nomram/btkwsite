@@ -1797,19 +1797,23 @@
     var sv = (document.documentElement.lang || "sv").slice(0, 2) === "sv";
     var box = document.createElement("div");
     box.className = "pv"; box.setAttribute("role", "group"); box.setAttribute("aria-label", sv ? "Förhandsvisning" : "Preview");
-    function link(toNext, label) {
-      var a = document.createElement("a"), here = toNext === isNext;
-      a.textContent = label; a.href = (toNext ? root + "/next" : root) + rel + location.search + location.hash;
+    // three versions: the current site, the redesign (/next) and the redesign in the experimental "Futuristisk" look (/next?look=future)
+    var isFut = document.documentElement.getAttribute("data-look") === "future";
+    var q = location.search.replace(/([?&])look=[^&]*&?/, "$1").replace(/[?&]$/, "");
+    function link(mode, label) {
+      var toNext = mode !== "cur", a = document.createElement("a"), here = mode === "cur" ? !isNext : isNext && (mode === "fut") === isFut;
+      var lk = mode === "cur" ? "" : "look=" + (mode === "fut" ? "future" : "0");
+      a.textContent = label; a.href = (toNext ? root + "/next" : root) + rel + (lk ? q + (q ? "&" : "?") + lk : q) + location.hash;
       if (here) { a.className = "is-on"; a.setAttribute("aria-current", "true"); }
       else a.addEventListener("click", function (e) {
         e.preventDefault();
         // the same page may not exist in the other version: then go to its start page
-        fetch(a.href, { method: "HEAD" }).then(function (r) { location.href = r.ok ? a.href : (toNext ? root + "/next/" : root + "/"); }).catch(function () { location.href = a.href; });
+        fetch(a.href, { method: "HEAD" }).then(function (r) { location.href = r.ok ? a.href : (toNext ? root + "/next/" + (lk ? "?" + lk : "") : root + "/"); }).catch(function () { location.href = a.href; });
       });
       return a;
     }
     var tag = document.createElement("span"); tag.textContent = sv ? "Förhandsvisning" : "Preview";
-    box.appendChild(tag); box.appendChild(link(false, sv ? "Nuvarande" : "Current")); box.appendChild(link(true, sv ? "Ny version" : "New version"));
+    box.appendChild(tag); box.appendChild(link("cur", sv ? "Nuvarande" : "Current")); box.appendChild(link("next", sv ? "Ny version" : "New version")); box.appendChild(link("fut", sv ? "Futuristisk" : "Futuristic"));
     var hh = document.querySelector(".hero--home[data-v]");
     if (hh && window.__bkHeroA) {
       // look A is chosen: the pill now compares the current A with four new takes on it

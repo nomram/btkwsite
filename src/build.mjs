@@ -348,6 +348,10 @@ const cssSrc = path.join(ROOT, "src/css/site.css"), jsSrc = path.join(ROOT, "src
 fs.mkdirSync(path.join(DIST, "css"), { recursive: true });
 fs.mkdirSync(path.join(DIST, "js"), { recursive: true });
 fs.copyFileSync(cssSrc, path.join(DIST, "css/site.css"));
+// the experimental "Futuristisk" look (only loaded with ?look=future or from the preview pill)
+const futCss = path.join(ROOT, "src/css/future.css"), futJs = path.join(ROOT, "src/js/future.js");
+fs.copyFileSync(futCss, path.join(DIST, "css/future.css"));
+fs.copyFileSync(futJs, path.join(DIST, "js/future.js"));
 fs.copyFileSync(jsSrc, path.join(DIST, "js/site.js"));
 const guardSrc = path.join(ROOT, "src/js/quote-guard.js");
 fs.copyFileSync(guardSrc, path.join(DIST, "js/quote-guard.js"));
@@ -357,7 +361,7 @@ const viewer3dSrc = path.join(ROOT, "src/js/viewer3d.js");
 fs.copyFileSync(viewer3dSrc, path.join(DIST, "js/viewer3d.js"));
 // 3D models (tools/glb-compact.mjs) are copied as they are
 if (fs.existsSync(path.join(ROOT, "assets-src/3d"))) copyDir(path.join(ROOT, "assets-src/3d"), path.join(DIST, "assets/3d"));
-const assetVersion = crypto.createHash("md5").update(fs.readFileSync(cssSrc)).update(fs.readFileSync(jsSrc)).update(fs.readFileSync(guardSrc)).update(fs.readFileSync(widgetsSrc)).update(fs.readFileSync(viewer3dSrc)).digest("hex").slice(0, 8);
+const assetVersion = crypto.createHash("md5").update(fs.readFileSync(cssSrc)).update(fs.readFileSync(jsSrc)).update(fs.readFileSync(guardSrc)).update(fs.readFileSync(widgetsSrc)).update(fs.readFileSync(viewer3dSrc)).update(fs.readFileSync(futCss)).update(fs.readFileSync(futJs)).digest("hex").slice(0, 8);
 
 let rendered = 0;
 const sitemapEntries = [];

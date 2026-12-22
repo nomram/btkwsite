@@ -1902,6 +1902,7 @@ ${alternates}
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css${ver}">
+<script>(function(){try{var m=/[?&]look=(\\w*)/.exec(location.search),v=m?m[1]:sessionStorage.getItem("bk-look");if(m)sessionStorage.setItem("bk-look",v);if(v!=="future")return;var h=document.querySelector('link[href*="/css/site.css"]').getAttribute("href");document.documentElement.setAttribute("data-look","future");document.write('<link rel="stylesheet" href="'+h.replace("site.css","future.css")+'"><script src="'+h.replace("css/site.css","js/future.js")+'" defer><\\/script>')}catch(e){}})()</script>
 <style>${cssVars}</style>
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">${jsonLd(ctx, page, t, canonical, crumbs).replace(/</g, "\\u003c")}</script>
