@@ -64,6 +64,7 @@
 @media (max-width: 960px) {
   [data-look] .nav { background: var(--fx-ink); color: #e9edf1; }
   [data-look] .nav a { color: #e9edf1; }
+  [data-look] .nav__list > li, [data-look] .nav__list > li > a, [data-look] .nav__langs { border-color: rgba(255, 255, 255, .1) !important; }
 }
 /* the drop-down stays a light sheet (product pictures are shot on white) with an orange signal line */
 [data-look] .mega { border-top: 1px solid var(--primary); box-shadow: 0 30px 60px -20px rgba(10, 12, 15, .45), 0 -1px 12px rgba(243, 125, 3, .35); }
