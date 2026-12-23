@@ -17,7 +17,7 @@ html[data-look] {
   --fx-steel: #8b96a3;
   --fx-body: #4a525c;
   --fx-dline: rgba(255, 255, 255, .09);
-  --fx-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --fx-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --fx-glow: 0 0 0 1px rgba(243, 125, 3, .55), 0 0 22px rgba(243, 125, 3, .28);
   --fx-grid: linear-gradient(rgba(10, 12, 15, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 12, 15, .045) 1px, transparent 1px);
   --text: #12161b;

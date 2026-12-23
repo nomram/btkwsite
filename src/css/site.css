@@ -2,6 +2,11 @@
    Brand colours come from content/site.json (theme) via CSS variables set in <head>:
    --primary, --dark, --surface, --text. Change them there to re-theme the whole site. */
 
+/* JetBrains Mono (SIL Open Font License 1.1, see /assets/fonts/OFL-JetBrainsMono.txt): figures and data readouts */
+@font-face {
+  font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-wght.woff2") format("woff2-variations"), url("/assets/fonts/jetbrains-mono-wght.woff2") format("woff2");
+}
 @font-face {
   font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("/assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2-variations");
@@ -3485,7 +3490,7 @@ html.is-m3dmax, html.is-m3dmax body { overflow: hidden; }
 @media (min-width: 900px) { .prose .cards.cards--fit3, .cards.cards--fit3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ---------- data readouts: figures in a monospaced face, card facts as label ...... value ---------- */
-:root { --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+:root { --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace; }
 .card__li--kv { display: flex; align-items: baseline; gap: .5rem; }
 .card__k { color: var(--muted); font-size: .86rem; }
 .card__li--kv::after { content: ""; order: 1; flex: 1 1 .75rem; min-width: .75rem; border-bottom: 1px dotted #c9c3bc; transform: translateY(-.25em); }
