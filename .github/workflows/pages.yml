@@ -54,7 +54,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: next/.cache
-          key: img-next-${{ hashFiles('next/assets-src/img/**') }}
+          key: img-next-${{ hashFiles('next/assets-src/img/**', 'next/src/lib/cut*.mjs') }}
           restore-keys: img-next-
       - name: Build the redesign preview
         id: nextbuild
