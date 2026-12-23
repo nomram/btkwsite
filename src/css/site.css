@@ -3499,3 +3499,20 @@ html.is-m3dmax, html.is-m3dmax body { overflow: hidden; }
 .page--article .table-wrap td { font-family: inherit; font-size: inherit; }
 @media (max-width: 480px) { .card__li--kv { gap: .35rem; } .card__k { font-size: .8rem; } .card__v { font-size: .76rem; } .card__li--kv::after { min-width: .3rem; } }
 @media (max-width: 520px) { .pv { font-size: .68rem; } .pv a { padding: .5rem .55rem; } }
+
+/* ---------- type (user, 2026-12-23: the fonts tried in "Futuristisk"): Montserrat 600 for headings, JetBrains Mono for technical text ---------- */
+html:root { --serif: var(--font); }
+.hero__title, .intro__h, .page-head h1, .page--home .prose > h2, .page--home .articles__h, .steps__h, .articles__h, .page--article .prose > h2, .wgt__h, .cta h2, .cta__title, .faq h2, .faq__h, .related h2,
+.ahead__h, .tline__h, .xpl__h, .creds__h, .tline__t, .xpl__pt, .clients__h, .page--about .prose > h2, .page--about .cols h2, .page--about .prose h2:not([class]), .hero--home[data-v] .hero__what, .hero--home[data-v="a"] .hero__slogan { font-weight: 600; letter-spacing: -.022em; }
+.hero__facts strong, .page--about .facts__i strong, .rbar__title { font-weight: 600; }
+.wcalc__v { font-family: var(--mono); font-weight: 500; letter-spacing: -.04em; }
+.card__li:not(.card__li--kv), .doc__meta, .datasheet__note, .datasheet__source, .datasheet__tag, .spec__title { font-family: var(--mono); }
+.card__li:not(.card__li--kv) { font-size: .84rem; }
+.datasheet__tag, .spec__title { font-weight: 600; letter-spacing: .06em; }
+.datasheet__note, .datasheet__source { font-size: .76rem; font-style: normal; }
+.spec tbody th { font-weight: 500; color: var(--muted); }
+.spec tbody td { font-weight: 600; color: var(--text); }
+.table-wrap thead th { font-family: var(--mono); letter-spacing: 0; }
+.page--article .table-wrap thead th { font-family: inherit; }
+.pv__v--theme button { width: auto; padding: 0 .7rem; }
+.pv span.pv__v--theme { display: flex; padding: 0 0 0 .35rem; opacity: 1; }

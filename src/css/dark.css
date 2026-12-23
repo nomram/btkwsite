@@ -1,0 +1,32 @@
+/* Dark theme: hand-made exceptions on top of the turned site.css (see src/lib/dark-css.mjs). */
+body { background: #15181c; }
+.logo img, .site-footer__logo img { content: url("/assets/brand/logo-white.svg"); }
+
+/* product pictures, drawings and maker logos are made on white (many are blended with multiply): they keep a white plate */
+.card__media, .module__media, .rel__thumb, .search__thumb, .mega__thumb, .doc__thumb, .rcard__media, .rmin__pic, .rentitem__railpic, .card__mini, .card__logo, .crumbs__logo, .logorow__item, .logowall__img, .clients__logo, .tline__brands a, .tline__brands span, .pc__orig { background: #fff !important; }
+.logorow__name { color: #5b6470; }
+.crumbs__logo { padding: .25rem; }
+.page--product .cols__a > .figure:not(.pc), .page--brand .cols__a > .figure:not(.pc) { background: #fff; }
+
+.cols__a > .figure:not(.pc) > figcaption { color: #4d5560; }
+
+/* performance chart: dark panel, curves a little brighter */
+.pc__line, .pc__dot, .pc__chip i, .pc__list i { filter: brightness(1.55) saturate(.9); }
+
+.ahead { background: transparent; }
+.site-footer__legal { background: rgba(0, 0, 0, .25); }
+
+/* start page: each maker logo on its own soft plate, the spotlit one on full white */
+.lgrid__list { gap: 4px; }
+.lgrid__a { background: #d5dade; overflow: hidden; transition: background .4s; }
+.lgrid__a.is-hot, .lgrid__a:hover { background: #fff; }
+
+/* widgets: labels that sit on coloured fills */
+.wbar__s.seg-wat, .wrail__b.is-on, .wscale__z { color: #14171b; }
+.wscale__z--a, .wscale__z--d { color: #fff; }
+
+/* small marks that are drawn with a dark fill */
+.nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after, .rc--selector .rc__row.is-in .rc__bar, .wscale__m { background: #e4e8ec; }
+.is-open > .nav-toggle__bars, [aria-expanded="true"] > .nav-toggle__bars { background: transparent; }
+.wscale__m { box-shadow: 0 0 0 2px #1c2026; }
+.wtruck::after { background: #7a8591; box-shadow: 1.7rem 0 0 #7a8591; }

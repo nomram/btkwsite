@@ -1797,8 +1797,8 @@
     var sv = (document.documentElement.lang || "sv").slice(0, 2) === "sv";
     var box = document.createElement("div");
     box.className = "pv"; box.setAttribute("role", "group"); box.setAttribute("aria-label", sv ? "Förhandsvisning" : "Preview");
-    // four versions: the current site, the redesign (/next) and the redesign in two experimental looks (/next?look=future, /next?look=dark)
-    var looks = { next: "0", fut: "future", dark: "dark" }, curLook = document.documentElement.getAttribute("data-look") || "0";
+    // three versions: the current site, the new version (/next, the one being worked on; light or dark) and the "Futuristisk" experiment (/next?look=future)
+    var looks = { next: "0", fut: "future" }, curLook = document.documentElement.getAttribute("data-look") || "0";
     var q = location.search.replace(/([?&])look=[^&]*&?/, "$1").replace(/[?&]$/, "");
     function link(mode, label) {
       var toNext = mode !== "cur", a = document.createElement("a"), here = mode === "cur" ? !isNext : isNext && looks[mode] === curLook;
@@ -1813,7 +1813,14 @@
       return a;
     }
     var tag = document.createElement("span"); tag.textContent = sv ? "Förhandsvisning" : "Preview";
-    box.appendChild(tag); box.appendChild(link("cur", sv ? "Nuvarande" : "Current")); box.appendChild(link("next", sv ? "Ny version" : "New version")); box.appendChild(link("fut", sv ? "Futuristisk" : "Futuristic")); box.appendChild(link("dark", sv ? "Mörk" : "Dark"));
+    box.appendChild(tag); box.appendChild(link("cur", sv ? "Nuvarande" : "Current")); box.appendChild(link("next", sv ? "Ny version" : "New version")); box.appendChild(link("fut", sv ? "Futuristisk" : "Futuristic"));
+    if (curLook !== "future" && (isNext || !base)) {
+      // light or dark, for the new version only: same page, same place, other colours
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark", dk = document.createElement("span"), db = document.createElement("button");
+      dk.className = "pv__v pv__v--theme"; db.type = "button"; db.textContent = sv ? "Mörk" : "Dark"; db.setAttribute("aria-pressed", isDark ? "true" : "false"); if (isDark) db.className = "is-on";
+      db.addEventListener("click", function () { location.href = location.pathname + q + (q ? "&" : "?") + "look=" + (isDark ? "0" : "dark") + location.hash; });
+      dk.appendChild(db); box.appendChild(dk);
+    }
     var hh = document.querySelector(".hero--home[data-v]");
     if (hh && window.__bkHeroA) {
       // look A is chosen: the pill now compares the current A with four new takes on it
