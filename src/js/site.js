@@ -413,13 +413,28 @@
     });
   }
 
-  // ---------- mega menu (hover works in CSS; this adds touch + keyboard) ----------
+  // ---------- mega menu: click and keyboard, and the mouse with a little patience ----------
   document.querySelectorAll(".nav__toggle").forEach(function (btn) {
     ["touchstart", "pointerdown"].forEach(function (ev) { btn.addEventListener(ev, function () { document.dispatchEvent(new Event("bk-warm-menu")); }, { once: true, passive: true }); });
     btn.addEventListener("click", function () {
       var li = btn.closest(".nav__item");
       var open = li.classList.toggle("is-open");
+      if (!open) li.classList.remove("is-hover");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  // Opens shortly after the mouse has come to rest on the item and closes a moment after it has left, so passing by does not open it and
+  // slipping over an edge does not close it.
+  document.querySelectorAll(".nav__item--mega").forEach(function (li) {
+    var timer = 0;
+    li.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "touch") return;
+      clearTimeout(timer); timer = setTimeout(function () { li.classList.add("is-hover"); }, 90);
+    });
+    li.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "touch") return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (li.matches(":hover")) return; li.classList.remove("is-hover"); li.dispatchEvent(new Event("bk-menu-closed")); }, 350);
     });
   });
   // ---------- products menu: hovering a brand shows its ranges and models in the panel below ----------
@@ -501,7 +516,7 @@
     if (item) {
       ["pointerenter", "focusin", "touchstart"].forEach(function (ev) { item.addEventListener(ev, warm, { once: true, passive: true }); });
       // wide layout: leaving the menu folds the panel; in the narrow list the rows stay as the visitor left them
-      item.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch" && !small.matches) reset(); });
+      item.addEventListener("bk-menu-closed", function () { if (!small.matches) reset(); });
       item.addEventListener("focusout", function (e) { if (!item.contains(e.relatedTarget)) reset(); });
       var tog = item.querySelector(".nav__toggle");
       if (tog) tog.addEventListener("click", reset);
@@ -656,8 +671,8 @@
   })();
 
   function closeMenus() {
-    document.querySelectorAll(".nav__item.is-open").forEach(function (li) {
-      li.classList.remove("is-open");
+    document.querySelectorAll(".nav__item.is-open, .nav__item.is-hover").forEach(function (li) {
+      li.classList.remove("is-open", "is-hover");
       var b = li.querySelector(".nav__toggle"); if (b) b.setAttribute("aria-expanded", "false");
     });
     document.querySelectorAll("details.lang[open]").forEach(function (d) { d.removeAttribute("open"); });

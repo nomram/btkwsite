@@ -105,11 +105,12 @@ a:hover { text-decoration-thickness: 2px; }
 .nav__toggle { background: none; border: 0; padding: 0 .75rem 0 .15rem; cursor: pointer; color: inherit; display: flex; align-items: center; }
 .nav__toggle svg { transition: transform .2s; }
 .nav__item--mega.is-open .nav__toggle svg { transform: rotate(180deg); }
-@media (hover: hover) { .nav__item--mega:hover .nav__toggle svg { transform: rotate(180deg); } }
+.nav__item--mega.is-hover .nav__toggle svg { transform: rotate(180deg); }
 
 /* mega menu */
 .mega { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 3px solid var(--primary); box-shadow: var(--shadow); display: none; max-height: calc(100vh - var(--header-h) - 20px); overflow: auto; }
-.nav__item--mega:hover > .mega, .nav__item--mega:focus-within > .mega, .nav__item--mega.is-open > .mega { display: block; animation: megaIn .16s ease-out; }
+/* .is-hover is set by site.js a moment after the mouse arrives and taken away a moment after it has left */
+.no-js .nav__item--mega:hover > .mega, .nav__item--mega.is-hover > .mega, .nav__item--mega:focus-within > .mega, .nav__item--mega.is-open > .mega { display: block; animation: megaIn .16s ease-out; }
 @keyframes megaIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .mega__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.6rem 2.2rem; padding-block: 1.8rem 2.2rem; }
 .mega__brand { display: block; font-weight: 700; font-size: .92rem; text-decoration: none; margin-bottom: .55rem; transition: opacity .15s; }
@@ -774,7 +775,7 @@ dialog.search::backdrop { background: rgba(35, 31, 32, .62); backdrop-filter: bl
   :root { --header-h: 56px; }
   .nav-toggle { display: flex; }
   .lang__code { display: none; }
-  .nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); height: auto; max-height: calc(100vh - var(--header-h)); overflow: auto; display: none; padding: .25rem 1.5rem 1.25rem; }
+  .nav { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); height: auto; max-height: calc(100vh - var(--header-h)); overflow: auto; scrollbar-gutter: stable; display: none; padding: .25rem 1.5rem 1.25rem; } /* gutter: the scrollbar must not push the rows sideways, away from the pointer */
   .js .nav.is-open { display: block; }
   .no-js .nav { display: block; position: static; box-shadow: none; padding: 0 1.5rem .75rem; }
   .no-js .site-header__inner { flex-wrap: wrap; height: auto; padding-block: .6rem; }
@@ -786,10 +787,8 @@ dialog.search::backdrop { background: rgba(35, 31, 32, .62); backdrop-filter: bl
   .mega { position: static; display: none; width: 100%; box-shadow: none; border: 0; border-top: 0; max-height: none; animation: none !important; }
   .nav__item--mega:focus-within > .mega { display: none; }
   /* a device that cannot hover (touch) opens the list with a tap only, so a finger that "sticks" in :hover never half-opens it;
-     with a mouse, pointing at the row is enough and keeps it open even while a link inside has focus */
-  @media (hover: none) { .nav__item--mega:hover > .mega { display: none; } }
-  @media (hover: hover) { .nav__item--mega.nav__item--mega:hover > .mega { display: block; } }
-  .nav__item--mega.is-open > .mega { display: block; }
+     with a mouse, pointing at the row is enough (.is-hover) and keeps it open even while a link inside has focus */
+  .nav__item--mega.is-hover > .mega, .nav__item--mega.is-open > .mega { display: block; }
   .mega .container { width: 100%; }
   .mega__grid { grid-template-columns: 1fr 1fr; padding-block: .5rem 1rem; gap: 1rem 1.25rem; }
   .mega--logos .container { padding-block: .6rem 1rem; }
