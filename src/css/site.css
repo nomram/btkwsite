@@ -1418,3 +1418,4 @@ td.is-sized { font-weight: 700; }
 .pv a.is-on { background: var(--primary); color: #231f20; }
 @media (max-width: 860px) { .pv { bottom: 4.3rem; } .pv span { display: none; } }
 @media print { .pv { display: none; } }
+@media (max-width: 520px) { .pv { font-size: .68rem; } .pv a { padding: .5rem .55rem; } }
