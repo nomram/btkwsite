@@ -1449,28 +1449,33 @@
     var LENS = 150, GAP = 26, hideTimer = 0;
     var cross = document.createElement("span"); cross.className = "zoom__cross"; cross.hidden = true; cross.setAttribute("aria-hidden", "true");
     var lens = document.createElement("div"); lens.className = "zoom__lens"; lens.hidden = true; lens.setAttribute("aria-hidden", "true");
+    var pic = null, at = null, raf = 0; // the lens holds the big picture once; moving it is only a transform
     media.appendChild(cross); document.body.appendChild(lens);
     function big() {
       var best = img.currentSrc || img.src, w = 0;
       String(img.getAttribute("srcset") || "").split(",").forEach(function (p) { var m = /(\S+)\s+(\d+)w/.exec(p.trim()); if (m && Number(m[2]) > w) { w = Number(m[2]); best = m[1]; } });
       return best;
     }
-    function hide() { cross.hidden = true; lens.hidden = true; }
-    function show(e) {
-      clearTimeout(hideTimer);
+    function load() { if (pic) return; pic = new Image(); pic.alt = ""; pic.decoding = "async"; pic.src = big(); lens.appendChild(pic); }
+    function hide() { at = null; cross.hidden = true; lens.hidden = true; }
+    // one update per frame, however often the pointer reports
+    function show(e) { clearTimeout(hideTimer); load(); at = { clientX: e.clientX, clientY: e.clientY }; if (!raf) raf = requestAnimationFrame(draw); }
+    function draw() {
+      raf = 0; var e = at; if (!e) return;
       var r = img.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       if (x < 0 || y < 0 || x > r.width || y > r.height) { hide(); return; }
       var mr = media.getBoundingClientRect();
-      cross.style.left = (e.clientX - mr.left) + "px"; cross.style.top = (e.clientY - mr.top) + "px"; cross.hidden = false;
-      lens.style.backgroundImage = "url(" + big() + ")";
-      lens.style.backgroundSize = (r.width * 2) + "px " + (r.height * 2) + "px";
-      lens.style.backgroundPosition = (LENS / 2 - x * 2) + "px " + (LENS / 2 - y * 2) + "px";
+      cross.style.transform = "translate3d(" + Math.round(e.clientX - mr.left - media.clientLeft) + "px," + Math.round(e.clientY - mr.top - media.clientTop) + "px,0)"; cross.hidden = false;
+      var w = Math.round(r.width * 2), h = Math.round(r.height * 2), mid = lens.clientWidth / 2 || LENS / 2 - 3;
+      if (pic.width !== w || pic.height !== h) { pic.style.width = w + "px"; pic.style.height = h + "px"; pic.style.objectFit = getComputedStyle(img).objectFit; }
+      pic.style.transform = "translate3d(" + Math.round(mid - x * 2) + "px," + Math.round(mid - y * 2) + "px,0)";
       var left = e.clientX + GAP, top = e.clientY - GAP - LENS;
       if (left + LENS > window.innerWidth - 8) left = e.clientX - GAP - LENS;
       if (top < 8) top = e.clientY + GAP;
-      lens.style.left = Math.max(8, left) + "px"; lens.style.top = top + "px"; lens.hidden = false;
+      lens.style.transform = "translate3d(" + Math.round(Math.max(8, left)) + "px," + Math.round(top) + "px,0)"; lens.hidden = false;
     }
     // mouse and pen: the lens follows the pointer
+    media.addEventListener("pointerenter", load);
     media.addEventListener("pointermove", function (e) { if (e.pointerType !== "touch") show(e); });
     media.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") hide(); });
     // touch: a tap shows the lens there for a moment. Dragging sideways (or holding still a moment, then dragging) moves the lens

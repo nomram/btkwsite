@@ -124,7 +124,7 @@ a:hover { text-decoration-thickness: 2px; }
 .logorow::-webkit-scrollbar { display: none; }
 .logorow > li { flex: 0 0 calc((100% - 6 * .6rem) / 7); min-width: 0; display: flex; }
 .logorow__item { display: flex; flex-direction: column; align-items: center; gap: .35rem; width: 100%; height: 100%; min-width: 0; padding: .6rem .5rem .5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
-.logorow__item:hover, .logorow__item:focus-visible { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+.logorow__item:hover, .logorow__item:focus-visible { border-color: var(--primary); box-shadow: var(--shadow); }
 .logorow__img { display: grid; place-items: center; width: 100%; min-width: 0; height: 40px; overflow: hidden; }
 .logorow__logo { max-height: 36px; max-width: min(88px, 100%); width: auto; height: auto; object-fit: contain; }
 .logorow__logo--wide { max-width: 100%; max-height: none; }
@@ -1107,7 +1107,10 @@ h2[id], h3[id] { scroll-margin-top: 5rem; }
 .zoom__cross::after { top: 0; bottom: 0; left: 14px; width: 2px; -webkit-mask: linear-gradient(180deg, #000 0 10px, transparent 10px 20px, #000 20px); mask: linear-gradient(180deg, #000 0 10px, transparent 10px 20px, #000 20px); }
 .zoom__lens { position: fixed; z-index: 70; width: 150px; height: 150px; border: 3px solid #fff; border-radius: 50%; background: #fff no-repeat; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .3); pointer-events: none; }
 .zoom__lens[hidden] { display: none; }
-.zoom__lens::before, .zoom__lens::after { content: ""; position: absolute; background: #d4380d; }
+.zoom__lens, .zoom__cross { left: 0; top: 0; will-change: transform; }
+.zoom__lens { overflow: hidden; }
+.zoom__lens img { position: absolute; left: 0; top: 0; max-width: none; margin: 0; transform-origin: 0 0; will-change: transform; }
+.zoom__lens::before, .zoom__lens::after { content: ""; position: absolute; z-index: 1; background: #d4380d; }
 .zoom__lens::before { left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; }
 .zoom__lens::after { left: 50%; top: 50%; width: 2px; height: 14px; margin: -7px 0 0 -1px; }
 .figure--small img { display: block; margin-inline: auto; }
@@ -2129,8 +2132,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 200; pointer-eve
 .card__photo, .acard__media img, .cards--c3 .card--photo .card__media { border-radius: 0; }
 .cards--c3 .card--photo .card__media, .acard__media, .card--photo .card__media { border-radius: var(--radius-lg); overflow: hidden; border: 0; }
 .card__photo, .acard__media img { filter: sepia(.08) saturate(1.02); }
-.cards--c3 .card { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
-.cards--c3 .card:hover { transform: translateY(-4px); }
 .cards--c3 .card:hover .card__photo { transform: scale(calc(var(--pz, 1) * 1.035)); }
 .card { border-radius: var(--radius-lg); border-color: var(--line); background: var(--white); }
 .cards--c3 .card { background: none; }
@@ -2539,7 +2540,7 @@ body::before { display: none; }
 .tline__i:nth-child(even) .tline__brands { justify-content: flex-end; }
 .prose .tline__brands > li { margin: 0; padding: 0; } .prose .tline__brands > li::before { content: none; }
 .tline__brands a, .tline__brands span { display: flex; align-items: center; justify-content: center; width: 104px; height: 64px; background: #fff; border: 1px solid var(--line); text-decoration: none; transition: border-color .25s, transform .25s; }
-.tline__brands a:hover { border-color: var(--text); transform: translateY(-2px); }
+.tline__brands a:hover { border-color: var(--text); }
 .tline__logo { width: auto !important; height: auto !important; max-width: 84%; max-height: 74%; object-fit: contain; }
 .tline__gone span { width: auto; padding: 0 1rem; font-weight: 600; font-size: .9rem; color: var(--muted); background: #f7f5f2; text-decoration: line-through; text-decoration-color: rgba(98, 91, 87, .5); }
 .tline__brands--many a { width: 88px; height: 56px; }
@@ -3516,3 +3517,12 @@ html:root { --serif: var(--font); }
 .page--article .table-wrap thead th { font-family: inherit; }
 .pv__v--theme button { width: auto; padding: 0 .7rem; }
 .pv span.pv__v--theme { display: flex; padding: 0 0 0 .35rem; opacity: 1; }
+
+/* ---------- hover: steady pictures ----------
+   What is hovered never moves itself (it would slip away under the pointer at its edge and come back, over and over); only the picture
+   inside its frame grows, on a layer of its own so it is not drawn anew, and nudged, on every frame. */
+.card__photo, .acard__media img, .rcard__img, .rmin__img, .lshow__pic img { will-change: transform; backface-visibility: hidden; }
+.social__icon:hover { transform: none; }
+
+/* the TEI photo: the mast runs down to the right, so wide frames show the lower part */
+img[src*="/brand-photo-tei"] { object-position: 50% 100%; }
