@@ -3483,3 +3483,14 @@ html.is-m3dmax, html.is-m3dmax body { overflow: hidden; }
 .card__li { position: relative; display: block; margin: .3rem 0; padding-left: 1.05rem; font-size: .9rem; line-height: 1.45; color: var(--text); }
 .card__li::before { content: ""; position: absolute; left: 0; top: .5em; width: .42rem; height: .42rem; background: var(--primary); }
 @media (min-width: 900px) { .prose .cards.cards--fit3, .cards.cards--fit3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- data readouts: figures in a monospaced face, card facts as label ...... value ---------- */
+:root { --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+.card__li--kv { display: flex; align-items: baseline; gap: .5rem; }
+.card__k { color: var(--muted); font-size: .86rem; }
+.card__li--kv::after { content: ""; order: 1; flex: 1 1 .75rem; min-width: .75rem; border-bottom: 1px dotted #c9c3bc; transform: translateY(-.25em); }
+.card__v { order: 2; font-family: var(--mono); font-size: .84rem; font-weight: 600; letter-spacing: 0; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.spec td, .table-wrap td { font-family: var(--mono); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.page--article .table-wrap td { font-family: inherit; font-size: inherit; }
+@media (max-width: 480px) { .card__li--kv { gap: .35rem; } .card__k { font-size: .8rem; } .card__v { font-size: .76rem; } .card__li--kv::after { min-width: .3rem; } }
+@media (max-width: 520px) { .pv { font-size: .68rem; } .pv a { padding: .5rem .55rem; } }

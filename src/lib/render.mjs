@@ -242,6 +242,13 @@ function excavatorScale(n) {
   const on = Math.min(4, Math.max(1, Math.round(Number(n) || 1))) - 1, S = [0.55, 0.7, 0.85, 1], X = [0, 40, 92, 158];
   return `<span class="exc" aria-hidden="true"><svg viewBox="0 0 240 44" width="240" height="44">${S.map((sc, i) => `<g class="exc__m${i === on ? " is-on" : ""}" transform="translate(${X[i]} ${(44 - 40 * sc).toFixed(1)}) scale(${sc})">${EXCAVATOR_SVG}</g>`).join("")}<path class="exc__ground" d="M0 43.6h240"/></svg></span>`;
 }
+// a card fact such as "Flöde: 1.5 m³/h" is set as a readout: label left, value right (a dotted leader between, in CSS)
+function statLi(x) {
+  const t = String(x), i = t.indexOf(":");
+  if (i < 1 || i > 28 || !t.slice(i + 1).trim()) return `<span class="card__li">${esc(t)}</span>`;
+  return `<span class="card__li card__li--kv"><span class="card__k">${esc(t.slice(0, i).trim())}</span><span class="sr-only">: </span><span class="card__v">${esc(t.slice(i + 1).trim())}</span></span>`;
+}
+
 function renderCards(ctx, b) {
   if (b.style === "logos" && !ctx.edit) return renderLogoWall(ctx, b);
   if (b.style === "marquee" && !ctx.edit) return ctx._noMarquee ? "" : renderLogoRow(ctx, b); // on home the logos live in the grid beside the photo instead
@@ -256,7 +263,7 @@ function renderCards(ctx, b) {
     const img = cbaked ? `<img class="card__img" src="/assets/img/${esc(cinfo.name)}-${square ? "tilesq" : "tile43"}.webp" width="640" height="${square ? 640 : 480}" alt="${esc(it.alt || title)}" loading="lazy" decoding="async">` : it.image ? imgTag(ctx, it.image, it.alt || title, { cls: "card__img", sizes: "(min-width: 1000px) 280px, (min-width: 560px) 45vw, 100vw" }) : "";
     if (it.group || photo) return compactCard(ctx, photo ? { ...it, photo: it.photo || it.image } : it, idx, title, href);
     const text = it.text || ctx.edit ? `<p class="card__text"${editFld(ctx, `items.${idx}.text`)}>${esc(it.text || "")}</p>` : "";
-    const stats = (it.stats || []).length ? `<span class="card__list">${it.stats.map((x) => `<span class="card__li">${esc(x)}</span>`).join("")}</span>` : "";
+    const stats = (it.stats || []).length ? `<span class="card__list">${it.stats.map(statLi).join("")}</span>` : "";
     return `<li class="card"><a class="card__link" href="${esc(href)}">` +
       (img ? `<span class="card__media${cbaked ? " card__media--tile" : ""}">${img}</span>` : "") +
       `<span class="card__body"><h${ctx._cardLevel || 3} class="card__title"${editFld(ctx, `items.${idx}.title`)}>${esc(title)}</h${ctx._cardLevel || 3}>${text}${stats}${it.excavator ? excavatorScale(it.excavator) : ""}<span class="card__more">${esc(ctx.ui.read_more || "Läs mer")}${ICON.arrow}</span></span></a></li>`;
@@ -1902,7 +1909,7 @@ ${alternates}
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css${ver}">
-<script>(function(){try{var m=/[?&]look=(\\w*)/.exec(location.search),v=m?m[1]:sessionStorage.getItem("bk-look");if(m)sessionStorage.setItem("bk-look",v);if(v!=="future")return;var h=document.querySelector('link[href*="/css/site.css"]').getAttribute("href");document.documentElement.setAttribute("data-look","future");document.write('<link rel="stylesheet" href="'+h.replace("site.css","future.css")+'"><script src="'+h.replace("css/site.css","js/future.js")+'" defer><\\/script>')}catch(e){}})()</script>
+<script>(function(){try{var m=/[?&]look=(\\w*)/.exec(location.search),v=m?m[1]:sessionStorage.getItem("bk-look");if(m)sessionStorage.setItem("bk-look",v);if(v!=="future"&&v!=="dark")return;var h=document.querySelector('link[href*="/css/site.css"]').getAttribute("href");document.documentElement.setAttribute("data-look",v);document.write('<link rel="stylesheet" href="'+h.replace("site.css","future.css")+'"><script src="'+h.replace("css/site.css","js/future.js")+'" defer><\\/script>')}catch(e){}})()</script>
 <style>${cssVars}</style>
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">${jsonLd(ctx, page, t, canonical, crumbs).replace(/</g, "\\u003c")}</script>
