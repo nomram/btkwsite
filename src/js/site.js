@@ -1942,8 +1942,8 @@
         var p = new Image();
         p.decoding = "async";
         if (im.getAttribute("sizes")) p.sizes = im.getAttribute("sizes");
-        if (im.getAttribute("srcset")) p.srcset = im.getAttribute("srcset");
-        p.src = new URL(src, base).href;
+        if (im.getAttribute("srcset")) p.srcset = window.bkDark ? bkDark.set(im.getAttribute("srcset")) : im.getAttribute("srcset");
+        p.src = new URL(window.bkDark ? bkDark.url(src) : src, base).href;
       }
     }
     function pump() {

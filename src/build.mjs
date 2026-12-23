@@ -5,6 +5,7 @@
 //
 // --all-langs also renders languages marked unpublished (for review/preview).
 import { darkCss } from "./lib/dark-css.mjs";
+import { darkImages, darkImgJs } from "./lib/dark-images.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -105,6 +106,7 @@ const tileWanted = new Map(); // "/assets/img/x.webp" -> { t43, tsq }
 }
 const MENU_THUMB = { inner: 88, pad: 4, mul: [244 / 255, 242 / 255, 239 / 255], bg: "#f4f2ef" };
 
+let darkMap = new Map(); // dark-page versions: name -> { kind, max }
 async function processImages() {
   if (!exists(IMG_SRC)) return;
   let sharp = null;
@@ -190,6 +192,9 @@ async function processImages() {
   }
   await Promise.all(Array.from({ length: 4 }, worker));
   fs.writeFileSync(indexFile, JSON.stringify(idx));
+  if (sharp) darkMap = await darkImages(files.filter((f) => /\.(webp|jpe?g|png)$/i.test(f)).map((f) => {
+    const t = tileWanted.get(`/assets/img/${f}`) || {}; return { name: f.replace(/\.\w+$/, ""), src: path.join(IMG_SRC, f), key: idx[f].key.split("-")[0], widths: idx[f].widths, tiles: t };
+  }), path.join(ROOT, ".cache"), path.join(IMG_OUT, "dark"));
   return made;
 }
 
@@ -352,6 +357,8 @@ fs.copyFileSync(cssSrc, path.join(DIST, "css/site.css"));
 // dark theme of the new version (?look=dark): site.css with its colours turned, plus the exceptions in dark.css
 const darkSrc = path.join(ROOT, "src/css/dark.css"), darkOut = darkCss(fs.readFileSync(cssSrc, "utf8"), fs.readFileSync(darkSrc, "utf8"));
 fs.writeFileSync(path.join(DIST, "css/site-dark.css"), darkOut);
+const darkJs = darkImgJs(darkMap, fs.readFileSync(path.join(ROOT, "src/js/dark-img.js"), "utf8"));
+fs.writeFileSync(path.join(DIST, "js/dark-img.js"), darkJs);
 // the experimental "Futuristisk" look (only loaded with ?look=future or from the preview pill)
 const futCss = path.join(ROOT, "src/css/future.css"), futJs = path.join(ROOT, "src/js/future.js");
 fs.copyFileSync(futCss, path.join(DIST, "css/future.css"));
@@ -365,7 +372,7 @@ const viewer3dSrc = path.join(ROOT, "src/js/viewer3d.js");
 fs.copyFileSync(viewer3dSrc, path.join(DIST, "js/viewer3d.js"));
 // 3D models (tools/glb-compact.mjs) are copied as they are
 if (fs.existsSync(path.join(ROOT, "assets-src/3d"))) copyDir(path.join(ROOT, "assets-src/3d"), path.join(DIST, "assets/3d"));
-const assetVersion = crypto.createHash("md5").update(fs.readFileSync(cssSrc)).update(fs.readFileSync(jsSrc)).update(fs.readFileSync(guardSrc)).update(fs.readFileSync(widgetsSrc)).update(fs.readFileSync(viewer3dSrc)).update(darkOut).update(fs.readFileSync(futCss)).update(fs.readFileSync(futJs)).digest("hex").slice(0, 8);
+const assetVersion = crypto.createHash("md5").update(fs.readFileSync(cssSrc)).update(fs.readFileSync(jsSrc)).update(fs.readFileSync(guardSrc)).update(fs.readFileSync(widgetsSrc)).update(fs.readFileSync(viewer3dSrc)).update(darkOut).update(darkJs).update(fs.readFileSync(futCss)).update(fs.readFileSync(futJs)).digest("hex").slice(0, 8);
 
 let rendered = 0;
 const sitemapEntries = [];

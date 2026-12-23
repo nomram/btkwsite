@@ -4,7 +4,7 @@
 const PAGE = "#15181c", PLATE = "#1c2026", RAISED = "#22272e", LINE = "#2f363f", LINE2 = "#434c57";
 const TEXT = "#e4e8ec", MUTED = "#a3adb7", DEEP = "#0d1013";
 const VARS = { "--text": TEXT, "--dark": DEEP, "--surface": PLATE, "--muted": MUTED, "--line": LINE, "--band": "#191c21", "--white": PLATE, "--paper": PAGE, "--oat": PLATE,
-  "--tile-grad": "linear-gradient(180deg, #fff 0%, #fff 100%)", "--shadow": "0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .45)", "--shadow-soft": "0 30px 60px -36px rgba(0, 0, 0, .8)", "--rent-ok": "#5fc487" };
+  "--tile-grad": "radial-gradient(ellipse 62% 58% at 50% 46%, #3b444f 0%, #272d35 62%, #1c2026 100%)", "--shadow": "0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .45)", "--shadow-soft": "0 30px 60px -36px rgba(0, 0, 0, .8)", "--rent-ok": "#5fc487" };
 
 function parse(c) {
   let m = /^#([0-9a-f]{3,8})$/i.exec(c);

@@ -2,13 +2,18 @@
 body { background: #15181c; }
 .logo img, .site-footer__logo img { content: url("/assets/brand/logo-white.svg"); }
 
-/* product pictures, drawings and maker logos are made on white (many are blended with multiply): they keep a white plate */
-.card__media, .module__media, .rel__thumb, .search__thumb, .mega__thumb, .doc__thumb, .rcard__media, .rmin__pic, .rentitem__railpic, .card__mini, .card__logo, .crumbs__logo, .logorow__item, .logowall__img, .clients__logo, .tline__brands a, .tline__brands span, .pc__orig { background: #fff !important; }
-.logorow__name { color: #5b6470; }
-.crumbs__logo { padding: .25rem; }
-.page--product .cols__a > .figure:not(.pc), .page--brand .cols__a > .figure:not(.pc) { background: #fff; }
-
-.cols__a > .figure:not(.pc) > figcaption { color: #4d5560; }
+/* product pictures, drawings and maker logos come cut out (assets/img/dark, see js/dark-img.js): plates are dark like everything else */
+img { mix-blend-mode: normal !important; }
+.card__media, .module__media, .rel__thumb, .search__thumb, .mega__thumb, .doc__thumb, .rcard__media, .rmin__pic, .rentitem__railpic, .card__mini, .card__logo, .crumbs__logo, .logorow__item, .logowall__img, .clients__logo, .tline__brands a, .tline__brands span, .pc__orig { background: #1c2026 !important; }
+/* a soft light behind the machines, so black steel and hoses do not sink into the page */
+.card__media, .module__media, .rcard__media, .rel__thumb, .search__thumb, .mega__thumb, .rmin__pic, .rentitem__railpic, .card__mini { background: var(--tile-grad) !important; }
+.crumbs__logo { background: none !important; border-color: transparent !important; }
+.acard__media img, img[data-dk="paper"] { filter: brightness(.8); }
+.page--product .cols__a > .figure:not(.pc), .page--brand .cols__a > .figure:not(.pc) { background: #1c2026; }
+.page--product .cols__a > .figure:not(.pc):has(> img[data-dk="cut"], > * > img[data-dk="cut"]), .figure:has(> img[data-dk="cut"]) { background: var(--tile-grad); }
+/* brochure covers are paper: they stay white, one step down so they do not glare */
+.doc__thumb { background: #1c2026 !important; }
+.doc__thumb img { filter: brightness(.88); }
 
 /* performance chart: dark panel, curves a little brighter */
 .pc__line, .pc__dot, .pc__chip i, .pc__list i { filter: brightness(1.55) saturate(.9); }
@@ -16,10 +21,9 @@ body { background: #15181c; }
 .ahead { background: transparent; }
 .site-footer__legal { background: rgba(0, 0, 0, .25); }
 
-/* start page: each maker logo on its own soft plate, the spotlit one on full white */
-.lgrid__list { gap: 4px; }
-.lgrid__a { background: #d5dade; overflow: hidden; transition: background .4s; }
-.lgrid__a.is-hot, .lgrid__a:hover { background: #fff; }
+/* start page: maker logos straight on the page, the spotlit one on a plate one step lighter */
+.lgrid__a { transition: background .4s; }
+.lgrid__a.is-hot, .lgrid__a:hover { background: #1f242b; }
 
 /* widgets: labels that sit on coloured fills */
 .wbar__s.seg-wat, .wrail__b.is-on, .wscale__z { color: #14171b; }
