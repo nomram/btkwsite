@@ -111,6 +111,7 @@ a:hover { text-decoration-thickness: 2px; }
 .mega { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 3px solid var(--primary); box-shadow: var(--shadow); display: none; max-height: calc(100vh - var(--header-h) - 20px); overflow: auto; }
 /* .is-hover is set by site.js a moment after the mouse arrives and taken away a moment after it has left */
 .no-js .nav__item--mega:hover > .mega, .nav__item--mega.is-hover > .mega, .nav__item--mega:focus-within > .mega, .nav__item--mega.is-open > .mega { display: block; animation: megaIn .16s ease-out; }
+.nav__item--mega.is-shut:not(.is-open) > .mega { display: none; }
 @keyframes megaIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .mega__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.6rem 2.2rem; padding-block: 1.8rem 2.2rem; }
 .mega__brand { display: block; font-weight: 700; font-size: .92rem; text-decoration: none; margin-bottom: .55rem; transition: opacity .15s; }
@@ -613,7 +614,7 @@ tr.is-fit > th, tr.is-fit > td { background-color: #fff1e0 !important; }
 .table-wrap--groups thead th.g0 { background: var(--dark); color: #fff; }
 .table-wrap--groups thead th.g1 { background: var(--primary); color: var(--dark); }
 .table-wrap--groups thead th.g2 { background: #4b4644; color: #fff; }
-.table-wrap--groups thead th.g3 { background: #8d857c; color: #fff; }
+.table-wrap--groups thead th.g3 { background: #756d65; color: #fff; }
 .table-wrap--groups thead tr.tbl__cols th { background: #f2efea; color: var(--dark); font-weight: 600; text-transform: none; letter-spacing: 0; font-size: .8rem; border-bottom: 2px solid var(--dark); }
 .table-wrap--groups thead tr.tbl__cols th:first-child { background: var(--surface); }
 .table-wrap--groups td.g1, .table-wrap--groups tr.tbl__cols th.g1 { background-color: rgba(243, 125, 3, .09) !important; }
@@ -2382,7 +2383,7 @@ body::before { display: none; }
 .wcalc__sum { margin: 0 0 1.3rem; padding: .7rem .9rem; background: #f7f5f2; font: 500 .95rem/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace; overflow-wrap: anywhere; }
 .wscale { position: relative; display: flex; height: 2.1rem; }
 .wscale__z { display: grid; place-items: center; font-size: .66rem; font-weight: 600; letter-spacing: .04em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 .2rem; }
-.wscale__z--a { background: #3f6e8c; } .wscale__z--b { background: #5f9a6a; } .wscale__z--c { background: #c9a24a; } .wscale__z--d { background: #b5574a; }
+.wscale__z--a { background: #3f6e8c; } .wscale__z--b { background: #5f9a6a; color: #14171b; } .wscale__z--c { background: #c9a24a; color: #14171b; } .wscale__z--d { background: #b5574a; }
 .wscale__m { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: var(--text); box-shadow: 0 0 0 2px #fff; transition: left .5s cubic-bezier(.2, .8, .2, 1); }
 .wscale__ax { position: relative; height: 1.3rem; margin-bottom: .9rem; font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .wscale__ax span { position: absolute; top: .25rem; transform: translateX(-50%); } .wscale__ax span:first-child { transform: none; } .wscale__ax span:last-child { transform: translateX(-100%); }
@@ -3525,3 +3526,32 @@ html:root { --serif: var(--font); }
 
 /* the TEI photo: the mast runs down to the right, so wide frames show the lower part */
 img[src*="/brand-photo-tei"] { object-position: 50% 100%; }
+
+/* ---------- bug sweep, 2026-12-24 ---------- */
+/* the second button of the quote band sits on a light field: dark text (it was white on light grey) */
+.cta .btn--ghost-light { color: var(--text); }
+.cta .btn--ghost-light:hover { color: var(--dark); }
+/* a long compound word ("injekteringsanläggningar") must never be wider than a phone */
+h1, h2, h3, h4, .card__title, .acard__t { overflow-wrap: break-word; }
+@media (max-width: 600px) {
+  h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 15 7 6; }
+  .spec td, .spec tbody th { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+}
+@media (max-width: 480px) { .card__v { white-space: normal; text-align: right; } .card__k { flex: 0 1 auto; min-width: 0; } }
+/* small grey notes were too pale to read comfortably */
+.acard__meta, .st__u, .tagchip em { color: #6f676b; }
+.wc__v { color: #a85200; }
+/* small links and buttons: a larger area to hit, the same look */
+.crumbs__logo, .origin__btn, .aend__back, .wgt__how summary { position: relative; }
+.crumbs__logo::after, .origin__btn::after, .aend__back::after, .wgt__how summary::after { content: ""; position: absolute; inset: -7px -4px; }
+/* pictures in two columns keep their place while they load */
+.cols:not(.cols--tall-fill) .figure img[style*="--cap"] { width: min(100%, var(--cap)); max-height: none; }
+@media (min-width: 900px) { .cols:not(.cols--tall-fill) .figure img[style*="--cap"] { width: min(100%, 520px, var(--cap)); } }
+/* "Läs mer" stays on one line beside a wide logo */
+.card__more { white-space: nowrap; }
+.card__foot .card__mini { min-width: 0; flex-shrink: 1; object-fit: contain; }
+/* phones: the drawing and what follows it stand closer together */
+@media (max-width: 899px) { .cols:has(.modules--zoom) { margin-bottom: 1.2rem; } .cols .modules--zoom { margin-bottom: .6rem; } }
+.rc__mbadge { color: #231f20; }
+/* 3D viewer: the hint sits above the buttons, never behind them */
+@media (min-width: 701px) { .m3d__stage:not(.is-fly) .m3d__hint { bottom: 4.1rem; max-width: calc(100% - 2rem); } }

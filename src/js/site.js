@@ -118,10 +118,21 @@
       if (window.bkGuard && guard && !guard.passed()) { say(tx.need || "", true); guard.nudge(); return; }
       var langLabel = box.getAttribute("data-lang-label") || "", lang = document.documentElement.lang || "";
       var prod = String(data.get("product") || "");
+      // no server takes the request: the visitor's own mail program opens at once with everything filled in. Nothing has to be proven to
+      // anyone then, and it must happen right on the press: a browser may refuse to open the mail program seconds later.
+      if (!endpoint) {
+        var lines = ["name", "company", "email", "phone"].map(function (k) { var l = form.querySelector('label[for="q-' + k + '"]'), v = String(data.get(k) || "").trim(); return v ? (l ? l.textContent.replace(/\*/g, "").trim() : k) + ": " + v : ""; });
+        var text = String(data.get("message") || "").trim();
+        if (prod && text.indexOf(prod) < 0) lines.push(box.getAttribute("data-about") + " " + prod);
+        var mail = lines.filter(Boolean).join("\n") + "\n\n" + text + (lang && lang !== "sv" ? "\n\n(" + langLabel + ")" : "");
+        say(box.getAttribute("data-mail"));
+        thanks(true);
+        window.location.href = "mailto:" + box.getAttribute("data-mailto") + "?subject=" + encodeURIComponent(box.getAttribute("data-subject")) + "&body=" + encodeURIComponent(mail.replace(/\r?\n/g, "\r\n"));
+        return;
+      }
       btn.disabled = true; say(tx.checking || box.getAttribute("data-sending"));
       var email = String(data.get("email") || "").trim();
       proof(email).then(function (extra) {
-        if (endpoint) {
           say(box.getAttribute("data-sending"));
           var key = box.getAttribute("data-key");
           var opts = { method: "POST", body: data, headers: { Accept: "application/json" } };
@@ -135,14 +146,6 @@
               headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + key, Prefer: "return=minimal" } };
           }
           return fetch(endpoint, opts).then(function (r) { if (!r.ok) throw new Error(String(r.status)); thanks(); });
-        }
-        var to = box.getAttribute("data-mailto");
-        var lines = ["name", "company", "email", "phone"].map(function (k) { return data.get(k) ? k + ": " + data.get(k) : ""; });
-        lines.push(prod ? "product: " + prod : "", langLabel ? "language: " + langLabel + " (" + lang + ")" : "");
-        var body = lines.filter(Boolean).join("\n") + "\n\n" + data.get("message");
-        say(box.getAttribute("data-mail"));
-        thanks(true);
-        window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(box.getAttribute("data-subject")) + "&body=" + encodeURIComponent(body);
       }).catch(function () { say(box.getAttribute("data-err"), true); })
         .then(function () { btn.disabled = false; });
     });
@@ -420,6 +423,7 @@
       var li = btn.closest(".nav__item");
       var open = li.classList.toggle("is-open");
       if (!open) li.classList.remove("is-hover");
+      li.classList.toggle("is-shut", !open); // keyboard focus on the arrow would otherwise keep the menu open
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
@@ -427,9 +431,10 @@
   // slipping over an edge does not close it.
   document.querySelectorAll(".nav__item--mega").forEach(function (li) {
     var timer = 0;
+    li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) li.classList.remove("is-shut"); });
     li.addEventListener("pointerenter", function (e) {
       if (e.pointerType === "touch") return;
-      clearTimeout(timer); timer = setTimeout(function () { li.classList.add("is-hover"); }, 90);
+      clearTimeout(timer); timer = setTimeout(function () { li.classList.remove("is-shut"); li.classList.add("is-hover"); }, 90);
     });
     li.addEventListener("pointerleave", function (e) {
       if (e.pointerType === "touch") return;
@@ -680,7 +685,13 @@
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".nav__item--mega") && !e.target.closest("details.lang")) closeMenus();
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenus(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    closeMenus();
+    // focus inside the products menu keeps it open: fold it and put the focus back on its arrow
+    var li = document.activeElement && document.activeElement.closest && document.activeElement.closest(".nav__item--mega");
+    if (li) { li.classList.add("is-shut"); var b = li.querySelector(".nav__toggle"); if (b) b.focus({ preventScroll: true }); }
+  });
 
   // ---------- header shadow once scrolled ----------
   var hdr = document.querySelector("[data-header]");
@@ -918,6 +929,8 @@
       if (s) { input.value = s.getAttribute("data-q"); run(); input.focus(); }
     });
     input.addEventListener("keydown", function (e) {
+      // a search field clears itself on the first Escape; here Escape closes, as the button says
+      if (e.key === "Escape") { e.preventDefault(); dlg.close(); return; }
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         if (!hitEls.length) return;
         e.preventDefault();
@@ -1346,7 +1359,7 @@
     var g = d.geo, plot = box.querySelector(".pc__plot"), tip = box.querySelector(".pc__tip"), sr = box.querySelector(".pc__sr"), on = d.series.map(function () { return true; }), pos = null;
     var cursor = svg.querySelector(".pc__cursor"), dots = [].slice.call(svg.querySelectorAll(".pc__dot")), lines = [].slice.call(svg.querySelectorAll(".pc__line"));
     var chips = [].slice.call(box.querySelectorAll(".pc__chip"));
-    function num(v) { return (Math.round(v * 10) / 10).toString().replace(".", ","); }
+    function num(v) { var s = (Math.round(v * 10) / 10).toString(); return LANG === "en" ? s : s.replace(".", ","); }
     // y of the curve at pressure px: the lowest point of a steep fall, nothing beyond the end of the curve
     function at(s, px) {
       var p = s.p, best = null;
@@ -1684,7 +1697,7 @@
     var t0 = box.getAttribute("data-tag"); if (t0) on[t0] = true;
     function readHash() {
       var m = /[#&]tagg=([^&]*)/.exec(location.hash), s = /[#&]q=([^&]*)/.exec(location.hash);
-      if (m) { on = {}; decodeURIComponent(m[1]).split(",").forEach(function (t) { if (t) on[t] = true; }); }
+      if (m) { try { var list = decodeURIComponent(m[1]).split(","); on = {}; list.forEach(function (t) { if (t) on[t] = true; }); } catch (e) { /* a broken address: no filter */ } }
       if (s) { try { q = decodeURIComponent(s[1].replace(/\+/g, " ")); } catch (e) { q = ""; } inp.value = q; }
     }
     function writeHash() {

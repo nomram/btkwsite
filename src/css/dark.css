@@ -34,3 +34,7 @@ img { mix-blend-mode: normal !important; }
 .is-open > .nav-toggle__bars, [aria-expanded="true"] > .nav-toggle__bars { background: transparent; }
 .wscale__m { box-shadow: 0 0 0 2px #1c2026; }
 .wtruck::after { background: #7a8591; box-shadow: 1.7rem 0 0 #7a8591; }
+
+/* numbers printed on the orange bars, and the badge on a recommended mast */
+.rc__bar--big .rc__val, .rc--selector .rc__row.is-in .rc__bar--big .rc__val, .rc__mbadge { color: #15181c; }
+@media (min-width: 641px) { .rc__bar:not(.rc__bar--out) .rc__val, .rc--selector .rc__row.is-in .rc__bar:not(.rc__bar--out) .rc__val { color: #15181c; } }

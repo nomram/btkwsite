@@ -231,7 +231,7 @@ function compactCard(ctx, it, idx, title, href) {
   const lvl = ctx._cardLevel || 3;
   const mini = logo ? imgTag(ctx, logo, "", { cls: it.logoSize === "small" ? "card__mini card__mini--s" : "card__mini", sizes: "96px" }) : "";
   const media = it.photo
-    ? `<span class="card__media card__media--photo">${imgTag(ctx, it.photo, it.photoAlt || "", { cls: "card__photo", sizes: "(min-width: 1000px) 300px, (min-width: 560px) 45vw, 100vw" }).replace("<img ", `<img style="--px:${numOr(it.photoX, 50)}%;--py:${numOr(it.photoY, 50)}%;--pz:${numOr(it.photoZoom, 1)}" `)}</span>`
+    ? `<span class="card__media card__media--photo">${imgTag(ctx, it.photo, it.photoAlt || "", { cls: "card__photo", sizes: "(min-width: 1000px) 380px, (min-width: 560px) 45vw, 100vw" }).replace("<img ", `<img style="--px:${numOr(it.photoX, 50)}%;--py:${numOr(it.photoY, 50)}%;--pz:${numOr(it.photoZoom, 1)}" `)}</span>`
     : `<span class="card__media card__media--logo">${logo ? imgTag(ctx, logo, it.alt || title, { cls: "card__logo", sizes: "240px" }) : ""}</span>`;
   const text = it.text || ctx.edit ? `<p class="card__text"${editFld(ctx, `items.${idx}.text`)}>${esc(it.text || "")}</p>` : "";
   return `<li class="card card--photo"><a class="card__link" href="${esc(href)}">${media}<span class="card__body"><h${lvl} class="card__title"${editFld(ctx, `items.${idx}.title`)}>${esc(title)}</h${lvl}>${text}<span class="card__foot"><span class="card__more">${esc(ctx.ui.read_more || "Läs mer")}${ICON.arrow}</span>${mini}</span></span></a></li>`;
@@ -1133,6 +1133,15 @@ function renderQuote(ctx, b = {}) {
     `<p><a class="qf__thanks-more" href="${esc(ctx.url("/produkter"))}">${esc(u.quote_thanks_more || "Se fler produkter")}</a></p></div></section>`;
 }
 
+// above 0 while the two halves of a two-column block are written: pictures there are at most 520 px wide, outside they fill the page width
+let inColumn = 0;
+
+// Very long Swedish and Norwegian compounds get an invisible hyphenation point at their joint ("injekterings-anläggningar"), so a title can
+// break well on a phone also in browsers without a hyphenation dictionary. Nothing shows unless the line breaks there.
+function softHyphens(html) {
+  return html.replace(/(?<![&#\p{L}])\p{L}{16,}/gu, (w) => w.replace(/(ings|tions|hets|skaps|ments|rings|nings)(?=\p{L}{5,})/gu, "$1\u00ad"));
+}
+
 function renderSocial(ctx) {
   const items = (ctx.site.social || []).map((s) => {
     const key = String(s.name || "").toLowerCase();
@@ -1219,7 +1228,9 @@ function renderBlockInner(ctx, b) {
       if (b.anim === "haeny150" && !ctx.edit) return renderLogo150(ctx, b);
       if (isFxImage(b) && !ctx.edit) return renderFxImage(ctx, b);
       // imgWidth: a small picture (px) centred in its column while the caption keeps the full width
-      const img = imgTag(ctx, b.src, b.alt || "", { sizes: "(min-width: 900px) 520px, 100vw" }).replace("<img ", b.imgWidth ? `<img style="max-width:${Math.round(Number(b.imgWidth))}px" ` : "<img ");
+      // --cap: how wide the picture gets at its tallest (640 px), so the page keeps its place before the picture has loaded
+      const bi = ctx.image(b.src), st = [b.imgWidth ? `max-width:${Math.round(Number(b.imgWidth))}px` : "", bi && bi.w && bi.h && bi.widths && bi.widths.length ? `--cap:${Math.round((640 * bi.w) / bi.h)}px` : ""].filter(Boolean).join(";");
+      const img = imgTag(ctx, b.src, b.alt || "", { sizes: `(min-width: 900px) ${inColumn ? 520 : Math.min(1100, Math.round(Number(b.maxWidth || b.imgWidth)) || 1100)}px, 100vw` }).replace("<img ", st ? `<img style="${st}" ` : "<img ");
       const inner = b.href ? `<a href="${esc(localizeHref(ctx, b.href))}"${/^https?:/.test(b.href) ? ' target="_blank" rel="noopener"' : ""}>${img}</a>` : img;
       return `<figure class="figure${b.align === "right" ? " figure--right" : b.align === "center" ? " figure--center" : ""}${b.imgWidth ? " figure--small" : ""}"${b.maxWidth ? ` style="max-width:${Math.round(Number(b.maxWidth))}px"` : ""}>${inner}${b.caption ? `<figcaption${editFld(ctx, "caption")}>${esc(b.caption)}</figcaption>` : ""}</figure>`;
     }
@@ -1241,7 +1252,7 @@ function renderBlockInner(ctx, b) {
     case "table": return renderTable(ctx, b);
     case "datasheet": return renderDatasheet(ctx, b);
     case "contact": return renderContact(ctx);
-    case "columns": return renderColumns(ctx, b);
+    case "columns": { inColumn++; try { return renderColumns(ctx, b); } finally { inColumn--; } }
     case "social": return renderSocial(ctx);
     case "quote": return renderQuote(ctx, b);
     case "carousel": return renderCarousel(ctx, b.items, b);
@@ -1714,8 +1725,10 @@ function composeBody(ctx, page, t) {
     const text = lead.filter((b) => !isMedia(b));
     if (media.length && text.length) {
       blocks.splice(0, n);
+      inColumn++;
       splitHtml = `<div class="container"><div class="split"><div class="split__media">${media.map((b) => renderBlock(ctx, b)).join("")}</div>` +
         `<div class="split__body prose">${text.map((b) => renderBlock(ctx, b)).join("\n")}</div></div></div>`;
+      inColumn--;
     }
   }
   return { crumbLogo, splitHtml, rest: blocks };
@@ -1822,7 +1835,7 @@ export function renderMain(ctx, page, t) {
   const aTags = isArticle ? (page.tags || []).slice(0, 3).map((x) => `<a href="${esc(tagUrl(ctx, x))}">${esc(tagName(ctx, x))}</a>`).join("<span aria-hidden=\"true\"> · </span>") : "";
   const articleHead = isArticle
     ? `<header class="ahead" data-l-contents="${esc(ctx.ui.article_contents || "Innehåll")}" data-l-copied="${esc(ctx.ui.article_copied || "Länken är kopierad")}" data-l-print="${esc(ctx.ui.article_print || "Skriv ut")}"><div class="container ahead__inner">` +
-      `${crumbs ? `<div class="ahead__crumbs">${crumbs}</div>` : ""}${aTags ? `<p class="ahead__kicker">${aTags}</p>` : ""}<h1 class="ahead__h">${esc(title)}</h1>${t.summary ? `<p class="ahead__lead">${esc(t.summary)}</p>` : ""}` +
+      `${crumbs ? `<div class="ahead__crumbs">${crumbs}</div>` : ""}${aTags ? `<p class="ahead__kicker">${aTags}</p>` : ""}<h1 class="ahead__h">${softHyphens(esc(title))}</h1>${t.summary ? `<p class="ahead__lead">${esc(t.summary)}</p>` : ""}` +
       `<div class="ahead__meta"><span>${esc(articleDate(ctx, page.date))}</span><span>${esc(fmtTpl(ctx.ui.article_read || "{n} min läsning", { n: readMinutes(t.blocks) }))}</span>` +
       `${artActs}</div>` +
       `<p class="ahead__url">${esc(ctx.abs(ctx.url(page.path, ctx.lang)))}</p></div>` +
@@ -1830,7 +1843,7 @@ export function renderMain(ctx, page, t) {
     : "";
   const hero = isArticle ? articleHead : heroImg
     ? `<section class="hero${isHome ? " hero--home" : ""}${split ? " hero--split" : ""}${solo ? " hero--solo" : ""}"${isHome && display ? ' data-v="a"' : ""}${split && !solo ? ' data-show="both"' : ""}>${split ? splitImgs : heroImgTag(ctx, page, heroImg)}<div class="hero__shade"></div>${isHome ? '<span class="hero__focus" aria-hidden="true"></span>' : ""}${split && !solo ? '<span class="hero__seam"></span>' : ""}${heroInner}${isHome && !ctx.edit ? `<a class="hero__scroll" href="#start" aria-label="${esc(ctx.ui.scroll_down || "Scrolla ner")}">${ICON.chevronDown}</a>` : ""}</section>`
-    : `<section class="page-head${page.template === "about" ? " page-head--center" : ""}"><div class="container">${page.template === "about" ? "" : eyebrow}<h1${pageFld("h1")}>${esc(title)}</h1>${t.lead && !ctx.edit ? `<p class="page-head__lead">${esc(t.lead)}</p>` : ""}</div></section>`;
+    : `<section class="page-head${page.template === "about" ? " page-head--center" : ""}"><div class="container">${page.template === "about" ? "" : eyebrow}<h1${pageFld("h1")}>${ctx.edit ? esc(title) : softHyphens(esc(title))}</h1>${t.lead && !ctx.edit ? `<p class="page-head__lead">${esc(t.lead)}</p>` : ""}</div></section>`;
   const ownRel = flatBlocks(t.blocks || []).filter((x) => x.type === "related");
   const ownHrefs = new Set(ownRel.flatMap((x) => (x.items || []).map((i) => i && i.href)));
   ctx._relExtra = ctx.edit || !ctx.incomingRelated ? [] : ctx.incomingRelated(page.path).filter((x) => !ownHrefs.has(x.href));
