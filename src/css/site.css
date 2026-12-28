@@ -3282,7 +3282,10 @@ body::before { display: none; }
   .callbar { left: .75rem; right: .75rem; bottom: calc(.6rem + env(safe-area-inset-bottom)); padding-bottom: 0; box-shadow: 0 6px 20px rgba(35, 31, 32, .28); }
   .callbar.is-live { transform: translate3d(0, calc(100% + 1.5rem), 0); }
   .callbar__link { min-height: 44px; padding: .35rem .9rem; gap: .5rem; font-weight: 700; }
-  .callbar__text, .callbar__num { font-size: .92rem; }
+  .callbar__text { font-size: clamp(.92rem, 4.5vw, 1.1rem); white-space: nowrap; }
+  .callbar__num { font-size: clamp(1.06rem, 5.4vw, 1.32rem); letter-spacing: .01em; margin-left: .6rem; white-space: nowrap; }
+  html:lang(lt) .callbar__text { font-size: clamp(.8rem, 4vw, 1rem); }
+  html:lang(lt) .callbar__num { font-size: clamp(.98rem, 4.9vw, 1.2rem); }
   .callbar__link svg { width: 16px; height: 16px; flex: none; }
   body:has(.callbar) .site-footer { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
@@ -3545,6 +3548,15 @@ h1, h2, h3, h4, .card__title, .acard__t { overflow-wrap: break-word; }
 /* small links and buttons: a larger area to hit, the same look */
 .crumbs__logo, .origin__btn, .aend__back, .wgt__how summary { position: relative; }
 .crumbs__logo::after, .origin__btn::after, .aend__back::after, .wgt__how summary::after { content: ""; position: absolute; inset: -7px -4px; }
+/* phones: the origin card hangs from the whole breadcrumb row. Hung from the label it ran off the right edge and made the page wider than the screen */
+@media (max-width: 700px) {
+  .crumbs:has(.origin) { position: relative; }
+  .crumbs .origin, .crumbs .origin__btn { position: static; }
+  .crumbs .origin__btn::after { content: none; }
+  .crumbs .origin__main { position: relative; }
+  .crumbs .origin__main::after { content: ""; position: absolute; inset: -9px -4px -9px -26px; }
+  .crumbs .origin__more { left: 0; right: auto; max-width: min(30rem, 100%); }
+}
 /* pictures in two columns keep their place while they load */
 .cols:not(.cols--tall-fill) .figure img[style*="--cap"] { width: min(100%, var(--cap)); max-height: none; }
 @media (min-width: 900px) { .cols:not(.cols--tall-fill) .figure img[style*="--cap"] { width: min(100%, 520px, var(--cap)); } }
