@@ -10,8 +10,9 @@ export async function darkImages(list, cacheDir, outDir) {
   const dir = path.join(cacheDir, "img-dark"), idxFile = path.join(cacheDir, "dark-index.json"); fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(outDir, { recursive: true });
   const idx = fs.existsSync(idxFile) ? JSON.parse(fs.readFileSync(idxFile, "utf8")) : {}, have = new Set(fs.readdirSync(dir)), todo = [];
   const save = () => fs.writeFileSync(idxFile, JSON.stringify(idx));
+  const exact = (p) => { const f = path.join(path.dirname(p.src), "../cut", p.name + ".webp"); return fs.existsSync(f) ? ["cut" + createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0, 10)] : []; };
   for (const p of list) {
-    p.dkey = [p.key, base, rulesFor(p.name), p.tiles.t43 ? 1 : 0, p.tiles.tsq ? 1 : 0].join("|");
+    p.dkey = [p.key, base, rulesFor(p.name), p.tiles.t43 ? 1 : 0, p.tiles.tsq ? 1 : 0, ...exact(p)].join("|");
     const r = idx[p.name]; if (!r || r.key !== p.dkey || !r.files.every((s) => have.has(`${p.name}-${s}.webp`))) todo.push(p);
   }
   const t0 = Date.now(), n = Math.min(todo.length, Math.max(2, Math.min(4, os.cpus().length - 1))); let i = 0;

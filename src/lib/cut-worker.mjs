@@ -1,9 +1,9 @@
 // Worker for the build: makes the dark-page versions of one picture (see dark-images.mjs).
 import { parentPort } from "node:worker_threads";
-import path from "node:path";
+import fs from "node:fs"; import path from "node:path";
 import sharp from "sharp";
-import { rim, cut, ink, lighten, brim, isInk } from "./cutout.mjs";
-import { LOGO, BRIM, AS_IS, INK, NOT_INK, RULES } from "./cutout-rules.mjs";
+import { rim, cut, gaps, ink, lighten, brim, isInk } from "./cutout.mjs";
+import { LOGO, BRIM, AS_IS, INK, NOT_INK, RULES, holesOf } from "./cutout-rules.mjs";
 sharp.concurrency(1);
 const EMBLEM = /^haeny-(1|plate|150-years)$/;
 const CLEAR = { r: 255, g: 255, b: 255, alpha: 0 }, MAX = 1280;
@@ -30,9 +30,18 @@ async function kindOf(src, name) {
 }
 
 async function make({ src, name, out, widths, tiles }) {
-  const kind = await kindOf(src, name), meta = await sharp(src).metadata(); let img = sharp(src).ensureAlpha();
-  if (EMBLEM.test(name)) img = await emblem(src, name);
-  else if (kind === "logo" || kind === "cut" || kind === "ink") {
+  const exact = path.join(path.dirname(src), "../cut", name + ".webp"), ready = fs.existsSync(exact); // cut out from the 3D model (tools/marini-3d-cutouts.mjs)
+  if (ready) src = exact;
+  let kind = ready ? "cut" : await kindOf(src, name); const holes = holesOf(name), meta = await sharp(src).metadata(); let img = sharp(src).ensureAlpha();
+  if (ready) img = sharp(await img.png({ compressionLevel: 1 }).toBuffer());
+  else if (EMBLEM.test(name)) img = await emblem(src, name);
+  else if (kind === "clear") { // already cut out: only the gaps the maker left white
+    const k = holes ? Math.min(1, MAX / meta.width) : 0; if (k) {
+      const { data, info: { width: w, height: h } } = await img.resize(Math.round(meta.width * k), Math.round(meta.height * k), { fit: "fill" }).raw().toBuffer({ resolveWithObject: true });
+      if (gaps(data, w, h, holes).some((g) => g.hole)) { cut(data, w, h, { walk: false, holes }); kind = "cut"; img = sharp(await sharp(data, { raw: { width: w, height: h, channels: 4 } }).png({ compressionLevel: 1 }).toBuffer()); }
+      else img = sharp(src).ensureAlpha();
+    }
+  } else if (kind === "logo" || kind === "cut" || kind === "ink") {
     let w0 = meta.width, h0 = meta.height; const sign = kind === "logo" && BRIM.test(name);
     // logos are never shown bigger than this, and tracing grows with the square of the size
     const k = kind === "logo" ? Math.min(1, 960 / w0, 420 / h0) : Math.min(1, MAX / w0);
@@ -42,7 +51,7 @@ async function make({ src, name, out, widths, tiles }) {
     }
     const { data, info: { width: w, height: h } } = await img.raw().toBuffer({ resolveWithObject: true });
     if (kind === "ink") ink(data);
-    else if (kind === "cut") cut(data, w, h, RULES[name] || {});
+    else if (kind === "cut") cut(data, w, h, { ...(RULES[name] || {}), holes });
     else if (AS_IS.test(name)) cut(data, w, h, { islands: 0 });
     else { cut(data, w, h, { islands: sign ? 0 : true }); if (sign) brim(data, w, h, Math.max(1.5, h * .026)); else lighten(data); }
     img = sharp(await sharp(data, { raw: { width: w, height: h, channels: 4 } }).png({ compressionLevel: 1 }).toBuffer());

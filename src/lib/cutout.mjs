@@ -11,9 +11,33 @@ export function rim(d, w, h) {
   return { white: white / n, clear: clear / n };
 }
 
+/** Which pixels lie inside an outline of [x, y] points (shares of the picture). */
+function inside(poly, w, h) {
+  const res = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const X = (x + .5) / w, Y = (y + .5) / h, [a, b] = poly[i], [e, f] = poly[j]; if (b > Y !== f > Y && X < (e - a) * (Y - b) / (f - b) + a) c = !c; } if (c) res[y * w + x] = 1; }
+  return res;
+}
+
+/** Gaps in a machine where the white studio shows through: closed near-white patches. A real gap keeps its strongest channel at full white even when the
+    colour around it bleeds in; white parts of the machine (tanks, valves, cabinets) are shaded and stay below that. keep / open: [x, y] points (share
+    of width and height) where the rule is wrong and the patch there must stay or go. safe: [x0, y0, x1, y1] boxes (signs, screens) where nothing is opened. */
+export function gaps(d, w, h, { least = .00003, few = 24, keep = [], open = [], safe = [], auto = true } = {}) {
+  const n = w * h, seen = new Uint8Array(n), st = new Int32Array(n), id = new Int32Array(n), res = [];
+  const lo = (p) => Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]), hi = (p) => Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]), ok = (p) => d[p * 4 + 3] >= 200 && lo(p) >= 226 && hi(p) - lo(p) < 30;
+  for (let s = 0; s < n; s++) {
+    if (seen[s] || !ok(s)) continue;
+    let i = 0, e = 0; seen[s] = 1; st[e++] = s; const no = res.length + 1;
+    while (i < e) { const p = st[i++], x = p % w; id[p] = no; for (const t of [x ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w]) if (t >= 0 && t < n && !seen[t] && ok(t)) { seen[t] = 1; st[e++] = t; } }
+    const px = st.slice(0, e), top = Array.from(px, hi).sort((a, b) => a - b)[e >> 1], hit = (list) => list.some(([X, Y]) => id[Math.round(Y * h) * w + Math.round(X * w)] === no);
+    const X = (px[0] % w) / w, Y = Math.floor(px[0] / w) / h, spared = safe.some(([a, b, c, e2]) => X >= a && X <= c && Y >= b && Y <= e2);
+    res.push({ px, top, hole: !hit(keep) && !spared && (hit(open) || (auto && e >= Math.max(few, n * least) && top >= 252)) });
+  }
+  return res;
+}
+
 /** main: drop loose specks, keep only the big parts. gap: the cut does not slip through openings narrower than 2 x gap px (white products on white). pale: below this share of the height
     everything whitish turns see-through (floor reflections and soft shadows). d: RGBA buffer (changed in place). islands: also clear closed white areas (true = all, number = only pure white ones above this share of the picture). */
-export function cut(d, w, h, { floor = 232, islands = .0004, gap = 0, pale: veil = 0, main = false } = {}) {
+export function cut(d, w, h, { floor = 232, islands = .0004, gap = 0, pale: veil = 0, main = false, walk = true, holes = null, guard = null, floors = [], lit = 0 } = {}) {
   const n = w * h, bg = new Uint8Array(n), q = new Int32Array(n); let a = 0, z = 0;
   const min = (p) => Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]), max = (p) => Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
   const isPale = (p) => d[p * 4 + 3] < 16 || (min(p) >= floor && max(p) - min(p) < 14);
@@ -23,16 +47,18 @@ export function cut(d, w, h, { floor = 232, islands = .0004, gap = 0, pale: veil
     for (let r = 0; r < gap; r++) { const nx = []; for (const p of edge) { const x = p % w; for (const t of [x ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w]) if (t >= 0 && t < n && !near[t]) { near[t] = 1; nx.push(t); } } edge = nx; }
     pale = (p) => !near[p];
   }
+  if (guard) { // a white part that touches the background: its outline, [x, y] shares of the picture, is never cut
+    const safe = inside(guard, w, h), was = pale; pale = (p) => !safe[p] && was(p);
+  }
   const push = (p) => { if (!bg[p] && pale(p)) { bg[p] = 1; q[z++] = p; } };
   const grow = () => { while (a < z) { const p = q[a++], x = p % w; if (x) push(p - 1); if (x < w - 1) push(p + 1); if (p >= w) push(p - w); if (p < n - w) push(p + w); } };
-  for (let x = 0; x < w; x++) { push(x); push(n - 1 - x); }
-  for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+  if (walk) { for (let x = 0; x < w; x++) { push(x); push(n - 1 - x); } for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); } }
   grow();
   if (gap) { // give back the strip the walk kept its distance from
     let edge = []; for (let p = 0; p < n; p++) if (bg[p]) edge.push(p);
     for (let r = 0; r < gap; r++) { const nx = []; for (const p of edge) { const x = p % w; for (const t of [x ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w]) if (t >= 0 && t < n && !bg[t] && isPale(t)) { bg[t] = 1; nx.push(t); } } edge = nx; }
   }
-  if (islands && !gap) {
+  if (islands && !gap && walk) {
     const seen = new Uint8Array(n), st = new Int32Array(n), clean = (p) => !bg[p] && !seen[p] && min(p) >= (islands === true ? 225 : 253);
     for (let s = 0; s < n; s++) {
       if (!clean(s)) continue; let i = 0, e = 0; seen[s] = 1; st[e++] = s;
@@ -40,6 +66,22 @@ export function cut(d, w, h, { floor = 232, islands = .0004, gap = 0, pale: veil
       if (islands === true || e > n * islands) for (let k = 0; k < e; k++) { bg[st[k]] = 1; q[z++] = st[k]; }
     }
     grow();
+  }
+  if (holes) { // what the walk could not reach
+    const was = []; for (let p = 0; p < n; p++) if (bg[p]) { was.push(p, d[p * 4 + 3]); d[p * 4 + 3] = 0; }
+    const found = gaps(d, w, h, holes); for (let k = 0; k < was.length; k += 2) d[was[k] * 4 + 3] = was[k + 1];
+    for (const g of found) if (g.hole) for (const p of g.px) bg[p] = 1;
+    if (walk) { // crumbs of picture noise floating beside the machine
+      const seen = new Uint8Array(n), st = new Int32Array(n), few = Math.max(12, n * .00004);
+      for (let s = 0; s < n; s++) { if (bg[s] || seen[s]) continue; let i = 0, e = 0; seen[s] = 1; st[e++] = s; while (i < e) { const p = st[i++], x = p % w; for (const t of [x ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w]) if (t >= 0 && t < n && !bg[t] && !seen[t]) { seen[t] = 1; st[e++] = t; } }
+        if (e < few) for (let k = 0; k < e; k++) { bg[st[k]] = 1; d.fill(255, st[k] * 4, st[k] * 4 + 3); } }
+    }
+  }
+  const net = new Map(); // red safety mesh drawn finer than a pixel: pink = red over white, so the white part of it goes
+  if (holes && holes.mesh) for (let p = 0; p < n; p++) { const r = d[p * 4], g = d[p * 4 + 1], b = d[p * 4 + 2]; if (!bg[p] && r >= 226 && Math.abs(g - b) < 26 && g >= 55 && r - Math.max(g, b) > 8) net.set(p, Math.min(1, (255 - Math.min(g, b)) / 225)); }
+  if (net.size) { // near-white dots between the wires
+    const more = []; for (let p = 0; p < n; p++) { const m = Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]); if (bg[p] || net.has(p) || m < 185) continue; let c = 0; for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) if (net.has(p + y * w + x)) c++; if (c >= 7) more.push([p, Math.min(1, (255 - m) / 225)]); }
+    for (const [p, al] of more) net.set(p, al);
   }
   if (main) {
     const seen = new Uint8Array(n), parts = []; for (let s = 0; s < n; s++) { if (bg[s] || seen[s]) continue; const part = [s]; seen[s] = 1; for (let i = 0; i < part.length; i++) { const p = part[i], x = p % w; for (const t of [x ? p - 1 : -1, x < w - 1 ? p + 1 : -1, p - w, p + w]) if (t >= 0 && t < n && !bg[t] && !seen[t]) { seen[t] = 1; part.push(t); } } parts.push(part); }
@@ -62,6 +104,10 @@ export function cut(d, w, h, { floor = 232, islands = .0004, gap = 0, pale: veil
     if (al <= 0) { d[i + 3] = 0; continue; }
     for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, Math.round((src[i + c] - 255 * (1 - al)) / al)));
     d[i + 3] = Math.round(al * src[i + 3]);
+  }
+  for (const [p, al] of net) { const i = p * 4; for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, Math.round((src[i + c] - 255 * (1 - al)) / al))); d[i + 3] = Math.round(al * 255); }
+  for (const area of floors) { // studio floor between and under the parts: only its shadow stays, as a dark veil (lit: parts darker than this belong to the machine)
+    const at = inside(area, w, h); for (let p = 0; p < n; p++) { const i = p * 4; if (!at[p] || d[i + 3] < 8) continue; const hi = Math.max(src[i], src[i + 1], src[i + 2]), lo = Math.min(src[i], src[i + 1], src[i + 2]); if (hi - lo > 22 || lo < lit) continue; d[i] = d[i + 1] = d[i + 2] = 0; d[i + 3] = 255 - lo; }
   }
   if (veil) for (let p = Math.floor(h * veil) * w; p < n; p++) {
     const i = p * 4, m = 255 - Math.min(d[i], d[i + 1], d[i + 2]), hi = 255 - Math.max(d[i], d[i + 1], d[i + 2]); if (d[i + 3] < 8 || m > 150 || hi > 120) continue;
