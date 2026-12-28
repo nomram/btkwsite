@@ -38,3 +38,5 @@ img { mix-blend-mode: normal !important; }
 /* numbers printed on the orange bars, and the badge on a recommended mast */
 .rc__bar--big .rc__val, .rc--selector .rc__row.is-in .rc__bar--big .rc__val, .rc__mbadge { color: #15181c; }
 @media (min-width: 641px) { .rc__bar:not(.rc__bar--out) .rc__val, .rc--selector .rc__row.is-in .rc__bar:not(.rc__bar--out) .rc__val { color: #15181c; } }
+/* the aiming cross in the 3D viewer must show against the dark floor */
+.m3d__cross::before, .m3d__cross::after { background: rgba(236, 240, 245, .85); box-shadow: 0 0 0 1px rgba(13, 16, 19, .5); }

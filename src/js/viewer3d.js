@@ -222,7 +222,8 @@
     opt = opt || {};
     var gl = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: !!opt.keep, alpha: false });
     if (!gl) throw new Error("webgl2");
-    var bg = opt.bg || [1, 1, 1];
+    var night = document.documentElement.dataset.theme === "dark", ink = night ? "rgba(236,240,245," : "rgba(35,31,32,"; // dark pages: dark floor, light lines on the map
+    var bg = opt.bg || (night ? [0.145, 0.169, 0.2] : [1, 1, 1]);
     var P = compile(gl, VS, FS), D = compile(gl, DVS, DFS), Gp = compile(gl, GVS, GFS);
     var mn = model.min, mx = model.max, span = [mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]];
     var size = Math.max(span[0], span[1], span[2]);
@@ -556,7 +557,7 @@
         for (var b = H.B - 1; b >= 0; b--) if (H.occ[o + b]) { top = b; break; }
         if (top < 0) continue;
         var k = (cz * H.n + cx) * 4, h = top / (H.B - 1);
-        d[k] = 74; d[k + 1] = 68; d[k + 2] = 70; d[k + 3] = Math.round(70 + 185 * Math.sqrt(h));
+        d[k] = night ? 190 : 74; d[k + 1] = night ? 198 : 68; d[k + 2] = night ? 208 : 70; d[k + 3] = Math.round(70 + 185 * Math.sqrt(h));
       }
       g.putImageData(img, 0, 0); foot = c;
     }
@@ -571,10 +572,10 @@
       var s = (R - 3 * dpr) / mapR, px = R + pl.x * s, py = R + pl.z * s;
       g.clearRect(0, 0, W, W); g.save();
       g.beginPath(); g.arc(R, R, R - dpr, 0, 2 * Math.PI); g.clip();
-      g.fillStyle = "rgba(255,255,255,.93)"; g.fillRect(0, 0, W, W);
+      g.fillStyle = night ? "rgba(20,23,27,.93)" : "rgba(255,255,255,.93)"; g.fillRect(0, 0, W, W);
       // rings every metre (every 5 m a little darker)
       g.lineWidth = dpr;
-      for (var m = 1; m * s < R * 1.5; m++) { g.strokeStyle = m % 5 ? "rgba(35,31,32,.06)" : "rgba(35,31,32,.13)"; g.beginPath(); g.arc(R, R, m * s, 0, 2 * Math.PI); g.stroke(); }
+      for (var m = 1; m * s < R * 1.5; m++) { g.strokeStyle = ink + (m % 5 ? ".06)" : ".13)"); g.beginPath(); g.arc(R, R, m * s, 0, 2 * Math.PI); g.stroke(); }
       g.imageSmoothingEnabled = true; g.drawImage(foot, R - HF.half * s, R - HF.half * s, 2 * HF.half * s, 2 * HF.half * s);
       // field of view and the walker
       var a = Math.atan2(-Math.cos(cam.th), -Math.sin(cam.th)), half = Math.atan(asp * Math.tan(scoped(Math.min(1.45, 2 * Math.atan(1 / asp))) / 2)), len = R * 0.55;
@@ -583,9 +584,9 @@
       g.fillStyle = "#f37d03"; g.strokeStyle = "#fff"; g.lineWidth = 2 * dpr;
       g.beginPath(); g.arc(px, py, 4.5 * dpr, 0, 2 * Math.PI); g.fill(); g.stroke();
       g.restore();
-      g.strokeStyle = "rgba(35,31,32,.28)"; g.lineWidth = dpr; g.beginPath(); g.arc(R, R, R - dpr * 0.5, 0, 2 * Math.PI); g.stroke();
+      g.strokeStyle = ink + ".28)"; g.lineWidth = dpr; g.beginPath(); g.arc(R, R, R - dpr * 0.5, 0, 2 * Math.PI); g.stroke();
       // north
-      g.fillStyle = "rgba(35,31,32,.55)"; g.font = "700 " + Math.round(9 * dpr) + "px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "top"; g.fillText("N", R, 4 * dpr);
+      g.fillStyle = ink + ".55)"; g.font = "700 " + Math.round(9 * dpr) + "px Montserrat, sans-serif"; g.textAlign = "center"; g.textBaseline = "top"; g.fillText("N", R, 4 * dpr);
     }
     function setMode(m) {
       var was = mode; setScope(false);
