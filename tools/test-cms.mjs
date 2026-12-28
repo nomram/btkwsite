@@ -12,6 +12,7 @@ import path from "node:path";
 
 const BASE = process.argv[2] || "http://localhost:4173";
 const ROOT = path.resolve(import.meta.dirname, "..");
+const LANGS = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, "content/site.json"), "utf8")).languages).length;
 const results = [];
 const check = (name, ok, extra = "") => { results.push({ name, ok: !!ok }); console.log(`${ok ? "  ok " : "FAIL "} ${name}${!ok && extra ? "  -> " + extra : ""}`); };
 
@@ -177,7 +178,7 @@ try {
   // language tab lists all languages
   await ev(`document.querySelector('[data-tab="lang"]').click(); 1`);
   await sleep(200);
-  check("language tab lists languages", (await ev(`document.querySelectorAll(".lang-row").length`)) === 4);
+  check("language tab lists languages", (await ev(`document.querySelectorAll(".lang-row").length`)) === LANGS);
 
   // leave without saving
   await ev(`__ed().dirty = false; document.getElementById("ve-back").click(); 1`);
@@ -246,7 +247,7 @@ try {
   // per-language visibility: "show in language" checkboxes on the page tab
   await ev(`document.querySelector('[data-tab="page"]').click(); 1`);
   await sleep(250);
-  check("page tab offers one visibility checkbox per extra language", (await ev(`document.querySelectorAll('[data-hide-lang]').length`)) === 3);
+  check("page tab offers one visibility checkbox per extra language", (await ev(`document.querySelectorAll('[data-hide-lang]').length`)) === LANGS - 1);
   await ev(`document.querySelector('[data-hide-lang="es"]').click(); 1`);
   await sleep(250);
   check("unticking a language writes hideIn on the page", JSON.stringify(await ev(`__ed().page.hideIn || null`)) === '["es"]');
