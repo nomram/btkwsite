@@ -95,7 +95,7 @@ const MACHINES = [
   {
     id: "ic-310", title: "HÄNY IC 310", brand: "HÄNY", cat: "grout", href: "/produkter/haeny/manuella-pumpar/ic-310-ic-311", options: ["dpvh"],
     image: "/assets/img/haeny-ic310-tile.webp",
-    pics: ["/assets/img/haeny-manuella-pumpar-ic-310-ic-311-2.webp", "/assets/img/haeny-manuella-pumpar-ic-310-ic-311-3.webp", "/assets/img/haeny-manuella-pumpar-ic-310-ic-311-4.webp", "/assets/img/haeny-manuella-pumpar-ic-310-ic-311-5.webp", "/assets/img/haeny-manuella-pumpar-ic-310-ic-311-6.webp", "/assets/img/haeny-ic310-dim.webp"],
+    pics: ["/assets/img/haeny-manuella-pumpar-ic-310-ic-311-2.webp", "/assets/img/haeny-ic310-dim.webp"],
     text: L("Kompakt injekteringsanläggning för cementslurry: mixer, omrörare och pump i en enhet.", "Compact grouting plant for cement grout: mixer, agitator and pump in one unit.", "Planta de inyección compacta para lechada de cemento: mezclador, agitador y bomba en una unidad.", "Kompakt injiseringsanlegg for sementslurry: mikser, rører og pumpe i én enhet."),
     plain: L("Blandar och pumpar cementbruk för injektering. Allt i en enhet som är lätt att flytta.", "Mixes and pumps cement grout for grouting. All in one unit that is easy to move.", "Mezcla y bombea lechada de cemento para inyección. Todo en una unidad fácil de mover.", "Blander og pumper sementmørtel for injeksjon. Alt i én enhet som er lett å flytte."),
     bullets: {

@@ -3,7 +3,7 @@
   "template": "page",
   "order": 90,
   "published": true,
-  "updated": "2026-10-10",
+  "updated": "2026-12-28",
   "i18n": {
     "sv": {
       "title": "Integritet och cookies",
@@ -264,6 +264,270 @@
         {
           "type": "text",
           "html": "Du har rett til å be om innsyn i, retting eller sletting av personopplysningene dine, til å be om begrensning av behandlingen og til å protestere mot den. Du har også rett til å klage til <a href=\"https://www.imy.se\">den svenske personvernmyndigheten (IMY)</a>."
+        }
+      ],
+      "published": true
+    },
+    "lt": {
+      "title": "Privatumas ir slapukai",
+      "h1": "Privatumas ir slapukai",
+      "description": "Kaip „Betongakuten“ šioje svetainėje tvarko asmens duomenis ir slapukus: jokių slapukų be jūsų sutikimo, pagal numatytuosius nustatymus jokios statistikos.",
+      "blocks": [
+        {
+          "type": "text",
+          "html": "Čia trumpai aprašome, kaip betongakuten.se tvarkome asmens duomenis ir slapukus."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Duomenų valdytojas"
+        },
+        {
+          "type": "text",
+          "html": "Betongakuten i Sverige AB, įmonės kodas 556931-7497. Klausimus dėl privatumo galite siųsti adresu <a href=\"mailto:johnny@betongakuten.se\">johnny@betongakuten.se</a>."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Slapukai ir statistika"
+        },
+        {
+          "type": "text",
+          "html": "Pagal numatytuosius nustatymus svetainė nenustato slapukų ir nerenka lankytojų statistikos. Jei ateityje įjungsime „Google Analytics“, tai įvyks tik jums aktyviai sutikus reklamjuostėje. Tada savo pasirinkimą galėsite bet kada pakeisti poraštėje per „Slapukų nustatymai“, o kol nesutiksite, iš „Google“ nebus įkeliama nieko."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Įterpti vaizdo įrašai"
+        },
+        {
+          "type": "text",
+          "html": "„YouTube“ vaizdo įrašai rodomi kaip paveikslėlis su mygtuku. Vaizdo įrašas iš „YouTube“ (youtube-nocookie.com) įkeliamas tik paspaudus mygtuką, ir tada „Google“ gali tvarkyti tokius duomenis kaip jūsų IP adresas ir nustatyti slapukus pagal savo politiką."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Susisiekimas su mumis"
+        },
+        {
+          "type": "text",
+          "html": "Jei mums rašote el. paštu arba skambinate, tvarkome jūsų pačių pateiktus duomenis (pavyzdžiui, vardą, kontaktinius duomenis ir užklausos turinį), kad galėtume jums atsakyti ir išnagrinėti užklausą. Duomenys saugomi tiek, kiek reikia užklausai išnagrinėti arba teisiniams reikalavimams įvykdyti."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Svetainės priegloba"
+        },
+        {
+          "type": "text",
+          "html": "Svetainė teikiama per „GitHub Pages“ (GitHub, Inc.). Jums lankantis svetainėje „GitHub“ gali savo serverių žurnaluose tvarkyti techninius duomenis, pavyzdžiui, IP adresą, pagal <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">„GitHub“ privatumo pareiškimą</a>."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Jūsų teisės"
+        },
+        {
+          "type": "text",
+          "html": "Turite teisę prašyti leisti susipažinti su savo asmens duomenimis, juos ištaisyti ar ištrinti, prašyti apriboti jų tvarkymą ir nesutikti su juo. Taip pat turite teisę pateikti skundą <a href=\"https://www.imy.se\">Švedijos duomenų apsaugos institucijai (IMY)</a>."
+        }
+      ],
+      "published": true
+    },
+    "lv": {
+      "title": "Privātums un sīkdatnes",
+      "h1": "Privātums un sīkdatnes",
+      "description": "Kā Betongakuten šajā vietnē apstrādā personas datus un sīkdatnes: nekādu sīkdatņu bez jūsu piekrišanas, pēc noklusējuma nekādas statistikas.",
+      "blocks": [
+        {
+          "type": "text",
+          "html": "Šeit īsi aprakstām, kā betongakuten.se apstrādājam personas datus un sīkdatnes."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Datu pārzinis"
+        },
+        {
+          "type": "text",
+          "html": "Betongakuten i Sverige AB, reģ. nr. 556931-7497. Jautājumus par privātumu varat sūtīt uz <a href=\"mailto:johnny@betongakuten.se\">johnny@betongakuten.se</a>."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Sīkdatnes un statistika"
+        },
+        {
+          "type": "text",
+          "html": "Pēc noklusējuma vietne neiestata sīkdatnes un nevāc apmeklējumu statistiku. Ja nākotnē ieslēgsim Google Analytics, tas notiks tikai pēc tam, kad būsiet tam aktīvi piekritis paziņojuma joslā. Pēc tam savu izvēli varēsiet jebkurā laikā mainīt kājenē, sadaļā „Sīkdatņu iestatījumi”, un no Google nekas netiks ielādēts, pirms būsiet piekritis."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Iegultie videoklipi"
+        },
+        {
+          "type": "text",
+          "html": "YouTube videoklipi tiek rādīti kā attēls ar pogu. Videoklips no YouTube (youtube-nocookie.com) tiek ielādēts tikai tad, kad noklikšķināt uz pogas, un tad Google var apstrādāt tādus datus kā jūsu IP adrese un iestatīt sīkdatnes saskaņā ar savu politiku."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Saziņa ar mums"
+        },
+        {
+          "type": "text",
+          "html": "Ja rakstāt mums e-pastu vai zvanāt, mēs apstrādājam jūsu pašu sniegtos datus (piemēram, vārdu, kontaktinformāciju un pieprasījuma saturu), lai varētu jums atbildēt un izskatīt pieprasījumu. Dati tiek glabāti tik ilgi, cik nepieciešams pieprasījuma izskatīšanai vai juridisko prasību izpildei."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Vietnes mitināšana"
+        },
+        {
+          "type": "text",
+          "html": "Vietne tiek nodrošināta, izmantojot GitHub Pages (GitHub, Inc.). Apmeklējuma laikā GitHub savos servera žurnālos var apstrādāt tehniskus datus, piemēram, IP adresi, saskaņā ar <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHub paziņojumu par privātumu</a>."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Jūsu tiesības"
+        },
+        {
+          "type": "text",
+          "html": "Jums ir tiesības pieprasīt piekļuvi saviem personas datiem, to labošanu vai dzēšanu, pieprasīt apstrādes ierobežošanu un iebilst pret to. Jums ir arī tiesības iesniegt sūdzību <a href=\"https://www.imy.se\">Zviedrijas datu aizsardzības iestādei (IMY)</a>."
+        }
+      ],
+      "published": true
+    },
+    "et": {
+      "title": "Privaatsus ja küpsised",
+      "h1": "Privaatsus ja küpsised",
+      "description": "Kuidas Betongakuten sellel veebilehel isikuandmeid ja küpsiseid käitleb: ilma sinu nõusolekuta küpsiseid ei kasutata ja vaikimisi statistikat ei koguta.",
+      "blocks": [
+        {
+          "type": "text",
+          "html": "Siin kirjeldame lühidalt, kuidas me betongakuten.se lehel isikuandmeid ja küpsiseid käitleme."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Vastutav töötleja"
+        },
+        {
+          "type": "text",
+          "html": "Betongakuten i Sverige AB, registrikood 556931-7497. Privaatsusega seotud küsimused võid saata aadressile <a href=\"mailto:johnny@betongakuten.se\">johnny@betongakuten.se</a>."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Küpsised ja statistika"
+        },
+        {
+          "type": "text",
+          "html": "Vaikimisi ei sea veebileht küpsiseid ega kogu külastusstatistikat. Kui me tulevikus Google Analyticsi kasutusele võtame, toimub see alles pärast seda, kui oled ribateates selleks aktiivselt nõusoleku andnud. Seejärel saad oma valikut igal ajal muuta jaluses lingi „Küpsiste seaded” kaudu ning enne sinu nõusolekut ei laadita Google’ist midagi."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Manustatud videod"
+        },
+        {
+          "type": "text",
+          "html": "YouTube’i videoid kuvatakse pildina, millel on nupp. Video laaditakse YouTube’ist (youtube-nocookie.com) alles siis, kui nupule klõpsad, ja siis võib Google töödelda selliseid andmeid nagu sinu IP-aadress ning seada küpsiseid oma reeglite kohaselt."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Meiega ühenduse võtmine"
+        },
+        {
+          "type": "text",
+          "html": "Kui saadad meile e-kirja või helistad, töötleme sinu enda esitatud andmeid (näiteks nimi, kontaktandmed ja päringu sisu), et sulle vastata ja sinu päringut käsitleda. Andmeid säilitatakse nii kaua, kui see on päringu käsitlemiseks või õiguslike nõuete täitmiseks vajalik."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Veebimajutus"
+        },
+        {
+          "type": "text",
+          "html": "Veebilehte majutab GitHub Pages (GitHub, Inc.). Külastuse ajal võib GitHub oma serverilogides töödelda tehnilisi andmeid, näiteks IP-aadressi, vastavalt <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">GitHubi privaatsusavaldusele</a>."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Sinu õigused"
+        },
+        {
+          "type": "text",
+          "html": "Sul on õigus taotleda juurdepääsu oma isikuandmetele, nende parandamist või kustutamist, taotleda töötlemise piiramist ja esitada sellele vastuväiteid. Samuti on sul õigus esitada kaebus <a href=\"https://www.imy.se\">Rootsi andmekaitseasutusele (IMY)</a>."
+        }
+      ],
+      "published": true
+    },
+    "ru": {
+      "title": "Конфиденциальность и файлы cookie",
+      "h1": "Конфиденциальность и файлы cookie",
+      "description": "Как Betongakuten обрабатывает персональные данные и файлы cookie на этом сайте: никаких cookie без вашего согласия, по умолчанию никакой статистики.",
+      "blocks": [
+        {
+          "type": "text",
+          "html": "Здесь мы кратко описываем, как обрабатываем персональные данные и файлы cookie на сайте betongakuten.se."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Оператор персональных данных"
+        },
+        {
+          "type": "text",
+          "html": "Betongakuten i Sverige AB, рег. № 556931-7497. Вопросы о конфиденциальности можно направлять по адресу <a href=\"mailto:johnny@betongakuten.se\">johnny@betongakuten.se</a>."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Файлы cookie и статистика"
+        },
+        {
+          "type": "text",
+          "html": "По умолчанию сайт не устанавливает файлы cookie и не собирает статистику посещений. Если в будущем мы включим Google Analytics, это произойдёт только после того, как вы дадите активное согласие в баннере. После этого вы сможете в любое время изменить свой выбор через «Настройки cookie» в нижней части страницы, и до вашего согласия ничего не будет загружаться из Google."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Встроенные видео"
+        },
+        {
+          "type": "text",
+          "html": "Видео с YouTube показываются как изображение с кнопкой. Видео загружается с YouTube (youtube-nocookie.com) только после нажатия на кнопку, и тогда Google может обрабатывать такие данные, как ваш IP-адрес, и устанавливать файлы cookie в соответствии со своей политикой."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Связь с нами"
+        },
+        {
+          "type": "text",
+          "html": "Если вы пишете нам по электронной почте или звоните, мы обрабатываем данные, которые вы сами предоставляете (например, имя, контактные данные и содержание обращения), чтобы ответить вам и рассмотреть ваш запрос. Данные хранятся столько, сколько необходимо для рассмотрения обращения или выполнения требований законодательства."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Хостинг"
+        },
+        {
+          "type": "text",
+          "html": "Сайт размещён на GitHub Pages (GitHub, Inc.). При посещении GitHub может обрабатывать технические данные, такие как IP-адрес, в журналах своих серверов в соответствии с <a href=\"https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement\">заявлением GitHub о конфиденциальности</a>."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Ваши права"
+        },
+        {
+          "type": "text",
+          "html": "Вы имеете право запросить доступ к своим персональным данным, их исправление или удаление, потребовать ограничения обработки и возразить против неё. Вы также имеете право подать жалобу в <a href=\"https://www.imy.se\">Шведское управление по защите персональных данных (IMY)</a>."
         }
       ],
       "published": true
