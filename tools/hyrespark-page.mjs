@@ -81,7 +81,7 @@ const MACHINES = [
   },
   {
     id: "vd100", title: "VibroDrill VD100", brand: "Terra Infrastructure", cat: "attach", href: "/produkter/terra-infrastructure/vibrodrill/vibrodrill-vd100",
-    image: "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp", cover: true, // the maker site file named vd100 shows the VD150
+    image: "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp", cover: true,
     pics: ["/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-hero.webp", "/assets/img/terra-infrastructure-vibrodrill-vibrodrill-vd100-2.webp"],
     text: L("Rotation med kontrollerad vibration för mikropålar och självborrande stag i svåra jordlager.", "Rotation with controlled vibration for micropiles and self-drilling anchors in difficult soils.", "Rotación con vibración controlada para micropilotes y anclajes autoperforantes en suelos difíciles.", "Rotasjon med kontrollert vibrasjon for mikropeler og selvborende stag i vanskelige jordlag."),
     plain: L("Borrar pålar och stag i lös eller stenig mark med hjälp av vibration. Monteras på grävmaskin eller borrigg.", "Drills piles and anchors in loose or stony ground using vibration. Mounts on an excavator or drill rig.", "Perfora pilotes y anclajes en terreno suelto o pedregoso mediante vibración. Se monta en una excavadora o perforadora.", "Borer peler og stag i løs eller steinete grunn ved hjelp av vibrasjon. Monteres på gravemaskin eller borerigg."),

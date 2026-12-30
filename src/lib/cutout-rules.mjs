@@ -21,7 +21,7 @@ export const RULES = {
   "ecobeton-ercole-2": white, "ecobeton-microbond-2": white, "mapei-planitop-rasa-ripara-r4-main": white, "mapei-planitop-rasa-ripara-r4-tile": white,
   "haeny-ccp-tile": mirror, "haeny-tile-ccp": mirror, "ahlm-st-1": { floor: 240 },
   "terra-infrastructure-vibrodrill-1": { pale: .8, lit: 165, floors: [[[.588, .661], [.707, .661], [.754, .751], [.815, .794], [.588, .81]], [[.254, .751], [.427, .763], [.427, .834], [.254, .834]]] },
-  "terra-infrastructure-vibrodrill-vibrodrill-vd50-2": { pale: .8, lit: 165, floors: [[[.604, .599], [.653, .667], [.727, .698], [.851, .676], [.9, .7], [.9, .8], [.581, .8]], [[.367, .73], [.55, .73], [.55, .8], [.367, .8]]] },
+  "terra-infrastructure-vibrodrill-vibrodrill-vd100-1": { pale: .8, lit: 165, floors: [[[.604, .599], [.653, .667], [.727, .698], [.851, .676], [.9, .7], [.9, .8], [.581, .8]], [[.367, .73], [.55, .73], [.55, .8], [.367, .8]]] },
   "tei-borriggar-td75-2": { floors: [[[0, 740], [40, 740], [180, 770], [240, 800], [310, 790], [325, 700], [385, 684], [560, 708], [570, 732], [605, 732], [880, 750], [905, 752], [1108, 772], [1112, 806], [1152, 806], [1160, 768], [1200, 755], [1200, 873], [0, 873]], [[995, 612], [1075, 612], [1090, 680], [975, 692]]].map((a) => a.map(([x, y]) => [x / 1200, y / 873])) },
 };
 export const INK = /-(dim|chart|side|matt|plan)$|^(tei-borrmaster-mph-3|tei-borriggar-(td75-)?3|tei-borrmaster-hem-8|tei-topphammare-4|tei-rotationshammare-3|haeny-4|haeny-tech-plunger-xray)$/;
@@ -32,7 +32,7 @@ const WHITE = /^(weber|mapei|ecobeton|ram-board|kraft|brutus|ahlm|jean-lutz|om-o
 const RENDER = /^marini-(mr-|mrc-|crawlers$|slantstabilisering)/;
 const signs = { safe: [[.31, .09, .4, .32]] }, screen = { safe: [[.1, .1, .9, .8]] };
 const POINTS = {
-  "marini-powerpacks-2": { few: 6, least: 0, safe: [[.02, .31, .32, .42], [.38, .3, .62, .42], [.74, .3, .99, .42], [.02, .57, .27, .75], [.4, .58, .64, .75], [.73, .585, .97, .75]] }, "terra-infrastructure-vibrodrill-1": { open: [[.718, .194], [.129, .39], [.934, .69]] }, "terra-infrastructure-vibrodrill-vibrodrill-vd50-2": { open: [[.656, .163], [.066, .342], [.872, .616]] },
+  "marini-powerpacks-2": { few: 6, least: 0, safe: [[.02, .31, .32, .42], [.38, .3, .62, .42], [.74, .3, .99, .42], [.02, .57, .27, .75], [.4, .58, .64, .75], [.73, .585, .97, .75]] }, "terra-infrastructure-vibrodrill-1": { open: [[.718, .194], [.129, .39], [.934, .69]] }, "terra-infrastructure-vibrodrill-vibrodrill-vd100-1": { open: [[.656, .163], [.066, .342], [.872, .616]] },
   "ahlm-tb-10": { open: [[.185, .887], [.123, .344]] },
   "marini-drill-hor-drill-id": { keep: [[.509, .516], [.292, .7], [.361, .12]], open: [[.402, .388], [.763, .048]] }, "marini-drill-hor-drill-id-p2": { safe: [[.45, .5, .75, .75]] },
   "marini-drill-hor-drill-p1": { safe: [[.28, .7, .36, .78], [.55, .3, .75, .47]] }, "marini-slantstabilisering-mr-5-6": { keep: [[.64, .431]] },
