@@ -34,7 +34,7 @@ const signs = { safe: [[.31, .09, .4, .32]] }, screen = { safe: [[.1, .1, .9, .8
 const POINTS = {
   "marini-powerpacks-2": { few: 6, least: 0, safe: [[.02, .31, .32, .42], [.38, .3, .62, .42], [.74, .3, .99, .42], [.02, .57, .27, .75], [.4, .58, .64, .75], [.73, .585, .97, .75]] }, "terra-infrastructure-vibrodrill-1": { open: [[.718, .194], [.129, .39], [.934, .69]] }, "terra-infrastructure-vibrodrill-vibrodrill-vd100-1": { open: [[.656, .163], [.066, .342], [.872, .616]] },
   "ahlm-tb-10": { open: [[.185, .887], [.123, .344]] },
-  "marini-drill-hor-drill-id": { keep: [[.509, .516], [.292, .7], [.361, .12]], open: [[.402, .388], [.763, .048]] }, "marini-drill-hor-drill-id-p2": { safe: [[.45, .5, .75, .75]] },
+  "marini-drill-hor-drill-id": { keep: [[.587, .445], [.509, .516], [.292, .7], [.361, .12]], open: [[.402, .388], [.763, .048]] }, "marini-drill-hor-drill-id-p2": { safe: [[.45, .25, .75, .5]] },
   "marini-drill-hor-drill-p1": { safe: [[.28, .7, .36, .78], [.55, .3, .75, .47]] }, "marini-slantstabilisering-mr-5-6": { keep: [[.64, .431]] },
   "marini-saw-gran-fil-super-electronic": { open: [[.487, .831]], keep: [[.204, .459]] }, "marini-saw-gran-fil-super-electronic-tile": { open: [[.489, .759]], keep: [[.22, .471]] },
   "haeny-ccp-unit": { keep: [[.645, .167], [.744, .474], [.75, .536]] }, 
